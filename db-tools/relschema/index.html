@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relationenschema – Modellierungswerkstatt (Version 3.5)</title><style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relationenschema – Modellierungswerkstatt (Version 3.9b)</title><style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20303f;background:#f8fafc;--navy:#213b50;--teal:#086c70;--light:#edf6f5;--border:#dce4ea;--muted:#697a88;--card-width:256px}
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid #118c90;outline-offset:3px}button[hidden],div[hidden]{display:none!important}.header{height:80px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--border);gap:20px;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff}.brand h1{font-size:21px;letter-spacing:-.7px;margin:0;font-weight:720}.brand p{font-size:13px;color:var(--muted);margin:2px 0 0}.head-actions{display:flex;gap:10px;align-items:center}.save-state{font-size:13px;color:#57716a;margin-right:12px;display:flex;align-items:center;gap:7px;white-space:nowrap}.save-state span{width:7px;height:7px;background:#3a9670;border-radius:50%}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 13px;border:1px solid #d6e0e6;border-radius:7px;color:var(--navy);font-size:14px;font-weight:600;background:white;white-space:nowrap;transition:background .15s,border-color .15s}.btn:hover:not(:disabled){background:#f0f5f7;border-color:#96aebc}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover{background:#07595d;border-color:#07595d}.btn.quiet{background:transparent;border-color:transparent}.btn.quiet:hover{border-color:var(--border);background:#f1f5f7}.btn svg{width:17px;height:17px}.plus{font-size:24px;line-height:20px;font-weight:400}.toolbar{background:white;padding:13px 28px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap}.separator{height:30px;width:1px;background:var(--border);margin:0 4px}.toolbar-label{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}.notation{font-weight:760;letter-spacing:.1px;font-size:15px}.tool-long{font-weight:500;font-size:13px;color:#597080}.tool.active{background:#dff1f0;border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 1px var(--teal)}.toolbar-end{margin-left:auto;display:flex;gap:6px}.icon-btn{width:40px;padding:8px}.workspace{display:flex;flex:1;min-height:0}.sidebar{width:248px;flex:0 0 248px;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--border);padding:24px 16px 16px;min-height:0}.side-heading{display:flex;align-items:center;justify-content:space-between;padding:0 8px 14px}.side-heading h2{font-size:15px;margin:0}.count{font-size:12px;background:#eef2f5;border-radius:7px;padding:3px 8px;color:#607080;font-weight:650}.relation-list{max-height:58%;overflow:auto;display:flex;flex-direction:column;gap:5px}.side-item{text-align:left;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;border-radius:7px;padding:10px 8px;width:100%;color:#34495b}.side-item:hover,.side-item.selected{background:#eef6f7;border-color:#d6e6e8}.side-item svg{width:18px;height:18px;flex-shrink:0;color:#658899}.side-item div{min-width:0;flex:1}.side-item strong{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-item small{font-size:12px;color:#738491;display:block;margin-top:3px}.side-edit{font-size:18px;color:#64788a;margin-left:auto;border:0;background:transparent;border-radius:5px;padding:2px 6px}.add-side{background:transparent;border:0;color:var(--teal);font-size:14px;font-weight:650;text-align:left;border-radius:6px;padding:12px 8px;align-self:stretch}.add-side:hover{background:#eef6f7}.side-bottom{margin-top:auto;padding:16px 6px 0;border-top:1px solid var(--border)}.legend h3{margin:0 0 12px;font-size:13px;color:#31495c}.legend dl{margin:0;display:grid;gap:9px}.legend dl div{display:flex;align-items:center;gap:10px}.legend dt{font-size:11px;width:27px;font-weight:760;background:#ecf0f3;border-radius:4px;padding:3px;text-align:center;color:#506376}.legend dd{margin:0;font-size:13px;color:#65798b}.legend-fk{display:flex;align-items:center;gap:9px;font-size:13px;color:#65798b;margin-top:15px}.fk-marker{display:inline-block;width:8px;height:8px;border:2px solid #288a91;border-radius:50%;margin:0 5px}
 .canvas-shell{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}.canvas-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#f8fafb;border-bottom:1px solid var(--border);flex-shrink:0}.canvas-bar h2{font-size:17px;margin:0 0 3px;letter-spacing:-.2px}.canvas-bar span{font-size:13px;color:var(--muted)}.canvas-scroll{flex:1;overflow:auto;position:relative;background:#edf2f5;min-height:0}.canvas{position:relative;min-width:100%;min-height:100%;background-image:radial-gradient(#bac7d0 0.9px,transparent 0.9px);background-size:20px 20px;transform-origin:top left}.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.edge-hit{pointer-events:stroke;cursor:pointer}.edge-path{fill:none;stroke:#66889a;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}.edge-tag{fill:#1e6170;font-size:13px;font-weight:780;paint-order:stroke;stroke:#edf2f5;stroke-width:5px;stroke-linejoin:round}.node{position:absolute;width:var(--card-width);background:#fff;border:1px solid #9cadb8;border-radius:9px;overflow:hidden;box-shadow:0 4px 12px #24364e12;z-index:2;user-select:none;touch-action:none}.node.selected{border-color:#0a7e83;box-shadow:0 0 0 2px #0a7e8333,0 6px 18px #20465422;z-index:3}.node.target{cursor:crosshair}.node.target:hover{border-color:#0a7e83;box-shadow:0 0 0 2px #0a7e8355}.node-head{height:45px;padding:0 12px;background:#27465b;color:white;display:flex;align-items:center;gap:8px;cursor:grab}.node-head:active{cursor:grabbing}.target .node-head{cursor:crosshair}.node-head strong{font-size:15px;font-weight:650;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex:1}.node-head svg{width:17px;height:17px;flex-shrink:0;color:#c4d6e1}.node-edit{border:0;color:#d9e7ee;background:transparent;font-size:20px;line-height:18px;padding:5px 6px;border-radius:5px}.node-edit:hover{background:#ffffff20}.node-fields{padding:4px 0}.field-row{min-height:35px;padding:6px 10px 6px 9px;display:flex;gap:7px;align-items:center;border-bottom:1px solid #eef2f5;position:relative}.field-row:last-child{border-bottom:0}.field-icon{width:17px;height:18px;display:grid;place-items:center;flex-shrink:0}.field-icon svg{width:17px;height:17px;color:#9e761f}.field-name{font-size:14px;color:#243646;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.field-row.key .field-name{font-weight:680}.flags{display:flex;gap:3px;flex-shrink:0}.flag{font-size:10px;line-height:16px;letter-spacing:.1px;font-weight:740;color:#586b7c;background:#eef2f5;padding:0 4px;border-radius:3px}.flag.pk{color:#8a671b;background:#fff1cd}.group-unique{padding:7px 10px;font-size:12px;background:#f2f7f8;border-top:1px solid #e3eaee;color:#526c7c}.empty-fields{font-size:13px;color:#8a99a3;padding:12px}.empty{position:absolute;left:45%;top:40%;transform:translate(-50%,-50%);text-align:center;min-width:270px;z-index:3}.empty-icon{font-size:36px;color:#668c99}.empty h2{font-size:19px;color:#2d485a}.empty p{color:#6b808d;font-size:14px;margin-bottom:20px}.canvas-footer{display:flex;align-items:center;gap:12px;min-height:54px;background:#fff;border-top:1px solid var(--border);padding:8px 16px;flex-shrink:0}.guide{display:flex;align-items:center;gap:8px;flex:1;font-size:13px;color:#67808b}.guide svg{height:20px;width:20px;flex-shrink:0;color:#6b95a1}.guide.active{color:#086c70;font-weight:660}.zoom{display:flex;align-items:center;border:1px solid var(--border);border-radius:7px;white-space:nowrap}.zoom button{border:0;background:#fff;color:#2f485a;min-height:30px;padding:5px 10px;font-size:14px}.zoom button:first-child{border-radius:7px 0 0 7px}.zoom button:last-child{border-radius:0 7px 7px 0}.zoom button:hover{background:#eef5f7}
@@ -76,6 +76,19 @@
 /* Die Ansichtsleiste bleibt rechts, unabhängig von verfügbaren Aktionen. */
 .canvas-actions{margin-left:auto;justify-content:flex-end}
 .view-switch{flex-shrink:0}
+/* Illustrative, nicht zum eigentlichen Modell gehörende Beispieldaten. */
+.sample-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sample-option{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:#425b6b;white-space:nowrap;cursor:pointer}
+.sample-option input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.sample-option:has(input:disabled){opacity:.42;cursor:default}
+.sample-table td{color:#263544;padding:9px 20px;font-variant-numeric:tabular-nums;min-width:80px}
+.sample-table tr:nth-child(even) td{background:#f8fafb}
+.sample-table tr.sample-ref-row td{background:#e5f3f2}
+.sample-table td.sample-ref-key{background:#c9e8e4!important;color:#085861;font-weight:700}
+.sample-table td.sample-ref-source{background:#dceeee!important;box-shadow:inset 0 0 0 2px #0e7e85}
+.sample-fk-button{display:inline-block;font:inherit;color:#08747b;border:0;background:transparent;padding:0 2px;border-radius:3px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8fbfc1;cursor:pointer;text-align:left}
+.sample-fk-button:hover{background:#dceeee;text-decoration-color:#08747b}
+.sample-fk-button:focus-visible{outline:2px solid #08747b;outline-offset:3px}
 
 </style></head>
 <body>
@@ -101,7 +114,7 @@
     <div class="side-bottom"><div class="legend" id="modelLegend"><h3>Constraints</h3><dl><div><dt>PK</dt><dd>Primary Key</dd></div><div><dt>NN</dt><dd>Not Null</dd></div><div><dt>UQ</dt><dd>Unique</dd></div><div><dt>AI</dt><dd>Auto Increment</dd></div></dl><div class="legend-fk"><span class="fk-marker"></span> Fremdschlüssel</div></div><div class="legend" id="altLegend" hidden><h3>Notation</h3><div class="alt-legend-item"><span class="pk-sample">PK</span> Primärschlüssel</div><div class="alt-legend-item"><span class="fk-sample">↑</span> Fremdschlüssel</div></div></div>
   </aside>
   <section class="canvas-shell" aria-label="Modellierungsfläche">
-    <div class="canvas-bar"><div><h2 id="viewHeading">Modellierungsfläche</h2><span id="schemaCount"></span></div><div class="canvas-actions"><button id="copySQL" class="btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M16 7V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></svg> Code kopieren</button><button id="arrangeBtn" class="btn quiet" title="Relationen automatisch anordnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Anordnen</button><div class="view-switch" role="group" aria-label="Darstellung"><button class="view-btn active" data-view="modell" aria-pressed="true">Modell</button><button class="view-btn" data-view="tabellen" aria-pressed="false">Tabellen</button><button class="view-btn" data-view="menge" aria-pressed="false">Mengen</button><button class="view-btn" data-view="sql" aria-pressed="false">SQL</button></div></div></div>
+    <div class="canvas-bar"><div><h2 id="viewHeading">Modellierungsfläche</h2><span id="schemaCount"></span></div><div class="canvas-actions"><div class="sample-controls" id="sampleControls" hidden><label class="sample-option"><input type="checkbox" id="sampleToggle"> Beispieldaten</label><button class="btn quiet" id="sampleRegenerate" title="Neue zufällige Beispieldaten erzeugen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6M4 19v-6h6"/><path d="M5.5 9A7 7 0 0 1 17 6.5l3 4.5M4 13l3 4.5A7 7 0 0 0 18.5 15"/></svg> Neu generieren</button></div><button id="copySQL" class="btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M16 7V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></svg> Code kopieren</button><button id="arrangeBtn" class="btn quiet" title="Relationen automatisch anordnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Anordnen</button><div class="view-switch" role="group" aria-label="Darstellung"><button class="view-btn active" data-view="modell" aria-pressed="true">Modell</button><button class="view-btn" data-view="tabellen" aria-pressed="false">Tabellen</button><button class="view-btn" data-view="menge" aria-pressed="false">Mengen</button><button class="view-btn" data-view="sql" aria-pressed="false">SQL</button></div></div></div>
     <div class="canvas-scroll" id="canvasScroll">
       <div class="canvas" id="canvas"><svg id="edges" class="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="nodes"></div><div id="selectionFrame" class="selection-frame" hidden aria-hidden="true"></div><div id="empty" class="empty" hidden><div class="empty-icon">⊞</div><h2>Dein Schema ist noch leer</h2><p>Lege eine Relation mit ihren Attributen an.</p><button class="btn primary" id="emptyAdd">＋ Relation anlegen</button></div></div>
       <div id="altView" class="alt-view" hidden></div>
@@ -132,6 +145,7 @@ function example(){
 const blank=()=>({relations:[],links:[]});
 let model=blank(), mode=null, first=null, selection=new Set(), zoom=1, draft=null, editingId=null, history=[], confirmAction=null, toastTimer=null;
 let view="modell", snapGrid=true, currentFileName="Relationenschema", dirty=false;
+let showSamples=false,sampleData=null,sampleHighlight=null;
 let savedFingerprint=JSON.stringify({model,snapGrid});
 const rel=id=>model.relations.find(r=>r.id===id);
 const allFK=()=>new Set(model.links.flatMap(l=>l.pairs.map(p=>p.to)));
@@ -157,7 +171,8 @@ function updateGuide(){
   document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===mode);b.setAttribute("aria-pressed",b.dataset.mode===mode);});
   $("cancelMode").hidden=!mode;$("guide").classList.toggle("active",!!mode);
   const s=$("guide").querySelector("span");
-  if(view!=="modell")s.textContent="Nur Ansicht · Änderungen sind in der Modellansicht möglich.";
+  if(view==="tabellen"&&showSamples)s.textContent=sampleHighlight?("Fremdschlüssel: "+(rel(sampleHighlight.link.to)?.name||"")+" → "+(rel(sampleHighlight.link.from)?.name||"")):"Beispieldaten · Klicke auf einen Fremdschlüsselwert, um den zugehörigen Datensatz zu markieren.";
+  else if(view!=="modell")s.textContent="Nur Ansicht · Änderungen sind in der Modellansicht möglich.";
   else if(!mode)s.textContent=selection.size>1?selection.size+" Relationen ausgewählt · Gemeinsam am Kopf einer Relation verschieben.":"Relationen verschieben, per Doppelklick bearbeiten oder mit einem Auswahlrahmen markieren.";
   else if(!first)s.textContent=mode==="n:m"?"n:m · Wähle die erste Relation.":mode==="1:n"?"1:n · Wähle die Relation auf der 1-Seite.":"1:1 · Wähle die Relation, deren Primärschlüssel referenziert wird.";
   else s.textContent=mode==="n:m"?"n:m · Wähle die zweite Relation (auch dieselbe Relation möglich).":mode==="1:n"?"1:n · Wähle die Relation auf der n-Seite (auch dieselbe Relation möglich).":"1:1 · Wähle die Relation, die den Fremdschlüssel erhalten soll (auch dieselbe Relation möglich).";
@@ -187,6 +202,7 @@ function updateViewControls(){
   $("undoBtn").disabled=!isModel||!history.length;
   $("exportBtn").disabled=!model.relations.length;$("texBtn").disabled=!model.relations.length;$("copySQL").hidden=view!=="sql";$("copySQL").disabled=!model.relations.length;$("arrangeBtn").hidden=!isModel;
   $("snapGrid").checked=snapGrid;
+  $("sampleControls").hidden=view!=="tabellen";$("sampleToggle").checked=showSamples;$("sampleToggle").disabled=!model.relations.length;$("sampleRegenerate").hidden=!showSamples;$("sampleRegenerate").disabled=!model.relations.length;
 }
 function schemaAttr(a,fk){
   const outer=make("span","schema-attr");
@@ -202,14 +218,38 @@ function renderAlternative(){
     const b=make("button","btn primary","Zur Modellansicht");b.onclick=()=>setView("modell");empty.append(b);el.append(empty);return;
   }
   if(view==="sql"){renderSQL(el);return;}
+  let examples=null;
+  if(view==="tabellen"&&showSamples){
+    try{examples=ensureSampleData();}catch(err){showSamples=false;sampleData=null;sampleHighlight=null;updateViewControls();updateGuide();notice("Beispieldaten konnten nicht erzeugt werden",err.message);}
+  }
   for(const r of model.relations){
     const block=make("section","alt-block");block.id="alt-"+r.id;
     if(view==="tabellen"){
       block.append(make("h3","alt-name",r.name));
-      const table=make("table","schema-table");const thead=make("thead");const head=make("tr");const tbody=make("tbody");const row=make("tr");
-      for(const a of r.attrs){const th=make("th");th.scope="col";th.append(schemaAttr(a,fk));head.append(th);row.append(make("td","","…"));}
-      if(!r.attrs.length){head.append(make("th","","Keine Attribute"));row.append(make("td","","…"));}
-      thead.append(head);tbody.append(row);table.append(thead,tbody);block.append(table);
+      const table=make("table","schema-table"+(examples?" sample-table":""));const thead=make("thead");const head=make("tr");const tbody=make("tbody");
+      for(const a of r.attrs){const th=make("th");th.scope="col";th.append(schemaAttr(a,fk));head.append(th);}
+      if(!r.attrs.length)head.append(make("th","","Keine Attribute"));
+      thead.append(head);
+      if(examples&&r.attrs.length){
+        const records=examples.rows.get(r.id)||[];
+        records.forEach((record,i)=>{
+          const row=make("tr","sample-data-row");row.id=sampleRowId(r.id,i);
+          for(const a of r.attrs){
+            const td=make("td","sample-cell");td.id=sampleCellId(a.id,i);
+            const value=record.get(a.id)??"";
+            if(fk.has(a.id)){
+              const link=model.links.find(l=>l.to===r.id&&l.pairs.some(p=>p.to===a.id));
+              const button=make("button","sample-fk-button",value);button.type="button";button.title="Referenzierten Datensatz in "+rel(link.from).name+" markieren";button.setAttribute("aria-label",a.name+" "+value+" – Datensatz in "+rel(link.from).name+" anzeigen");button.onclick=()=>activateSampleReference(link,i);td.append(button);
+            }else td.textContent=value;
+            row.append(td);
+          }
+          tbody.append(row);
+        });
+      }else{
+        const row=make("tr");for(const a of r.attrs)row.append(make("td","","…"));
+        if(!r.attrs.length)row.append(make("td","","…"));tbody.append(row);
+      }
+      table.append(thead,tbody);block.append(table);
     }else{
       const row=make("div","set-row");row.append(make("strong","",r.name));
       const attrs=make("span","set-attrs");attrs.append(document.createTextNode("{"));
@@ -218,6 +258,7 @@ function renderAlternative(){
     }
     el.append(block);
   }
+  if(examples)paintSampleHighlight(false);
 }
 function render(){
   const fk=allFK(), nodes=$("nodes"), list=$("relationList");nodes.replaceChildren();list.replaceChildren();
@@ -503,7 +544,7 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(mode==
 $("cancelMode").onclick=()=>setMode(null);
 $("undoBtn").onclick=undo;
 function replaceModel(newModel, newSnap=snapGrid, fileName="Relationenschema",asSaved=false){
-  checkpoint();model=newModel;snapGrid=newSnap;currentFileName=fileName;view="modell";mode=null;first=null;selection.clear();zoom=1;
+  checkpoint();model=newModel;snapGrid=newSnap;currentFileName=fileName;view="modell";mode=null;first=null;selection.clear();zoom=1;showSamples=false;sampleData=null;sampleHighlight=null;
   if(asSaved)markSaved();else save();render();$("canvasScroll").scrollTo(0,0);
 }
 function confirmReplace(title,message,callback){if(model.relations.length)confirm(title,message,callback);else callback();}
@@ -671,19 +712,34 @@ function writeAttr(c,a,fk,x,y,size,weight){
   return x+width+(fk.has(a.id)?2+write(c,"↑",x+width+2,y,size,600,"#244a5e"):0);
 }
 function exportTables(){
-  const fk=allFK(),pad=32;
-  const tables=model.relations.map(r=>{const widths=r.attrs.map(a=>Math.max(90,Math.ceil(attrWidth(a,fk,15,600)+40)));if(!widths.length)widths.push(170);return {r,widths,w:widths.reduce((a,b)=>a+b,0)};});
+  const fk=allFK(),pad=32,data=showSamples?ensureSampleData():null;
+  const records=r=>data&&r.attrs.length?data.rows.get(r.id):[null];
+  const tables=model.relations.map(r=>{
+    const rows=records(r),rowH=data&&r.attrs.length?36:42;
+    const widths=r.attrs.map(a=>Math.max(90,Math.ceil(Math.max(attrWidth(a,fk,15,600),...rows.map(row=>measure(row?.get(a.id)??"…",14,400)))+40)));
+    if(!widths.length)widths.push(170);
+    return {r,rows,rowH,widths,w:widths.reduce((a,b)=>a+b,0),h:35+42+rows.length*rowH+30};
+  });
   const w=Math.max(300,...tables.map(t=>Math.max(t.w,measure(t.r.name,18,700))))+pad*2;
-  const h=pad*2+tables.length*142-28;
-  const {canvas,c}=exportSurface(w,h);
-  let y=pad;
-  for(const {r,widths} of tables){
+  const h=pad*2+tables.reduce((acc,t)=>acc+t.h,0)-30;
+  const {canvas,c}=exportSurface(w,h);let y=pad;
+  for(const {r,rows,rowH,widths,h} of tables){
     write(c,r.name,pad,y+12,18,700);let x=pad,top=y+35;
     widths.forEach((cw,i)=>{
-      c.fillStyle="#edf3f6";c.fillRect(x,top,cw,42);c.strokeStyle="#879ba8";c.lineWidth=1;c.strokeRect(x,top,cw,42);c.strokeRect(x,top+42,cw,42);
-      if(r.attrs[i])writeAttr(c,r.attrs[i],fk,x+20,top+21,15,600);else write(c,"Keine Attribute",x+20,top+21,15,600);
-      write(c,"…",x+20,top+63,15,400,"#6e7c87");x+=cw;
-    });y+=142;
+      const a=r.attrs[i];
+      c.fillStyle="#edf3f6";c.fillRect(x,top,cw,42);c.strokeStyle="#879ba8";c.lineWidth=1;c.strokeRect(x,top,cw,42);
+      if(a)writeAttr(c,a,fk,x+20,top+21,15,600);else write(c,"Keine Attribute",x+20,top+21,15,600);
+      rows.forEach((row,j)=>{
+        const yy=top+42+j*rowH,isRefRow=!!(data&&sampleHighlight&&sampleHighlight.link.from===r.id&&sampleHighlight.sourceRow===j);
+        const isRefKey=!!(a&&isRefRow&&sampleHighlight.link.pairs.some(p=>p.from===a.id));
+        const isRefSource=!!(data&&a&&sampleHighlight&&sampleHighlight.link.to===r.id&&sampleHighlight.row===j&&sampleHighlight.link.pairs.some(p=>p.to===a.id));
+        c.fillStyle=isRefKey?"#c9e8e4":isRefSource?"#dceeee":isRefRow?"#e5f3f2":row&&j%2?"#f8fafb":"#fff";
+        c.fillRect(x,yy,cw,rowH);c.strokeStyle="#879ba8";c.lineWidth=1;c.strokeRect(x,yy,cw,rowH);
+        if(isRefSource){c.strokeStyle="#0e7e85";c.lineWidth=2;c.strokeRect(x+1.5,yy+1.5,cw-3,rowH-3);}
+        write(c,a&&row?row.get(a.id):"…",x+20,yy+rowH/2,row?14:15,isRefKey?700:400,row?(a&&fk.has(a.id)?"#08747b":"#263544"):"#6e7c87");
+      });
+      x+=cw;
+    });y+=h;
   }
   return canvas;
 }
@@ -840,6 +896,290 @@ function exportSQL(){
   }
   return canvas;
 }
+
+</script>
+<script>
+// Beispieldaten: keine Datentypen oder Modellinformationen werden verändert.
+const SAMPLE_COUNT=5;
+const SAMPLE_CELL_LIMIT=15000;
+function sampleSignature(schema){
+  return JSON.stringify({relations:schema.relations.map(r=>({id:r.id,name:r.name,attrs:r.attrs})),links:schema.links});
+}
+function inferSampleKind(name,isKey=false){
+  const words=name.replace(/([A-ZÄÖÜ]+)([A-ZÄÖÜ][a-zäöüß])/g,"$1 $2").replace(/([a-zäöüß0-9])([A-ZÄÖÜ])/g,"$1 $2").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ß/g,"ss").split(/[^a-z0-9]+/).filter(Boolean);
+  const t=words.join(""),has=(...items)=>items.some(x=>words.includes(x)),contains=(...items)=>items.some(x=>t.includes(x));
+  if(!t)return isKey?"id":"generic";
+  if(contains("email","emailadresse","mailaddress")||has("mail"))return "email";
+  if(contains("postleitzahl","postalcode","postcode","zipcode")||has("plz","zip"))return "postal";
+  if(contains("telefon","telephone","phonenumber","mobilnummer","handynummer")||has("phone","tel","mobile","handy"))return "phone";
+  if(contains("hausnummer","streetnumber","housenumber")||has("hausnr"))return "quantity";
+  if(has("id","nr","nummer","number","identifier")||/(?:id|nr|nummer|number)$/.test(t)&&!["valid","invalid","paid","solid","fluid","acid","rapid","hybrid"].includes(t))return "id";
+  if(contains("geburtsdatum","birthdate","birthday","dateofbirth","geburtstag"))return "birthday";
+  if(contains("datetime","timestamp","zeitstempel","createdat","updatedat","erstelltam","geaendertam","geandertam"))return "datetime";
+  if(contains("datum","date","dayof","liefertermin","bestelltag","rechnungsdatum")||has("tag","termin"))return "date";
+  if(contains("uhrzeit","timeofday")||has("time","zeit","startzeit","endzeit"))return "time";
+  if(has("jahr","year","baujahr")||contains("birthyear","geburtsjahr"))return "year";
+  if(contains("firstname","givenname","vorname","forename"))return "first";
+  if(contains("lastname","surname","familyname","nachname","familienname")||has("last","surname"))return "last";
+  if(contains("username","benutzername","loginname")||has("login"))return "username";
+  if(contains("companyname","firmenname","organisation","organization","unternehmen","company")||has("firma"))return "company";
+  if(contains("fullname","vollname","personname","kundenname","mitarbeitername","customername")||t==="name")return t==="name"?"last":"fullname";
+  if(contains("street","strasse")||has("str"))return "street";
+  if(contains("anschrift","adresse","address"))return "address";
+  if(contains("stadt","wohnort","city","town","municipality")||has("ort","location"))return "city";
+  if(contains("country","landercode","landcode")||has("land","staat","country"))return "country";
+  if(contains("preis","price","cost","kosten","betrag","totalamount","invoiceamount","paymentamount","amountdue","salary","gehalt","gesamtwert","summe","total","umsatz","revenue"))return "price";
+  if(contains("stuckzahl","stueckzahl","quantity","anzahl","menge","count","stock","bestand")||has("qty","units","pieces","amount"))return "quantity";
+  if(contains("gewicht","weight","lange","laenge","length","breite","width","hohe","height","volumen","volume","temperature","temperatur"))return "decimal";
+  if(contains("active","enabled","aktiv","inaktiv","disabled","available","verfugbar","verfuegbar","bezahlt","bezahltflag")||has("bool","boolean","paid","visible","sichtbar"))return "boolean";
+  if(contains("status","state","zustand"))return "status";
+  if(contains("farbe","color","colour"))return "color";
+  if(has("material")||contains("materialtype","materialart"))return "material";
+  if(contains("artikelname","productname","produktname","bezeichnung","description","beschreibung","itemname","artikel","product","produkt")||has("title","titel","name"))return "description";
+  if(has("alter","age")||contains("lebensalter","kundenalter","personage"))return "age";
+  return isKey?"id":"generic";
+}
+const samplePools={
+  first:["Anna","Felix","Laura","Leon","Mia","Lukas","Hannah","Noah","Sofia","Jonas","Lena","Emil","Clara","Paul","Emma","Ben","Amira","Elias","Mila","Finn","Ella","David","Nora","Sophie","Max","Ida","Marie","Tom","Aylin","Leo","Alex","Sam"],
+  last:["Müller","Weber","Schneider","Fischer","Wagner","Becker","Schmidt","Hoffmann","Koch","Neumann","Bauer","Klein","Wolf","Schröder","Richter","Braun","König","Hartmann","Schwarz","Krause","Peters","Demir","Nguyen","Smith","Taylor","Brown","Clark","Martin","Lee","Schulz"],
+  street:["Bergstraße","Hauptstraße","Gartenweg","Lindenstraße","Rosenweg","Bahnhofstraße","Ahornweg","Schulstraße","Kirchplatz","Wiesenweg","Parkstraße","Ringstraße","Feldweg","Buchenweg","Birkenweg","Marktplatz","Seestraße"],
+  city:["München","Nürnberg","Regensburg","Weiden","Bayreuth","Bamberg","Würzburg","Augsburg","Hof","Passau","Amberg","Erlangen","Ingolstadt","Bremen","Hamburg","Berlin","Leipzig","Dresden","Stuttgart","Rosenheim"],
+  country:["Deutschland","Österreich","Schweiz","Frankreich","Italien","Spanien","Polen","Tschechien","Niederlande","Dänemark","Belgien","Finnland"],
+  company:["Bergmann GmbH","Nordlicht AG","Linden Handel","Morgenrot GmbH","Studio Blau","Futura GmbH","Südwerk KG","Bavaria Service","Eichenwald GmbH","Mainblick AG"],
+  description:["Schreibtisch","Monitor","Tastatur","Notizbuch","Stuhl","Regal","Lampe","Maus","Ordner","Druckerpapier","Kabel","Leuchte","Whiteboard","Werkzeugkasten","Tasche","Becher","USB-Stick","Kopfhörer","Tisch","Lineal","Karton","Adapter","Speicherkarte","Stift"],
+  material:["Papier","Pappe","Kunststoff","Metall","Glas","Holz","Textil","Karton","Aluminium","Stahl"],
+  color:["Rot","Blau","Grün","Gelb","Orange","Schwarz","Weiß","Grau","Türkis","Violett"],
+  status:["offen","in Bearbeitung","abgeschlossen","geplant","bestätigt"]
+};
+function sampleInt(rng,min,max){return min+Math.floor(rng()*(max-min+1));}
+function samplePick(rng,pool){return pool[sampleInt(rng,0,pool.length-1)];}
+function sampleDigits(n,width=2){return String(n).padStart(width,"0");}
+function sampleDate(rng,kind="date",offset=null){
+  const now=new Date(),year=now.getFullYear();
+  const y=kind==="birthday"?year-sampleInt(rng,16,75):year;
+  const d=offset===null?new Date(y,sampleInt(rng,0,11),sampleInt(rng,1,28)):new Date(y,0,1+offset);
+  const date=sampleDigits(d.getDate())+"."+sampleDigits(d.getMonth()+1)+"."+d.getFullYear();
+  return kind==="datetime"?date+" "+sampleDigits(sampleInt(rng,7,19))+":"+sampleDigits(sampleInt(rng,0,59)):date;
+}
+function sampleSlug(s){return s.normalize("NFD").replace(/\p{M}/gu,"").replace(/ß/g,"ss").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function sampleValue(kind,rng,row,serial){
+  const pick=pool=>samplePick(rng,pool),num=(a,b)=>sampleInt(rng,a,b);
+  if(samplePools[kind]&&kind!=="street")return pick(samplePools[kind]);
+  switch(kind){
+    case "id":return String(num(11,199));
+    case "fullname":return pick(samplePools.first)+" "+pick(samplePools.last);
+    case "street":return pick(samplePools.street)+" "+num(1,98);
+    case "address":return pick(samplePools.street)+" "+num(1,98)+", "+pick(samplePools.city);
+    case "postal":return String(num(10115,99998));
+    case "phone":return "0123 "+sampleDigits(num(100000,999999),6);
+    case "email":return sampleSlug(pick(samplePools.first))+"."+sampleSlug(pick(samplePools.last))+"@example.test";
+    case "username":return sampleSlug(pick(samplePools.first))+"."+sampleSlug(pick(samplePools.last))+num(1,99);
+    case "birthday":case "date":case "datetime":return sampleDate(rng,kind);
+    case "time":return sampleDigits(num(7,19))+":"+sampleDigits(num(0,59));
+    case "year":return String(new Date().getFullYear()-num(0,35));
+    case "quantity":return String(num(1,50));
+    case "age":return String(num(18,76));
+    case "price":return (num(199,99999)/100).toFixed(2).replace(".",",");
+    case "decimal":return (num(10,9990)/100).toFixed(2).replace(".",",");
+    case "boolean":return rng()<.5?"true":"false";
+    default:return "Wert "+num(1,999);
+  }
+}
+function sampleFallback(kind,rng,serial){
+  switch(kind){
+    case "id":case "quantity":case "age":case "postal":case "year":return String(10000+serial);
+    case "price":case "decimal":return ((100000+serial)/100).toFixed(2).replace(".",",");
+    case "birthday":case "date":case "datetime":return sampleDate(rng,kind,serial);
+    case "email":return "beispiel."+serial+"@example.test";
+    case "phone":return "0123 "+(1000000+serial);
+    case "time":return sampleDigits(Math.floor(serial/60)%24)+":"+sampleDigits(serial%60);
+    case "boolean":case "generic":return "Wert "+serial;
+    default:return sampleValue(kind,rng,0,serial)+" "+serial;
+  }
+}
+function makeSampleJunctions(schema,count,rng){
+  const attrs=[],byId=new Map(),constraints=[],aiFields=[],targetFields=new Set(),sourceFields=new Set();
+  for(const l of schema.links)for(const p of l.pairs){sourceFields.add(p.from);targetFields.add(p.to);}
+  for(const r of schema.relations){
+    const pk=r.attrs.filter(a=>a.pk).map(a=>a.id);if(pk.length)constraints.push(pk);
+    for(const a of r.attrs){
+      const meta={a,r,base:attrs.length*count,kind:inferSampleKind(a.name,a.pk),fk:targetFields.has(a.id),source:sourceFields.has(a.id)};
+      attrs.push(meta);byId.set(a.id,meta);
+      if(a.uq||a.ai)constraints.push([a.id]);if(a.ai)aiFields.push(meta);
+    }
+  }
+  for(const l of schema.links)if(l.kind==="1:1"&&l.pairs.length>1)constraints.push(l.pairs.map(p=>p.to));
+  const size=attrs.length*count;
+  if(size>SAMPLE_CELL_LIMIT)throw new Error("Das Schema ist zu umfangreich für die Beispieldaten-Ansicht (maximal "+SAMPLE_CELL_LIMIT+" Zellen).");
+  const rules=schema.links.map(l=>{
+    const targets=new Set(l.pairs.map(p=>p.to));
+    return {link:l,injective:l.kind==="1:1"||constraints.some(g=>g.every(id=>targets.has(id)))};
+  });
+  const sequence=()=>Array.from({length:count},(_,i)=>i);
+  function shuffle(){
+    const m=sequence();
+    for(let i=m.length-1;i>0;i--){const j=sampleInt(rng,0,i);[m[i],m[j]]=[m[j],m[i]];}return m;
+  }
+  function randomMap(rule){
+    const recursive=rule.link.from===rule.link.to;
+    if(rule.injective){
+      const m=shuffle();
+      if(recursive&&count>1&&m.some((v,i)=>v===i)){const shift=sampleInt(rng,1,count-1);return m.map((_,i)=>(i+shift)%count);}
+      return m;
+    }
+    const m=sequence().map(i=>{
+      let j=sampleInt(rng,0,count-1);
+      if(recursive&&count>1&&j===i)j=(i+sampleInt(rng,1,count-1))%count;
+      return j;
+    });
+    if(count>1&&new Set(m).size===count){
+      // Zeige ein tatsächliches Mehrfachvorkommen, sofern die übrigen Constraints es erlauben.
+      outer:for(let i=count-1;i>=0;i--)for(let j=0;j<count;j++)if(i!==j&&(!recursive||m[j]!==i)){m[i]=m[j];break outer;}
+    }
+    return m;
+  }
+  function evaluate(mappings){
+    const parent=Int32Array.from({length:size},(_,i)=>i),rank=new Uint8Array(size);
+    function find(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}return i;}
+    function union(a,b){a=find(a);b=find(b);if(a===b)return;if(rank[a]<rank[b])[a,b]=[b,a];parent[b]=a;if(rank[a]===rank[b])rank[a]++;}
+    for(const l of schema.links){
+      const mapping=mappings.get(l.id);
+      for(const p of l.pairs){
+        const src=byId.get(p.from),dst=byId.get(p.to);
+        if(!src||!dst)return null;
+        for(let i=0;i<count;i++)union(src.base+mapping[i],dst.base+i);
+      }
+    }
+    const roots=Int32Array.from(parent,(_,i)=>find(i));
+    const fixed=new Map();
+    for(const a of aiFields)for(let i=0;i<count;i++){
+      const root=roots[a.base+i],value=String(i+1);
+      if(fixed.has(root)&&fixed.get(root)!==value)return null;fixed.set(root,value);
+    }
+    // Unterschiedliche DSU-Wurzeln mit demselben festen AI-Wert sind dennoch gleich.
+    const tag=root=>fixed.has(root)?"A"+fixed.get(root):"R"+root;
+    for(const group of constraints){
+      const seen=new Set(),fields=group.map(id=>byId.get(id));
+      for(let i=0;i<count;i++){
+        const key=fields.map(a=>tag(roots[a.base+i])).join("|");
+        if(seen.has(key))return null;seen.add(key);
+      }
+    }
+    return {roots,fixed,mappings};
+  }
+  let solved=null;
+  for(let attempt=0;attempt<(rules.length?36:1);attempt++){
+    const maps=new Map(rules.map(rule=>[rule.link.id,randomMap(rule)]));
+    solved=evaluate(maps);if(solved)break;
+  }
+  if(!solved){
+    // Identische Zeilenindizes lösen auch Zyklen, referenzierte PK/FK-Kombinationen und AI.
+    const maps=new Map(rules.map(rule=>[rule.link.id,sequence()]));
+    solved=evaluate(maps);
+    if(!solved)throw new Error("Die gewählten Schlüssel- und Eindeutigkeitsbedingungen können nicht gleichzeitig erfüllt werden.");
+    // Gültige Grundlösung schrittweise variieren; nur weiterhin gültige Varianten übernehmen.
+    let budget=76;
+    for(const rule of rules){
+      for(let attempt=0;attempt<5&&budget>0;attempt++,budget--){
+        const trial=new Map(solved.mappings);trial.set(rule.link.id,randomMap(rule));
+        const result=evaluate(trial);if(result){solved=result;break;}
+      }
+      if(budget<=0)break;
+    }
+  }
+  return {attrs,byId,constraints,roots:solved.roots,fixed:solved.fixed,mappings:solved.mappings};
+}
+function generateSampleData(schema,rng=Math.random,count=SAMPLE_COUNT){
+  const plan=makeSampleJunctions(schema,count,rng),{attrs,roots,fixed}=plan;
+  const info=new Map();
+  for(const meta of attrs)for(let i=0;i<count;i++){
+    const root=roots[meta.base+i];
+    let entry=info.get(root);
+    const relevant=meta.a.pk||meta.a.uq||meta.a.ai||meta.fk||meta.source;
+    const priority=(meta.a.ai?100:0)+(meta.a.pk&&!meta.fk?20:meta.a.pk?10:0)+(!meta.fk?5:0)+(meta.kind!=="generic"?2:0);
+    if(!entry){entry={meta,row:i,relevant,priority};info.set(root,entry);}
+    else{entry.relevant ||= relevant;if(priority>entry.priority){entry.meta=meta;entry.row=i;entry.priority=priority;}}
+  }
+  const values=new Map(fixed),usedKeys=new Set(fixed.values());let serial=1000;
+  // Schlüsselbezogene Werte reservieren; alle Verweise auf dieselbe Wurzel erhalten exakt diesen Wert.
+  for(const [root,entry] of info){
+    if(values.has(root)||!entry.relevant)continue;
+    let kind=entry.meta.kind;
+    if(kind==="boolean")kind="generic"; // Namenstyp ist nur ein Hinweis, Constraints haben Vorrang.
+    let value;
+    for(let i=0;i<35;i++){
+      const c=sampleValue(kind,rng,entry.row,serial);
+      if(!usedKeys.has(c)){value=c;break;}
+    }
+    for(let i=0;i<80&&value===undefined;i++){
+      const c=sampleFallback(kind,rng,++serial);if(!usedKeys.has(c))value=c;
+    }
+    while(value===undefined){const c="Wert "+(++serial);if(!usedKeys.has(c))value=c;}
+    usedKeys.add(value);values.set(root,value);
+  }
+  for(const [root,entry] of info)if(!values.has(root))values.set(root,sampleValue(entry.meta.kind,rng,entry.row,++serial));
+  const rows=new Map(schema.relations.map(r=>[r.id,Array.from({length:count},()=>new Map())]));
+  for(const meta of attrs)for(let i=0;i<count;i++)rows.get(meta.r.id)[i].set(meta.a.id,values.get(roots[meta.base+i]));
+  const result={rows,mappings:plan.mappings,count,signature:sampleSignature(schema)};
+  if(!validateSampleData(schema,result))throw new Error("Die erzeugten Beispieldaten erfüllen nicht alle Bedingungen. Bitte erneut generieren.");
+  return result;
+}
+function validateSampleData(schema,data){
+  const rows=data.rows;
+  for(const r of schema.relations){
+    const list=rows.get(r.id);if(!list||list.length!==data.count)return false;
+    const pk=r.attrs.filter(a=>a.pk);
+    if(pk.length&&new Set(list.map(row=>JSON.stringify(pk.map(a=>row.get(a.id))))).size!==list.length)return false;
+    for(const a of r.attrs){
+      const values=list.map(row=>row.get(a.id));
+      if(values.some(v=>v===undefined||v===null||v===""))return false;
+      if(a.uq&&new Set(values).size!==list.length)return false;
+      if(a.ai&&values.some((v,i)=>v!==String(i+1)))return false;
+    }
+  }
+  for(const l of schema.links){
+    const src=rows.get(l.from),dst=rows.get(l.to),map=data.mappings.get(l.id);if(!src||!dst||!map)return false;
+    for(let i=0;i<dst.length;i++){
+      if(!src[map[i]]||l.pairs.some(p=>dst[i].get(p.to)!==src[map[i]].get(p.from)))return false;
+    }
+    if(l.kind==="1:1"&&new Set(dst.map(r=>JSON.stringify(l.pairs.map(p=>r.get(p.to))))).size!==dst.length)return false;
+  }
+  return true;
+}
+function ensureSampleData(){
+  const signature=sampleSignature(model);
+  if(!sampleData||sampleData.signature!==signature){sampleHighlight=null;sampleData=generateSampleData(model);}
+  return sampleData;
+}
+function sampleRowId(id,row){return "sample-row-"+id+"-"+row;}
+function sampleCellId(id,row){return "sample-cell-"+id+"-"+row;}
+function activateSampleReference(link,row){
+  const data=ensureSampleData(),sourceRow=data.mappings.get(link.id)?.[row];
+  if(sourceRow===undefined)return;
+  if(sampleHighlight?.link.id===link.id&&sampleHighlight.row===row){sampleHighlight=null;paintSampleHighlight(false);return;}
+  sampleHighlight={link,row,sourceRow};paintSampleHighlight(true);
+}
+function paintSampleHighlight(scroll){
+  const container=$("altView");
+  for(const cls of ["sample-ref-row","sample-ref-key","sample-ref-source"])for(const el of container.querySelectorAll("."+cls))el.classList.toggle(cls,false);
+  if(sampleHighlight){
+    const {link,row,sourceRow}=sampleHighlight;
+    const target=$(sampleRowId(link.from,sourceRow));
+    target?.classList.toggle("sample-ref-row",true);
+    for(const p of link.pairs){
+      $(sampleCellId(p.from,sourceRow))?.classList.toggle("sample-ref-key",true);
+      $(sampleCellId(p.to,row))?.classList.toggle("sample-ref-source",true);
+    }
+    if(scroll)target?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+  }
+  updateGuide();
+}
+$("sampleToggle").onchange=()=>{
+  showSamples=$("sampleToggle").checked;sampleHighlight=null;render();
+};
+$("sampleRegenerate").onclick=()=>{
+  sampleData=null;sampleHighlight=null;showSamples=true;render();
+};
 
 </script>
 </body></html>
