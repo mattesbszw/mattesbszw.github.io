@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERM-Tool</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--bg:#f4f6f9;--line:#dce1e8;--ink:#17283a;--muted:#607085;--blue:#245ea7;--blue-soft:#eaf1fb;--hover:#f1f4f8;--focus:#2c6fc3}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:7px;min-height:36px;padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}button:hover:not(:disabled){background:var(--hover)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}button:disabled{opacity:.42;cursor:default}button.active{background:var(--blue-soft);color:var(--blue);border-color:#a9c5e9;font-weight:650}button.danger{color:#a12727}button.primary{color:#fff;background:var(--blue);border-color:var(--blue)}button.primary:hover:not(:disabled){background:#194e94}
+header{height:auto;min-height:64px;display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap;z-index:2}header h1{font-size:20px;letter-spacing:-.6px;margin:0 12px 0 0;white-space:nowrap}.brand{display:flex;align-items:center;gap:9px;color:var(--ink)}.brand svg{color:var(--blue)}.top-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sep{width:1px;height:26px;background:var(--line);margin:0 3px}.grow{flex:1}
+.icon{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.workspace{display:flex;flex:1;min-height:0;position:relative}.tools{width:144px;flex-shrink:0;padding:16px 10px;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:5px;overflow:auto}.tools button{justify-content:flex-start;border-color:transparent;padding:10px 9px;min-height:42px;width:100%}.tools button.active{border-color:#c1d5ee}.tools .group-label{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;margin:4px 8px 7px}.tools hr{border:0;border-top:1px solid var(--line);width:100%;margin:12px 0 8px}
+.canvas-wrap{min-width:0;flex:1;position:relative;overflow:hidden;background:#fafbfc}#stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;outline:none}.empty{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted)}.empty h2{font-size:20px;font-weight:650;color:var(--ink);margin:12px 0 4px}.empty p{margin:0;max-width:330px}.empty svg{margin:auto;color:#8296ab;fill:none;stroke:currentColor;stroke-width:1.3}.empty[hidden]{display:none}
+.inspector{width:246px;flex-shrink:0;border-left:1px solid var(--line);background:var(--surface);padding:18px 16px;overflow:auto}.inspector h2{margin:0 0 18px;font-size:15px;font-weight:700}.inspector .muted{color:var(--muted);margin:0 0 14px;font-size:13px}.inspector label{display:block;font-weight:650;margin:15px 0 6px;font-size:12px}.inspector input[type=text],.inspector select{width:100%;border:1px solid #c9d2dd;padding:8px 10px;border-radius:6px;background:#fff;color:var(--ink)}.inspector .check-label{display:flex;align-items:center;gap:8px;font-size:13px;margin:16px 0}.inspector input[type=checkbox]{accent-color:var(--blue);height:17px;width:17px}.inspector .block{display:flex;width:100%;margin-top:19px}.type-tag{font-size:12px;color:var(--blue);font-weight:650;margin:0 0 10px}.field-hint{font-size:12px;color:var(--muted);margin:7px 0}
+footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;border-top:1px solid var(--line);padding:5px 14px;font-size:12px;color:var(--muted)}footer button{padding:3px 8px;min-height:28px}#zoom-value{min-width:44px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}#status{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node{cursor:grab}.node:active{cursor:grabbing}.edge{cursor:pointer}.node text,.edge text{pointer-events:none}.node .shape{stroke:#243b53;stroke-width:1.7;fill:#fff}.node.selected .shape,.node.connecting .shape{stroke:#286fbd;stroke-width:2.5;fill:#edf5ff}.edge .visible{stroke:#364454;stroke-width:1.65;fill:none}.edge.selected .visible{stroke:#286fbd;stroke-width:2.65}.edge .hit{stroke:transparent;stroke-width:18;fill:none}.edge text{fill:#263448;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fafbfc;stroke-width:4px;stroke-linejoin:round}
+#file-input{display:none}.dialog{width:min(440px,calc(100% - 35px));border:1px solid var(--line);border-radius:12px;padding:24px;color:var(--ink);box-shadow:0 12px 50px #192c4230}.dialog::backdrop{background:#15253855}.dialog h2{font-size:18px;margin:0 0 12px}.dialog p{margin:0 0 18px}.dialog menu{display:flex;justify-content:flex-end;gap:8px;margin:18px 0 0;padding:0}
+@media(max-width:850px){.inspector{width:202px;padding:14px 12px}.tools{width:125px;padding:12px 7px}.tools button{padding:8px 5px;font-size:12px}header{padding:8px 10px;gap:7px}header h1{font-size:18px}.sep{display:none}.top-actions button{font-size:12px}}
+@media(max-width:600px){.workspace{flex-direction:column}.tools{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:5px 7px;flex-direction:row;gap:3px;overflow:auto}.tools button{width:auto;min-height:38px;flex-shrink:0;padding:6px 7px}.tools .group-label,.tools hr{display:none}.tools button .icon{width:16px}.inspector{width:auto;max-height:160px;padding:10px 12px;border-left:0;border-top:1px solid var(--line)}.inspector h2{display:none}.inspector .type-tag{display:none}.inspector label{margin:4px 0 4px}.inspector .check-label{margin:7px 0}.inspector .block{margin-top:7px;width:auto}.inspector .muted{margin:0}.inspector .field-hint{display:none}header .brand{width:100%}.top-actions{gap:4px}.top-actions button{padding:5px 6px;min-height:32px}.top-actions .icon{width:14px}.top-actions button[aria-label="Rückgängig"],.top-actions button[aria-label="Wiederholen"]{padding:6px 8px}.grow{display:none}footer{padding:4px 8px;gap:5px}#fit{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg class="icon" style="width:28px;height:28px" viewBox="0 0 24 24"><rect x="2" y="3" width="8" height="6" rx=".7"/><path d="M10 6h4l3 3v3M17 12l5 4-5 4-5-4Z"/><path d="M6 9v7h6"/></svg><h1>ERM-Tool</h1></div>
+ <div class="top-actions">
+  <button id="new" title="Neues Modell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Neu</button>
+  <button id="open" title="Lokale .erm-Datei öffnen"><svg class="icon" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h7v3M3 19l3-10h15l-3 10Z"/></svg>Öffnen</button>
+  <button id="save" title="Modell als .erm-Datei speichern (Strg+S)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4Z M8 3v7h8V3M8 21v-7h8v7"/></svg>Speichern</button>
+  <span class="sep"></span>
+  <button id="undo" aria-label="Rückgängig" title="Rückgängig (Strg+Z)"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 7 7"/></svg></button>
+  <button id="redo" aria-label="Wiederholen" title="Wiederholen (Strg+Y)"><svg class="icon" viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m5-5H11a7 7 0 0 0-7 7"/></svg></button>
+ </div>
+ <div class="grow"></div>
+ <div class="top-actions">
+  <button id="export-svg" title="Modell als SVG exportieren">SVG</button>
+  <button id="export-png" class="primary" title="Modell als PNG exportieren"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>PNG</button>
+ </div>
+ <input id="file-input" type="file" accept=".erm,.json,application/json">
+</header>
+<div class="workspace">
+ <nav class="tools" aria-label="Zeichenwerkzeuge">
+  <span class="group-label">Werkzeuge</span>
+  <button data-tool="select" class="active" aria-pressed="true" title="Auswählen (V)"><svg class="icon" viewBox="0 0 24 24"><path d="m5 3 15 11-7 1-3 6Z"/></svg>Auswählen</button>
+  <button data-tool="entity" aria-pressed="false" title="Entität (E)"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/></svg>Entität</button>
+  <button data-tool="relation" aria-pressed="false" title="Beziehung (B)"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 22 12 12 21 2 12Z"/></svg>Beziehung</button>
+  <button data-tool="attribute" aria-pressed="false" title="Attribut (A)"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>Attribut</button>
+  <button data-tool="key" aria-pressed="false" title="Schlüsselattribut (S)"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="M7 14h10"/></svg>Schlüssel</button>
+  <button data-tool="connect" aria-pressed="false" title="Verbinden (L)"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>Verbinden</button>
+  <hr>
+  <button data-tool="pan" aria-pressed="false" title="Zeichenfläche verschieben (H)"><svg class="icon" viewBox="0 0 24 24"><path d="M8 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-4a2 2 0 0 1 4 0v9a6 6 0 0 1-6 6h-1c-2 0-4-1-5-3l-5-6a2 2 0 0 1 3-3Z"/></svg>Verschieben</button>
+ </nav>
+ <main class="canvas-wrap" aria-label="Zeichenfläche">
+  <svg id="stage" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="ER-Modell Zeichenfläche">
+   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d1d9e3"/></pattern></defs>
+   <rect id="background" width="100%" height="100%" fill="url(#grid)"/>
+   <g id="world"><g id="edges"></g><g id="nodes"></g></g>
+  </svg>
+  <div class="empty" id="empty">
+   <svg width="98" height="61" viewBox="0 0 98 61"><rect x="2" y="34" width="32" height="22"/><path d="M34 45h11m20 0h12M55 32l14 13-14 13-14-13Z"/><ellipse cx="18" cy="13" rx="17" ry="10"/><path d="M18 23v11"/><rect x="77" y="34" width="19" height="22"/></svg>
+   <h2>Dein ER-Modell</h2><p>Wähle ein Zeichenelement links und klicke auf die Zeichenfläche.</p>
+  </div>
+ </main>
+ <aside class="inspector" aria-label="Eigenschaften"><h2>Eigenschaften</h2><div id="properties"></div></aside>
+</div>
+<footer><span id="status" role="status">Bereit</span><button id="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zoom-value">100 %</span><button id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button><button id="fit" title="Gesamtes Modell anzeigen">Einpassen</button></footer>
+<dialog id="confirm-dialog" class="dialog"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><menu><button value="cancel">Abbrechen</button><button class="primary" value="ok" id="confirm-ok">OK</button></menu></form></dialog>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), NS="http://www.w3.org/2000/svg";
+const stage=$("#stage"), world=$("#world"), nodesLayer=$("#nodes"), edgesLayer=$("#edges"), props=$("#properties");
+const types={entity:"Entität",relation:"Beziehung",attribute:"Attribut"};
+const defaults={entity:"Entität",relation:"Beziehung",attribute:"Attribut"};
+let model={nodes:[],edges:[]}, selection=null, tool="select", connectFrom=null, undoStack=[],redoStack=[], drag=null, camera={x:0,y:0,k:1}, savedState="", pendingName=false;
+const snapshot=()=>JSON.stringify(model);
+const id=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const status=t=>{$("#status").textContent=t};
+const svg=(tag,attrs={},parent)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(parent)parent.append(el);return el};
+const plain=(tag,attrs={},parent)=>{let el=document.createElement(tag);for(let [k,v] of Object.entries(attrs))if(k==="text")el.textContent=v;else el.setAttribute(k,String(v));if(parent)parent.append(el);return el};
+const measure=document.createElement("canvas").getContext("2d");measure.font="15px system-ui, sans-serif";
+function size(n){const textW=measure.measureText(n.label||" ").width;return n.type==="entity"?{w:Math.max(112,textW+32),h:54}:n.type==="relation"?{w:Math.max(135,textW*1.7+35),h:86}:{w:Math.max(126,textW+40),h:52}}
+function getNode(i){return model.nodes.find(n=>n.id===i)}
+function getEdge(i){return model.edges.find(e=>e.id===i)}
+function finishName(){if(pendingName)pendingName=false}
+function record(before){if(before===snapshot())return;undoStack.push(before);if(undoStack.length>100)undoStack.shift();redoStack=[];updateButtons()}
+function change(fn){finishName();const before=snapshot();fn();record(before);render()}
+function restore(s){model=JSON.parse(s);selection=null;connectFrom=null;render()}
+function undo(){finishName();if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());status("Rückgängig gemacht")}
+function redo(){finishName();if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());status("Wiederhergestellt")}
+function updateButtons(){$("#undo").disabled=!undoStack.length;$("#redo").disabled=!redoStack.length;$("#export-svg").disabled=!model.nodes.length;$("#export-png").disabled=!model.nodes.length;$("#empty").hidden=!!model.nodes.length||!["select","pan"].includes(tool)}
+function setTool(t){finishName();tool=t;connectFrom=null;for(const b of $$("[data-tool]")){let a=b.dataset.tool===t;b.classList.toggle("active",a);b.setAttribute("aria-pressed",String(a))}stage.style.cursor=t==="pan"?"grab":t==="select"?"default":"crosshair";status(t==="connect"?"Erstes Element anklicken, danach das zweite.":t==="select"?"Element auswählen oder verschieben.":t==="pan"?"Zeichenfläche ziehen.":"Auf die Zeichenfläche klicken, um das Element anzulegen.");render()}
+function select(kind,i){finishName();selection=kind?{kind,id:i}:null;render()}
+function boundary(n,dx,dy){let {w,h}=size(n),a=w/2,b=h/2,t;if(n.type==="entity")t=1/Math.max(Math.abs(dx)/a,Math.abs(dy)/b);else if(n.type==="relation")t=1/(Math.abs(dx)/a+Math.abs(dy)/b);else t=1/Math.sqrt((dx/a)**2+(dy/b)**2);if(!Number.isFinite(t))t=0;return{x:n.x+dx*t,y:n.y+dy*t}}
+function edgeGeometry(e){let a=getNode(e.a),b=getNode(e.b);if(!a||!b)return null;let dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<.1){dx=1;dy=0;len=1}
+const siblings=model.edges.filter(x=>(x.a===e.a&&x.b===e.b)||(x.a===e.b&&x.b===e.a));
+if(e.a===e.b){const s=size(a),r=s.w/2+45+siblings.indexOf(e)*15,p1={x:a.x+s.w*.3,y:a.y-s.h*.36},p2={x:a.x+s.w*.3,y:a.y+s.h*.36};return{d:`M ${p1.x} ${p1.y} C ${a.x+r} ${a.y-r} ${a.x+r} ${a.y+r} ${p2.x} ${p2.y}`,p1,p2,pa:{x:a.x+r*.78,y:a.y-r*.5},pb:{x:a.x+r*.85,y:a.y+r*.48},extra:[{x:a.x+r,y:a.y-r},{x:a.x+r,y:a.y+r}]}}
+let offset=(siblings.indexOf(e)-(siblings.length-1)/2)*54*(e.a<e.b?1:-1),mid={x:(a.x+b.x)/2-dy/len*offset,y:(a.y+b.y)/2+dx/len*offset};
+let p1=boundary(a,mid.x-a.x,mid.y-a.y),p2=boundary(b,mid.x-b.x,mid.y-b.y);
+let normal={x:-dy/len,y:dx/len};
+function label(p,toward){let x=toward.x-p.x,y=toward.y-p.y,l=Math.hypot(x,y)||1;return{x:p.x+x/l*18+normal.x*12,y:p.y+y/l*18+normal.y*12}}
+return{d:offset?`M ${p1.x} ${p1.y} Q ${mid.x} ${mid.y} ${p2.x} ${p2.y}`:`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,p1,p2,pa:label(p1,mid),pb:label(p2,mid),extra:[mid]}}
+function drawNode(parent,n,interactive){let g=svg("g",{transform:`translate(${n.x} ${n.y})`},parent);if(interactive){g.dataset.node=n.id;g.setAttribute("class","node"+(selection?.kind==="node"&&selection.id===n.id?" selected":"")+(connectFrom===n.id?" connecting":""))}
+let {w,h}=size(n),style={fill:"#fff",stroke:"#243b53","stroke-width":1.7,class:"shape"};
+if(n.type==="entity")svg("rect",{x:-w/2,y:-h/2,width:w,height:h,...style},g);
+else if(n.type==="relation")svg("path",{d:`M 0 ${-h/2} L ${w/2} 0 L 0 ${h/2} L ${-w/2} 0 Z`,...style},g);
+else svg("ellipse",{cx:0,cy:0,rx:w/2,ry:h/2,...style},g);
+let text=svg("text",{x:0,y:0,"text-anchor":"middle","dominant-baseline":"central",fill:"#17283a","font-size":15,"font-family":"system-ui, sans-serif",...(n.type==="attribute"&&n.key?{"text-decoration":"underline"}:{})},g);text.textContent=n.label||" ";
+}
+function drawEdge(parent,e,interactive){let geo=edgeGeometry(e);if(!geo)return;let g=svg("g",{},parent);if(interactive){g.dataset.edge=e.id;g.setAttribute("class","edge"+(selection?.kind==="edge"&&selection.id===e.id?" selected":""));svg("path",{d:geo.d,class:"hit"},g)}
+svg("path",{d:geo.d,class:"visible",stroke:"#364454","stroke-width":1.65,fill:"none"},g);
+for(const [val,p] of [[e.ca,geo.pa],[e.cb,geo.pb]])if(val){let t=svg("text",{x:p.x,y:p.y,"dominant-baseline":"central","text-anchor":"middle",fill:"#263448","font-size":15,"font-weight":600,"font-family":"system-ui, sans-serif","paint-order":"stroke",stroke:"#fff","stroke-width":4,"stroke-linejoin":"round"},g);t.textContent=val}}
+function draw(){edgesLayer.replaceChildren();nodesLayer.replaceChildren();model.edges.forEach(e=>drawEdge(edgesLayer,e,true));model.nodes.forEach(n=>drawNode(nodesLayer,n,true));updateButtons()}
+function propsRender(){props.replaceChildren();const n=selection?.kind==="node"?getNode(selection.id):null,e=selection?.kind==="edge"?getEdge(selection.id):null;
+if(n){plain("p",{class:"type-tag",text:n.key&&n.type==="attribute"?"Schlüsselattribut":types[n.type]},props);plain("label",{for:"label-input",text:"Beschriftung"},props);let input=plain("input",{id:"label-input",type:"text",maxlength:80,autocomplete:"off",spellcheck:"false"},props);input.value=n.label;let before=null;
+input.addEventListener("focus",()=>{before=snapshot();pendingName=true});input.addEventListener("input",()=>{n.label=input.value;draw();});input.addEventListener("blur",()=>{if(before){record(before);before=null}pendingName=false});input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){input.blur();stage.focus()}});
+if(n.type==="attribute"){let l=plain("label",{class:"check-label"},props),check=plain("input",{type:"checkbox"},l);check.checked=!!n.key;l.append("Schlüsselattribut");check.addEventListener("change",()=>change(()=>{n.key=check.checked}))}
+let del=plain("button",{class:"block danger",text:"Element löschen"},props);del.onclick=removeSelection;
+}else if(e){plain("p",{class:"type-tag",text:"Verbindung"},props);for(const [side,nodeId] of [["ca",e.a],["cb",e.b]]){plain("label",{for:"card-"+side,text:"Kardinalität bei "+(getNode(nodeId)?.label||"Element")},props);const s=plain("select",{id:"card-"+side},props);for(const v of ["","1","n","m"])plain("option",{value:v,text:v||"Keine"},s);s.value=e[side]||"";s.addEventListener("change",()=>change(()=>{e[side]=s.value}))}plain("p",{class:"field-hint",text:"Bei Attributen bleibt die Kardinalität üblicherweise leer."},props);let del=plain("button",{class:"block danger",text:"Verbindung löschen"},props);del.onclick=removeSelection
+}else{plain("p",{class:"muted",text:"Wähle ein Element oder eine Verbindung aus, um die Eigenschaften zu bearbeiten."},props)}}
+function render(){draw();propsRender()}
+function removeSelection(){if(!selection)return;change(()=>{if(selection.kind==="node"){model.nodes=model.nodes.filter(n=>n.id!==selection.id);model.edges=model.edges.filter(e=>e.a!==selection.id&&e.b!==selection.id)}else model.edges=model.edges.filter(e=>e.id!==selection.id);selection=null});status("Gelöscht")}
+function add(type,x,y){const n={id:id(),type:type==="key"?"attribute":type,label:type==="key"?"Schlüssel":defaults[type],key:type==="key",x,y};change(()=>{model.nodes.push(n);selection={kind:"node",id:n.id}});setTool("select");let el=$("#label-input");if(el){el.focus();el.select()}status("Beschriftung eingeben oder Element verschieben.")}
+function position(ev){const r=stage.getBoundingClientRect();return{x:(ev.clientX-r.left-camera.x)/camera.k,y:(ev.clientY-r.top-camera.y)/camera.k}}
+function setCamera(){world.setAttribute("transform",`translate(${camera.x} ${camera.y}) scale(${camera.k})`);$("#grid").setAttribute("patternTransform",`translate(${camera.x} ${camera.y}) scale(${camera.k})`);$("#zoom-value").textContent=Math.round(camera.k*100)+" %"}
+function zoomAt(f,x,y){const k=Math.max(.25,Math.min(3,camera.k*f));camera.x=x-(x-camera.x)*k/camera.k;camera.y=y-(y-camera.y)*k/camera.k;camera.k=k;setCamera()}
+function zoom(f){const r=stage.getBoundingClientRect();zoomAt(f,r.width/2,r.height/2)}
+function bounds(){if(!model.nodes.length)return {x:0,y:0,w:640,h:400};let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;function expand(x,y){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}for(const n of model.nodes){const s=size(n);expand(n.x-s.w/2,n.y-s.h/2);expand(n.x+s.w/2,n.y+s.h/2)}for(const e of model.edges){const g=edgeGeometry(e);if(g)for(const p of [g.pa,g.pb,...g.extra]){expand(p.x-15,p.y-15);expand(p.x+15,p.y+15)}}return{x:minX-30,y:minY-30,w:maxX-minX+60,h:maxY-minY+60}}
+function fit(){if(!model.nodes.length){camera={x:0,y:0,k:1};setCamera();return}const r=stage.getBoundingClientRect(),b=bounds();camera.k=Math.max(.1,Math.min(1.5,(r.width-20)/b.w,(r.height-20)/b.h));camera.x=(r.width-b.w*camera.k)/2-b.x*camera.k;camera.y=(r.height-b.h*camera.k)/2-b.y*camera.k;setCamera()}
+stage.addEventListener("pointerdown",ev=>{if(ev.button!==0&&ev.button!==1)return;ev.preventDefault();document.activeElement?.blur();stage.focus();const p=position(ev),ne=ev.target.closest("[data-node]"),ee=ev.target.closest("[data-edge]");
+if(tool==="pan"||ev.button===1){drag={kind:"pan",sx:ev.clientX,sy:ev.clientY,x:camera.x,y:camera.y};stage.setPointerCapture(ev.pointerId);stage.style.cursor="grabbing";return}
+if(tool==="connect"){if(!ne){connectFrom=null;render();return}let target=ne.dataset.node;if(!connectFrom){connectFrom=target;selection=null;render();status("Zweites Element anklicken.")}else{let e={id:id(),a:connectFrom,b:target,ca:"",cb:""};change(()=>{model.edges.push(e);selection={kind:"edge",id:e.id};connectFrom=null});setTool("select");status("Verbindung erstellt. Kardinalitäten rechts einstellen.")}return}
+if(["entity","relation","attribute","key"].includes(tool)){add(tool,p.x,p.y);return}
+if(ne){select("node",ne.dataset.node);let n=getNode(ne.dataset.node);drag={kind:"node",id:n.id,x:n.x,y:n.y,sx:p.x,sy:p.y,before:snapshot()};stage.setPointerCapture(ev.pointerId)}
+else if(ee)select("edge",ee.dataset.edge);else select(null,null);
+});
+stage.addEventListener("pointermove",ev=>{if(!drag)return;if(drag.kind==="pan"){camera.x=drag.x+ev.clientX-drag.sx;camera.y=drag.y+ev.clientY-drag.sy;setCamera()}else{let p=position(ev),n=getNode(drag.id);if(!n)return;n.x=drag.x+(p.x-drag.sx);n.y=drag.y+(p.y-drag.sy);draw()}});
+function stopDrag(ev){if(!drag)return;if(drag.kind==="node")record(drag.before);drag=null;if(stage.hasPointerCapture(ev.pointerId))stage.releasePointerCapture(ev.pointerId);stage.style.cursor=tool==="pan"?"grab":tool==="select"?"default":"crosshair"}
+stage.addEventListener("pointerup",stopDrag);stage.addEventListener("pointercancel",stopDrag);
+stage.addEventListener("dblclick",ev=>{let ne=ev.target.closest("[data-node]");let n=ne?getNode(ne.dataset.node):selection?.kind==="node"?getNode(selection.id):null;if(tool==="select"&&n){select("node",n.id);$("#label-input")?.focus();$("#label-input")?.select()}});
+stage.addEventListener("wheel",ev=>{ev.preventDefault();let r=stage.getBoundingClientRect();zoomAt(Math.exp(-ev.deltaY*.0015),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+for(const b of $$("[data-tool]"))b.onclick=()=>setTool(b.dataset.tool);
+$("#undo").onclick=undo;$("#redo").onclick=redo;$("#zoom-in").onclick=()=>zoom(1.2);$("#zoom-out").onclick=()=>zoom(1/1.2);$("#fit").onclick=fit;
+function download(blob,name){const url=URL.createObjectURL(blob),a=plain("a",{href:url,download:name},document.body);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function save(){document.activeElement?.blur();let data={format:"ERM-Tool",version:1,nodes:model.nodes,edges:model.edges};download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"Modell.erm");savedState=snapshot();status("Projektdatei gespeichert.")}
+async function confirmAction(title,text,label){const d=$("#confirm-dialog");$("#confirm-title").textContent=title;$("#confirm-text").textContent=text;$("#confirm-ok").textContent=label;d.returnValue="cancel";d.showModal();return new Promise(resolve=>d.addEventListener("close",()=>resolve(d.returnValue==="ok"),{once:true}))}
+async function canReplace(){document.activeElement?.blur();return snapshot()===savedState||await confirmAction("Ungespeicherte Änderungen","Das aktuelle Modell wurde noch nicht gespeichert. Möchtest du es wirklich verwerfen?","Verwerfen")}
+function reset(next){model=next;selection=null;connectFrom=null;undoStack=[];redoStack=[];savedState=snapshot();setTool("select");fit()}
+$("#new").onclick=async()=>{if(await canReplace()){reset({nodes:[],edges:[]});status("Neues Modell erstellt.")}};
+$("#open").onclick=async()=>{if(await canReplace())$("#file-input").click()};
+$("#save").onclick=save;
+function parseProject(text){const d=JSON.parse(text);if(!d||d.format!=="ERM-Tool"||d.version!==1||!Array.isArray(d.nodes)||!Array.isArray(d.edges)||d.nodes.length>1000||d.edges.length>2000)throw Error("Ungültiges Dateiformat.");let ids=new Set(),nodes=d.nodes.map(n=>{if(!n||typeof n.id!=="string"||!n.id||n.id.length>120||ids.has(n.id)||!Object.hasOwn(types,n.type)||typeof n.label!=="string"||n.label.length>80||!Number.isFinite(n.x)||!Number.isFinite(n.y)||Math.abs(n.x)>1e6||Math.abs(n.y)>1e6)throw Error("Ungültiges Element.");ids.add(n.id);return{id:n.id,type:n.type,label:n.label,key:n.type==="attribute"&&n.key===true,x:n.x,y:n.y}});let edgeIds=new Set(),edges=d.edges.map(e=>{if(!e||typeof e.id!=="string"||!e.id||e.id.length>120||edgeIds.has(e.id)||!ids.has(e.a)||!ids.has(e.b)||!["","1","n","m"].includes(e.ca)||!["","1","n","m"].includes(e.cb))throw Error("Ungültige Verbindung.");edgeIds.add(e.id);return{id:e.id,a:e.a,b:e.b,ca:e.ca,cb:e.cb}});return{nodes,edges}}
+$("#file-input").onchange=async ev=>{let f=ev.target.files[0];ev.target.value="";if(!f)return;try{if(f.size>2e6)throw Error("Datei ist zu groß.");let next=parseProject(await f.text());reset(next);status("Modell geöffnet.")}catch(e){status("Datei konnte nicht geöffnet werden: "+e.message);alert("Datei konnte nicht geöffnet werden: "+e.message)}};
+function exportSvg(){const b=bounds(),root=svg("svg",{viewBox:`${b.x} ${b.y} ${b.w} ${b.h}`,width:b.w,height:b.h});svg("rect",{x:b.x,y:b.y,width:b.w,height:b.h,fill:"#fff"},root);for(const e of model.edges)drawEdge(root,e,false);for(const n of model.nodes)drawNode(root,n,false);return{xml:new XMLSerializer().serializeToString(root),b}}
+$("#export-svg").onclick=()=>{const {xml}=exportSvg();download(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}),"Modell.svg");status("SVG exportiert.")};
+$("#export-png").onclick=async()=>{try{const {xml,b}=exportSvg(),url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));const img=new Image();try{img.src=url;await img.decode();let factor=Math.min(2,4096/Math.max(b.w,b.h));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.ceil(b.w*factor));cv.height=Math.max(1,Math.ceil(b.h*factor));cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)throw Error("PNG konnte nicht erstellt werden.");download(blob,"Modell.png");status("PNG exportiert.")}finally{URL.revokeObjectURL(url)}}catch(e){status("Export fehlgeschlagen: "+e.message)}};
+document.addEventListener("keydown",ev=>{if($("#confirm-dialog").open)return;let input=/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName);if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="s"){ev.preventDefault();save();return}if(input)return;if((ev.ctrlKey||ev.metaKey)&&["z","y"].includes(ev.key.toLowerCase())){ev.preventDefault();if(ev.key.toLowerCase()==="y"||ev.shiftKey)redo();else undo();return}if(ev.ctrlKey||ev.metaKey||ev.altKey)return;if(ev.key==="Delete"||ev.key==="Backspace"){ev.preventDefault();removeSelection()}else if(ev.key==="Escape"){selection=null;setTool("select")}else{const t={v:"select",e:"entity",b:"relation",a:"attribute",s:"key",l:"connect",h:"pan"}[ev.key.toLowerCase()];if(t)setTool(t)}});
+window.addEventListener("beforeunload",ev=>{if(snapshot()!==savedState){ev.preventDefault();ev.returnValue=""}});
+savedState=snapshot();setCamera();render();
+</script>
+</body>
+</html>
