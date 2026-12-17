@@ -70,7 +70,7 @@ footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;b
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), NS="http://www.w3.org/2000/svg";
 const stage=$("#stage"), world=$("#world"), nodesLayer=$("#nodes"), edgesLayer=$("#edges"), props=$("#properties"), marquee=$("#marquee");
 const types={entity:"Entitätstyp",relation:"Beziehung",attribute:"Attribut"};
-const GRID=20, TEX_UNIT=40;
+const GRID=20, TEX_UNIT=80;
 let snapEnabled=true;
 const snapCoordinate=v=>Math.round(v/GRID)*GRID||0;
 const defaults={entity:"Entitätstyp",relation:"Beziehung",attribute:"Attribut"};
@@ -101,14 +101,38 @@ function showMarquee(r){for(const [k,v] of Object.entries(r))marquee.setAttribut
 function hideMarquee(){marquee.setAttribute("display","none")}
 function cardinalityPoint(e,g){const a=getNode(e.a),b=getNode(e.b);return b?.type==="entity"&&a?.type!=="entity"?g.pb:g.pa}
 function boundary(n,dx,dy){let {w,h}=size(n),a=w/2,b=h/2,t;if(n.type==="entity")t=1/Math.max(Math.abs(dx)/a,Math.abs(dy)/b);else if(n.type==="relation")t=1/(Math.abs(dx)/a+Math.abs(dy)/b);else t=1/Math.sqrt((dx/a)**2+(dy/b)**2);if(!Number.isFinite(t))t=0;return{x:n.x+dx*t,y:n.y+dy*t}}
+// Intersect a straight, offset line with the exact outline of a Chen element.
+function offsetBoundary(n,ux,uy,ox,oy){
+ const {w,h}=size(n),a=w/2,b=h/2;let t;
+ if(n.type==="entity"){
+  const tx=Math.abs(ux)<1e-12?Infinity:((ux>0?a:-a)-ox)/ux;
+  const ty=Math.abs(uy)<1e-12?Infinity:((uy>0?b:-b)-oy)/uy;
+  t=Math.min(tx,ty);
+ }else if(n.type==="relation"){
+  t=Infinity;
+  for(const sx of [-1,1])for(const sy of [-1,1]){const denominator=sx*ux/a+sy*uy/b;if(denominator>1e-12)t=Math.min(t,(1-sx*ox/a-sy*oy/b)/denominator)}
+ }else{
+  const A=(ux/a)**2+(uy/b)**2,B=2*(ox*ux/a**2+oy*uy/b**2),C=(ox/a)**2+(oy/b)**2-1;
+  t=(-B+Math.sqrt(Math.max(0,B*B-4*A*C)))/(2*A);
+ }
+ if(!Number.isFinite(t))t=0;
+ return{x:n.x+ox+ux*t,y:n.y+oy+uy*t};
+}
 function edgeGeometry(e){let a=getNode(e.a),b=getNode(e.b);if(!a||!b)return null;let dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<.1){dx=1;dy=0;len=1}
 const siblings=model.edges.filter(x=>(x.a===e.a&&x.b===e.b)||(x.a===e.b&&x.b===e.a));
 if(e.a===e.b){const s=size(a),r=s.w/2+45+siblings.indexOf(e)*15,p1={x:a.x+s.w*.3,y:a.y-s.h*.36},p2={x:a.x+s.w*.3,y:a.y+s.h*.36};return{d:`M ${p1.x} ${p1.y} C ${a.x+r} ${a.y-r} ${a.x+r} ${a.y+r} ${p2.x} ${p2.y}`,p1,p2,pa:{x:a.x+r*.78,y:a.y-r*.5},pb:{x:a.x+r*.85,y:a.y+r*.48},extra:[{x:a.x+r,y:a.y-r},{x:a.x+r,y:a.y+r}]}}
-let offset=(siblings.indexOf(e)-(siblings.length-1)/2)*54*(e.a<e.b?1:-1),mid={x:(a.x+b.x)/2-dy/len*offset,y:(a.y+b.y)/2+dx/len*offset};
-let p1=boundary(a,mid.x-a.x,mid.y-a.y),p2=boundary(b,mid.x-b.x,mid.y-b.y);
-let normal={x:-dy/len,y:dx/len};
-function label(p,toward){let x=toward.x-p.x,y=toward.y-p.y,l=Math.hypot(x,y)||1;return{x:p.x+x/l*18+normal.x*12,y:p.y+y/l*18+normal.y*12}}
-return{d:offset?`M ${p1.x} ${p1.y} Q ${mid.x} ${mid.y} ${p2.x} ${p2.y}`:`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,p1,p2,pa:label(p1,mid),pb:label(p2,mid),extra:[mid]}}
+const normal={x:-dy/len,y:dx/len},u={x:dx/len,y:dy/len};
+const maxIndex=(siblings.length-1)/2;
+const reach=n=>{const p=boundary(n,normal.x,normal.y);return Math.hypot(p.x-n.x,p.y-n.y)};
+const gap=maxIndex?Math.min(28,.82*Math.min(reach(a),reach(b))/maxIndex):0;
+const offset=(siblings.indexOf(e)-maxIndex)*gap*(e.a<e.b?1:-1);
+const ox=normal.x*offset,oy=normal.y*offset;
+const p1=offset?offsetBoundary(a,u.x,u.y,ox,oy):boundary(a,u.x,u.y);
+const p2=offset?offsetBoundary(b,-u.x,-u.y,ox,oy):boundary(b,-u.x,-u.y);
+const mid={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
+const outer=offset<0?-1:1;
+function label(p,toward){const x=toward.x-p.x,y=toward.y-p.y,l=Math.hypot(x,y)||1,along=Math.min(18,l);return{x:p.x+x/l*along+normal.x*12*outer,y:p.y+y/l*along+normal.y*12*outer}}
+return{d:`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,p1,p2,pa:label(p1,mid),pb:label(p2,mid),extra:[mid]}}
 function drawNode(parent,n,interactive){let g=svg("g",{transform:`translate(${n.x} ${n.y})`},parent);if(interactive){g.dataset.node=n.id;g.setAttribute("class","node"+(selectedNodeIds().includes(n.id)?" selected":"")+(connectFrom===n.id?" connecting":""))}
 let {w,h}=size(n),style={fill:"#fff",stroke:"#243b53","stroke-width":1.7,class:"shape"};
 if(n.type==="entity")svg("rect",{x:-w/2,y:-h/2,width:w,height:h,...style},g);
