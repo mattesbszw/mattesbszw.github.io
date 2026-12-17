@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relationenschema – Modellierungswerkstatt (Version 3.1)</title><style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20303f;background:#f8fafc;--navy:#213b50;--teal:#086c70;--light:#edf6f5;--border:#dce4ea;--muted:#697a88;--card-width:256px}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid #118c90;outline-offset:3px}button[hidden],div[hidden]{display:none!important}.header{height:80px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--border);gap:20px;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff}.brand h1{font-size:21px;letter-spacing:-.7px;margin:0;font-weight:720}.brand p{font-size:13px;color:var(--muted);margin:2px 0 0}.head-actions{display:flex;gap:10px;align-items:center}.save-state{font-size:13px;color:#57716a;margin-right:12px;display:flex;align-items:center;gap:7px;white-space:nowrap}.save-state span{width:7px;height:7px;background:#3a9670;border-radius:50%}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 13px;border:1px solid #d6e0e6;border-radius:7px;color:var(--navy);font-size:14px;font-weight:600;background:white;white-space:nowrap;transition:background .15s,border-color .15s}.btn:hover:not(:disabled){background:#f0f5f7;border-color:#96aebc}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover{background:#07595d;border-color:#07595d}.btn.quiet{background:transparent;border-color:transparent}.btn.quiet:hover{border-color:var(--border);background:#f1f5f7}.btn svg{width:17px;height:17px}.plus{font-size:24px;line-height:20px;font-weight:400}.toolbar{background:white;padding:13px 28px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap}.separator{height:30px;width:1px;background:var(--border);margin:0 4px}.toolbar-label{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}.notation{font-weight:760;letter-spacing:.1px;font-size:15px}.tool-long{font-weight:500;font-size:13px;color:#597080}.tool.active{background:#dff1f0;border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 1px var(--teal)}.toolbar-end{margin-left:auto;display:flex;gap:6px}.icon-btn{width:40px;padding:8px}.workspace{display:flex;flex:1;min-height:0}.sidebar{width:248px;flex:0 0 248px;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--border);padding:24px 16px 16px;min-height:0}.side-heading{display:flex;align-items:center;justify-content:space-between;padding:0 8px 14px}.side-heading h2{font-size:15px;margin:0}.count{font-size:12px;background:#eef2f5;border-radius:7px;padding:3px 8px;color:#607080;font-weight:650}.relation-list{max-height:58%;overflow:auto;display:flex;flex-direction:column;gap:5px}.side-item{text-align:left;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;border-radius:7px;padding:10px 8px;width:100%;color:#34495b}.side-item:hover,.side-item.selected{background:#eef6f7;border-color:#d6e6e8}.side-item svg{width:18px;height:18px;flex-shrink:0;color:#658899}.side-item div{min-width:0;flex:1}.side-item strong{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-item small{font-size:12px;color:#738491;display:block;margin-top:3px}.side-edit{font-size:18px;color:#64788a;margin-left:auto;border:0;background:transparent;border-radius:5px;padding:2px 6px}.add-side{background:transparent;border:0;color:var(--teal);font-size:14px;font-weight:650;text-align:left;border-radius:6px;padding:12px 8px;align-self:stretch}.add-side:hover{background:#eef6f7}.side-bottom{margin-top:auto;padding:16px 6px 0;border-top:1px solid var(--border)}.legend h3{margin:0 0 12px;font-size:13px;color:#31495c}.legend dl{margin:0;display:grid;gap:9px}.legend dl div{display:flex;align-items:center;gap:10px}.legend dt{font-size:11px;width:27px;font-weight:760;background:#ecf0f3;border-radius:4px;padding:3px;text-align:center;color:#506376}.legend dd{margin:0;font-size:13px;color:#65798b}.legend-fk{display:flex;align-items:center;gap:9px;font-size:13px;color:#65798b;margin-top:15px}.fk-marker{display:inline-block;width:8px;height:8px;border:2px solid #288a91;border-radius:50%;margin:0 5px}
+.canvas-shell{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}.canvas-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#f8fafb;border-bottom:1px solid var(--border);flex-shrink:0}.canvas-bar h2{font-size:17px;margin:0 0 3px;letter-spacing:-.2px}.canvas-bar span{font-size:13px;color:var(--muted)}.canvas-scroll{flex:1;overflow:auto;position:relative;background:#edf2f5;min-height:0}.canvas{position:relative;min-width:100%;min-height:100%;background-image:radial-gradient(#bac7d0 0.9px,transparent 0.9px);background-size:20px 20px;transform-origin:top left}.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.edge-hit{pointer-events:stroke;cursor:pointer}.edge-path{fill:none;stroke:#66889a;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}.edge-tag{fill:#1e6170;font-size:13px;font-weight:780;paint-order:stroke;stroke:#edf2f5;stroke-width:5px;stroke-linejoin:round}.node{position:absolute;width:var(--card-width);background:#fff;border:1px solid #9cadb8;border-radius:9px;overflow:hidden;box-shadow:0 4px 12px #24364e12;z-index:2;user-select:none;touch-action:none}.node.selected{border-color:#0a7e83;box-shadow:0 0 0 2px #0a7e8333,0 6px 18px #20465422;z-index:3}.node.target{cursor:crosshair}.node.target:hover{border-color:#0a7e83;box-shadow:0 0 0 2px #0a7e8355}.node-head{height:45px;padding:0 12px;background:#27465b;color:white;display:flex;align-items:center;gap:8px;cursor:grab}.node-head:active{cursor:grabbing}.target .node-head{cursor:crosshair}.node-head strong{font-size:15px;font-weight:650;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex:1}.node-head svg{width:17px;height:17px;flex-shrink:0;color:#c4d6e1}.node-edit{border:0;color:#d9e7ee;background:transparent;font-size:20px;line-height:18px;padding:5px 6px;border-radius:5px}.node-edit:hover{background:#ffffff20}.node-fields{padding:4px 0}.field-row{min-height:35px;padding:6px 10px 6px 9px;display:flex;gap:7px;align-items:center;border-bottom:1px solid #eef2f5;position:relative}.field-row:last-child{border-bottom:0}.field-icon{width:17px;height:18px;display:grid;place-items:center;flex-shrink:0}.field-icon svg{width:17px;height:17px;color:#9e761f}.field-name{font-size:14px;color:#243646;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.field-row.key .field-name{font-weight:680}.flags{display:flex;gap:3px;flex-shrink:0}.flag{font-size:10px;line-height:16px;letter-spacing:.1px;font-weight:740;color:#586b7c;background:#eef2f5;padding:0 4px;border-radius:3px}.flag.pk{color:#8a671b;background:#fff1cd}.group-unique{padding:7px 10px;font-size:12px;background:#f2f7f8;border-top:1px solid #e3eaee;color:#526c7c}.empty-fields{font-size:13px;color:#8a99a3;padding:12px}.empty{position:absolute;left:45%;top:40%;transform:translate(-50%,-50%);text-align:center;min-width:270px;z-index:3}.empty-icon{font-size:36px;color:#668c99}.empty h2{font-size:19px;color:#2d485a}.empty p{color:#6b808d;font-size:14px;margin-bottom:20px}.canvas-footer{display:flex;align-items:center;gap:12px;min-height:54px;background:#fff;border-top:1px solid var(--border);padding:8px 16px;flex-shrink:0}.guide{display:flex;align-items:center;gap:8px;flex:1;font-size:13px;color:#67808b}.guide svg{height:20px;width:20px;flex-shrink:0;color:#6b95a1}.guide.active{color:#086c70;font-weight:660}.zoom{display:flex;align-items:center;border:1px solid var(--border);border-radius:7px;white-space:nowrap}.zoom button{border:0;background:#fff;color:#2f485a;min-height:30px;padding:5px 10px;font-size:14px}.zoom button:first-child{border-radius:7px 0 0 7px}.zoom button:last-child{border-radius:0 7px 7px 0}.zoom button:hover{background:#eef5f7}
+.dialog{width:min(650px,calc(100vw - 28px));border:1px solid #dae3e8;border-radius:14px;padding:0;color:#20303f;box-shadow:0 24px 80px #17324740;background:#fff;max-height:90dvh}.dialog.small{width:min(460px,calc(100vw - 28px))}.dialog::backdrop{background:#1b344c65;backdrop-filter:blur(2px)}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 18px;border-bottom:1px solid var(--border)}.dialog-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.dialog-head p{font-size:14px;color:var(--muted);margin:5px 0 0}.close{background:transparent;border:0;font-size:25px;color:#637987;line-height:26px;padding:0 4px}.dialog-body{padding:22px 24px;line-height:1.5}.field-label,.attr-label{font-size:14px;font-weight:650;display:block;margin-bottom:8px}.attr-label{margin-top:22px}.dialog input:not([type=checkbox]){width:100%;height:40px;border:1px solid #cbd6df;border-radius:6px;padding:0 10px;background:#fff;color:#20303f}.edit-table-wrap{overflow:auto}.edit-table{width:100%;border-collapse:collapse;min-width:420px}.edit-table th{font-size:12px;color:#637789;text-align:center;font-weight:740;padding:7px 5px;border-bottom:1px solid var(--border)}.edit-table th:first-child{text-align:left;width:53%}.edit-table td{text-align:center;padding:6px 5px;border-bottom:1px solid #eef2f5}.edit-table td:first-child{padding-left:0}.edit-table td input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}.remove-attr{border:0;background:none;color:#71828f;font-size:20px;border-radius:5px;padding:4px}.remove-attr:hover{background:#fce8e7;color:#ad3332}.edit-hint{font-size:12px;color:#6d808d;margin:9px 0 0}.dialog-foot{display:flex;padding:16px 24px;align-items:center;gap:9px;border-top:1px solid var(--border);flex-wrap:wrap}.spacer{flex:1}.danger{color:#b04242;background:#fff;border-color:#e7c7c7}.danger:hover:not(:disabled){background:#fff0f0;border-color:#d9a1a1}.error{background:#fff0ef;color:#a52c2c;padding:10px 12px;margin-top:12px;border-radius:6px;font-size:14px}.toast{position:fixed;bottom:72px;right:24px;padding:13px 17px;border-radius:8px;background:#244b55;color:#fff;box-shadow:0 5px 20px #0002;z-index:50;max-width:calc(100vw - 48px);font-size:14px}
+@media(max-width:1100px){.tool-long{display:none}.sidebar{width:205px;flex-basis:205px}}@media(max-width:720px){.header{padding:10px 14px;height:auto;min-height:70px;flex-wrap:wrap;gap:10px}.head-actions{gap:4px;flex-wrap:wrap}.save-state{display:none}.toolbar{padding:10px;gap:5px}.toolbar .separator,.toolbar-label{display:none}.toolbar-end{margin-left:0}.sidebar{display:none}.canvas-bar{padding:12px}.canvas-footer{padding:8px}.guide{font-size:12px}.brand h1{font-size:18px}.btn{font-size:13px;padding:7px 10px}.canvas-bar h2{font-size:15px}.dialog-body,.dialog-head,.dialog-foot{padding:16px}.dialog-foot .spacer{display:none}}
+/* Ansicht und Dateiverwaltung */
+.header{height:auto;min-height:80px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.head-actions{gap:7px;flex-wrap:wrap}
+.file-separator{flex-shrink:0}
+.snap-control{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;color:#425b6b;font-weight:600;cursor:pointer;margin:0 6px}
+.snap-control input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.snap-control:has(input:disabled){opacity:.45;cursor:default}
+.canvas-bar{gap:14px;flex-wrap:wrap}
+.canvas-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.view-switch{display:flex;align-items:center;border:1px solid #d5e0e5;border-radius:8px;padding:3px;gap:2px;background:#eef2f5}
+.view-btn{border:1px solid transparent;background:transparent;color:#577080;font-size:13px;font-weight:650;padding:7px 11px;border-radius:5px;line-height:1.2;white-space:nowrap}
+.view-btn.active{color:#086c70;background:#fff;border-color:#d7e4e6;box-shadow:0 1px 3px #26455813}
+.view-btn:hover:not(.active){color:#086c70;background:#e4edf0}
+.canvas{background-position:-10px -10px}
+.edit-hints{color:#617685;font-size:13px;line-height:1.48;padding-left:19px;margin:12px 0 0;display:grid;gap:5px}
+.edit-hints strong{color:#3e5868}
+.alt-view{min-height:100%;padding:36px 36px 60px;background:#fff;color:#233644;overflow:visible}
+.alt-view .alt-block{margin:0 0 34px;scroll-margin:20px;max-width:max-content}
+.alt-view .alt-block:last-child{margin-bottom:0}
+.alt-name{font-size:18px;font-weight:700;margin:0 0 10px;overflow-wrap:anywhere}
+.schema-table{border-spacing:0;border-collapse:collapse;font-size:15px;table-layout:auto;background:#fff}
+.schema-table th,.schema-table td{border:1px solid #879ba8;padding:12px 20px;text-align:left;white-space:nowrap;font-weight:400}
+.schema-table th{background:#edf3f6;color:#233644;font-weight:600}
+.schema-table td{color:#6e7c87}
+.schema-pk{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.schema-fk{font-weight:600;margin-left:2px;color:#244a5e}
+.set-row{display:flex;align-items:baseline;gap:10px;font-size:17px;line-height:1.7;flex-wrap:wrap}
+.set-row strong{font-weight:730}
+.set-attrs{display:inline;white-space:normal;overflow-wrap:anywhere}
+.alt-legend-item{display:flex;align-items:center;gap:10px;font-size:13px;color:#65798b;margin:10px 0}
+.pk-sample{font-weight:700;text-decoration:underline;text-underline-offset:3px;width:27px;color:#506376}
+.fk-sample{font-weight:700;width:27px;color:#506376;font-size:19px}
+.alt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 20px;gap:12px}
+.alt-empty h2{margin:0;font-size:19px}
+.alt-empty p{margin:0;color:#6b808d}
+.filename-input{display:flex;align-items:center;gap:8px}
+.filename-input span{color:var(--muted);font-size:14px}
+@media(min-width:1050px){.head-actions{margin-left:auto}}
+@media(max-width:850px){.header{padding:10px 15px}.toolbar{padding:10px 15px}.canvas-bar{padding:12px 15px}.view-btn{padding:7px 8px}.file-separator{display:none}.alt-view{padding:25px 20px}} 
+/* Gruppenverschiebung und geordnete Attribute */
+.selection-frame{position:absolute;z-index:10;pointer-events:none;border:1.5px solid #087c83;background:#0a8e9419;box-shadow:0 0 0 1px #fff5}
+.canvas{touch-action:none}
+.canvas-footer .snap-control{margin-left:auto;margin-right:2px;flex-shrink:0}
+.canvas-footer .guide{min-width:0}
+.attribute-actions-heading{text-align:center!important;white-space:nowrap;min-width:92px}
+.attr-actions{display:flex;align-items:center;justify-content:center;gap:3px}
+.attr-move,.remove-attr{width:26px;height:29px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:#4f6d7f;font-size:16px;border-radius:5px;padding:0;line-height:1}
+.attr-move:hover:not(:disabled){background:#e8f4f4;border-color:#c3dfdf;color:#086c70}
+.attr-move:disabled{opacity:.24;cursor:default}
+.remove-attr{font-size:20px;margin-left:2px}
+.edit-table th:first-child{width:44%}
+.edit-table{min-width:470px}
+.edge-path{transition:stroke .12s}
+.edge-group.highlight .edge-path{stroke:#087c83;stroke-width:2.6px}
+.edge-group.highlight .edge-tag{fill:#087c83}
+.alt-view.sql{padding:28px 32px 55px;background:#fff}
+.sql-note{color:#65798b;font-size:13px;margin:0 0 20px;line-height:1.5}
+.sql-block{border:1px solid #dfe7ed;border-radius:8px;background:#f7f9fb;padding:18px 22px;max-width:max-content;min-width:min(420px,100%);margin:0 0 20px;overflow:auto;scroll-margin:20px}
+.sql-code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:14px;line-height:1.75;color:#263544;white-space:pre;margin:0;user-select:text;tab-size:4}
+.sql-keyword{color:#1e6170;font-weight:650}
+.sql-comment{color:#798994;font-style:italic}
+.sql-ident{color:#263544}
+@media(max-width:850px){.canvas-footer{flex-wrap:wrap}.canvas-footer .snap-control{margin-left:auto}.alt-view.sql{padding:20px 14px}.sql-block{padding:12px 14px}}
+[hidden]{display:none!important}
+
+@media(pointer:coarse){.canvas{touch-action:pan-x pan-y}.node{touch-action:none}}
+
+/* Die Ansichtsleiste bleibt rechts, unabhängig von verfügbaren Aktionen. */
+.canvas-actions{margin-left:auto;justify-content:flex-end}
+.view-switch{flex-shrink:0}
+
+</style></head>
+<body>
+<header class="header">
+  <div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="12" height="14" rx="2"/><path d="M3 8h12m-9 4h6M15 12h5v9h-3"/><rect x="17" y="16" width="12" height="13" rx="2"/><path d="M17 21h12m-9 4h6"/></svg></div><div><h1>Relationenschema</h1><p>Modellierungswerkstatt</p></div></div>
+  <div class="head-actions"><button class="btn quiet" id="clearBtn">Neues Schema</button><button class="btn quiet" id="exampleBtn" title="Beispielmodell laden">Beispiel laden</button><span class="separator file-separator"></span><button class="btn" id="loadBtn" title="Eine .relschema-Datei öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 19V5h7l3 3h8v11z"/><path d="M3 19l4-8h14l-2 8"/></svg> Öffnen</button><button class="btn" id="saveBtn" title="Schema als .relschema-Datei speichern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M8 21v-8h8v8"/></svg> Speichern</button><button class="btn" id="texBtn" title="Relationenschema in LaTeX-Syntax exportieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 5H5v14h4M15 5h4v14h-4M13 8l-2 8"/></svg> TeX</button><button class="btn" id="exportBtn" title="Aktuelle Darstellungsform als PNG exportieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-6 5 5"/></svg> PNG</button><input type="file" id="loadInput" accept=".relschema,application/json" hidden></div>
+</header>
+<nav class="toolbar" aria-label="Modellierungswerkzeuge">
+  <button class="btn primary" id="addBtn"><span class="plus">+</span> Relation anlegen</button>
+  <span class="separator"></span>
+  <span class="toolbar-label">Beziehung</span>
+  <button class="btn tool" data-mode="1:n"><span class="notation">1 : n</span><span class="tool-long"> Eins zu viele</span></button>
+  <button class="btn tool" data-mode="n:m"><span class="notation">n : m</span><span class="tool-long"> Viele zu viele</span></button>
+  <button class="btn tool" data-mode="1:1"><span class="notation">1 : 1</span><span class="tool-long"> Eins zu eins</span></button>
+  <span class="separator"></span>
+  <div class="toolbar-end"><button class="btn icon-btn" id="undoBtn" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg></button><button class="btn icon-btn" id="helpBtn" aria-label="Hilfe" title="Hilfe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.8c-1.6 1-1.8 1.7-1.8 3m0 2.5v1"/></svg></button></div>
+</nav>
+<main class="workspace">
+  <aside class="sidebar">
+    <div class="side-heading"><h2>Relationen</h2><span id="relationCount" class="count">0</span></div>
+    <div id="relationList" class="relation-list"></div>
+    <button class="add-side" id="sideAdd">＋ Relation hinzufügen</button>
+    <div class="side-bottom"><div class="legend" id="modelLegend"><h3>Constraints</h3><dl><div><dt>PK</dt><dd>Primary Key</dd></div><div><dt>NN</dt><dd>Not Null</dd></div><div><dt>UQ</dt><dd>Unique</dd></div><div><dt>AI</dt><dd>Auto Increment</dd></div></dl><div class="legend-fk"><span class="fk-marker"></span> Fremdschlüssel</div></div><div class="legend" id="altLegend" hidden><h3>Notation</h3><div class="alt-legend-item"><span class="pk-sample">PK</span> Primärschlüssel</div><div class="alt-legend-item"><span class="fk-sample">↑</span> Fremdschlüssel</div></div></div>
+  </aside>
+  <section class="canvas-shell" aria-label="Modellierungsfläche">
+    <div class="canvas-bar"><div><h2 id="viewHeading">Modellierungsfläche</h2><span id="schemaCount"></span></div><div class="canvas-actions"><button id="copySQL" class="btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M16 7V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></svg> Code kopieren</button><button id="arrangeBtn" class="btn quiet" title="Relationen automatisch anordnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Anordnen</button><div class="view-switch" role="group" aria-label="Darstellung"><button class="view-btn active" data-view="modell" aria-pressed="true">Modell</button><button class="view-btn" data-view="tabellen" aria-pressed="false">Tabellen</button><button class="view-btn" data-view="menge" aria-pressed="false">Mengen</button><button class="view-btn" data-view="sql" aria-pressed="false">SQL</button></div></div></div>
+    <div class="canvas-scroll" id="canvasScroll">
+      <div class="canvas" id="canvas"><svg id="edges" class="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="nodes"></div><div id="selectionFrame" class="selection-frame" hidden aria-hidden="true"></div><div id="empty" class="empty" hidden><div class="empty-icon">⊞</div><h2>Dein Schema ist noch leer</h2><p>Lege eine Relation mit ihren Attributen an.</p><button class="btn primary" id="emptyAdd">＋ Relation anlegen</button></div></div>
+      <div id="altView" class="alt-view" hidden></div>
+    </div>
+    <div class="canvas-footer"><div class="guide" id="guide" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>Relationen verschieben oder per Doppelklick bearbeiten.</span></div><button class="btn quiet" id="cancelMode" hidden>Abbrechen</button><label class="snap-control" id="snapControl"><input type="checkbox" id="snapGrid" checked> Rasterfang</label><div class="zoom" id="zoomControls"><button id="zoomOut" aria-label="Verkleinern">−</button><button id="zoomReset" aria-label="Zoom zurücksetzen"><span id="zoomValue">100%</span></button><button id="zoomIn" aria-label="Vergrößern">+</button></div></div>
+  </section>
+</main>
+<dialog id="editor" class="dialog editor"><form id="editForm" method="dialog"><div class="dialog-head"><div><h2 id="editorTitle">Relation anlegen</h2><p>Name, Attribute und Constraints festlegen.</p></div><button class="close" type="button" id="closeEditor" aria-label="Schließen">×</button></div><div class="dialog-body"><label class="field-label" for="relName">Relationsname</label><input id="relName" required maxlength="70" placeholder="z. B. Kunde" autocomplete="off"><div class="attr-label">Attribute</div><div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Attributname</th><th title="Primary Key">PK</th><th title="Not Null">NN</th><th title="Unique">UQ</th><th title="Auto Increment">AI</th><th class="attribute-actions-heading">Reihenfolge</th></tr></thead><tbody id="editRows"></tbody></table></div><button type="button" class="add-side" id="attrAdd">＋ Attribut hinzufügen</button><ul class="edit-hints"><li><strong>PK (Primary Key):</strong> Mehrere PK-Checkboxen bilden gemeinsam einen zusammengesetzten Primärschlüssel.</li><li><strong>NN (Not Null):</strong> Das Attribut muss einen Wert enthalten.</li><li><strong>UQ (Unique):</strong> Jeder eingetragene Wert des Attributs darf nur einmal pro Tabelle vorkommen.</li><li><strong>AI (Auto Increment):</strong> Bei neuen Datensätzen wird automatisch eine fortlaufende Nummer vergeben.</li></ul><div id="editorError" class="error" hidden role="alert"></div></div><div class="dialog-foot"><button type="button" class="btn danger" id="deleteRelation">Relation löschen</button><div class="spacer"></div><button type="button" class="btn" id="cancelEditor">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div></form></dialog>
+<dialog class="dialog small" id="notice"><div class="dialog-head"><h2 id="noticeTitle">Hinweis</h2><button class="close" id="closeNotice" aria-label="Schließen">×</button></div><div class="dialog-body" id="noticeText"></div><div class="dialog-foot"><div class="spacer"></div><button class="btn primary" id="noticeOk">Verstanden</button></div></dialog>
+<dialog class="dialog small" id="confirmDialog"><div class="dialog-head"><h2 id="confirmTitle"></h2></div><div class="dialog-body" id="confirmText"></div><div class="dialog-foot"><div class="spacer"></div><button class="btn" id="confirmCancel">Abbrechen</button><button class="btn primary" id="confirmOk">Bestätigen</button></div></dialog>
+<dialog id="saveDialog" class="dialog small"><form id="saveForm"><div class="dialog-head"><h2>Schema speichern</h2><button class="close" type="button" id="saveClose" aria-label="Schließen">×</button></div><div class="dialog-body"><label class="field-label" for="fileName">Dateiname</label><div class="filename-input"><input id="fileName" value="Relationenschema" required maxlength="100"><span>.relschema</span></div></div><div class="dialog-foot"><div class="spacer"></div><button type="button" class="btn" id="saveCancel">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div></form></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uuid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const attr=(name,flags={})=>({id:uuid(),name,pk:false,nn:false,uq:false,ai:false,...flags});
+const relation=(name,attrs,x,y)=>({id:uuid(),name,attrs,x,y});
+const keyIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="4.3"/><path d="m10.5 11 9 9m-3-3 3-3m-6 0 3-3"/></svg>';
+const tableIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>';
+function example(){
+  const a=relation("kunde",[attr("kundeNr",{pk:true,nn:true}),attr("name",{nn:true}),attr("anschrift",{nn:true})],60,60);
+  const b=relation("rechnung",[attr("rechnungNr",{pk:true,nn:true}),attr("datum",{nn:true})],60,300);
+  return {relations:[a,b],links:[]};
+}
+// Ein neuer Programmstart beginnt immer mit einem leeren Schema.
+const blank=()=>({relations:[],links:[]});
+let model=blank(), mode=null, first=null, selection=new Set(), zoom=1, draft=null, editingId=null, history=[], confirmAction=null, toastTimer=null;
+let view="modell", snapGrid=true, currentFileName="Relationenschema", dirty=false;
+let savedFingerprint=JSON.stringify({model,snapGrid});
+const rel=id=>model.relations.find(r=>r.id===id);
+const allFK=()=>new Set(model.links.flatMap(l=>l.pairs.map(p=>p.to)));
+const measureCtx=document.createElement("canvas").getContext("2d");
+const fontFamily='system-ui, -apple-system, "Segoe UI", sans-serif';
+function fontSpec(size,weight=400){return (weight>=650?"700":weight>=550?"600":"400")+" "+size+"px "+fontFamily;}
+function measure(t,size=14,weight=400){measureCtx.font=fontSpec(size,weight);return measureCtx.measureText(t).width;}
+function snapCoordinate(v){return snapGrid?Math.max(20,Math.round(v/20)*20):Math.max(12,Math.round(v));}
+function save(){dirty=JSON.stringify({model,snapGrid})!==savedFingerprint;}
+function markSaved(){savedFingerprint=JSON.stringify({model,snapGrid});dirty=false;}
+function checkpoint(){history.push(clone(model));if(history.length>60)history.shift();$("undoBtn").disabled=false;}
+function undo(){if(!history.length||view!=="modell")return;model=history.pop();mode=null;first=null;selection.clear();commitRender();toast("Änderung rückgängig gemacht.");}
+function commitRender(){save();render();}
+function toast(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3200);}
+function notice(title,message){$("noticeTitle").textContent=title;$("noticeText").textContent=message;$("notice").showModal();}
+function confirm(title,message,action){$("confirmTitle").textContent=title;$("confirmText").textContent=message;confirmAction=action;$("confirmDialog").showModal();}
+$("confirmCancel").onclick=()=>{$("confirmDialog").close();confirmAction=null;};
+$("confirmOk").onclick=()=>{const fn=confirmAction;confirmAction=null;$("confirmDialog").close();fn?.();};
+$("closeNotice").onclick=$("noticeOk").onclick=()=>$("notice").close();
+function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function setMode(m){if(view!=="modell")return;mode=m;first=null;selection.clear();render();}
+function updateGuide(){
+  document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===mode);b.setAttribute("aria-pressed",b.dataset.mode===mode);});
+  $("cancelMode").hidden=!mode;$("guide").classList.toggle("active",!!mode);
+  const s=$("guide").querySelector("span");
+  if(view!=="modell")s.textContent="Nur Ansicht · Änderungen sind in der Modellansicht möglich.";
+  else if(!mode)s.textContent=selection.size>1?selection.size+" Relationen ausgewählt · Gemeinsam am Kopf einer Relation verschieben.":"Relationen verschieben, per Doppelklick bearbeiten oder mit einem Auswahlrahmen markieren.";
+  else if(!first)s.textContent=mode==="n:m"?"n:m · Wähle die erste Relation.":mode==="1:n"?"1:n · Wähle die Relation auf der 1-Seite.":"1:1 · Wähle die Relation, deren Primärschlüssel referenziert wird.";
+  else s.textContent=mode==="n:m"?"n:m · Wähle die zweite Relation.":mode==="1:n"?"1:n · Wähle die Relation auf der n-Seite.":"1:1 · Wähle die Relation, die den Fremdschlüssel erhalten soll.";
+}
+function resizeCanvas(){
+  if(view!=="modell")return;
+  const extra=90+model.links.reduce((sum,l)=>sum+l.pairs.length,0)*12;
+  const right=Math.max(0,...model.relations.map(r=>r.x+nodeWidth(r)+extra));
+  const bottom=Math.max(0,...model.relations.map(r=>r.y+nodeHeight(r)+80));
+  const scroll=$("canvasScroll");$("canvas").style.zoom=zoom;
+  $("canvas").style.width=Math.max(right,scroll.clientWidth/zoom-1)+"px";$("canvas").style.height=Math.max(bottom,scroll.clientHeight/zoom-1)+"px";$("zoomValue").textContent=Math.round(zoom*100)+"%";
+}
+function groups(r){return model.links.filter(l=>l.to===r.id&&l.kind==="1:1"&&l.pairs.length>1).map(l=>"UQ ("+l.pairs.map(p=>r.attrs.find(a=>a.id===p.to)?.name).filter(Boolean).join(", ")+")");}
+function nodeWidth(r){
+  return Math.ceil(Math.max(256,measure(r.name,15,650)+90,...r.attrs.map(a=>measure(a.name,14,a.pk?680:400)+48+["pk","nn","uq","ai"].filter(k=>a[k]).reduce((total,k)=>total+measure(k.toUpperCase(),10,740)+11,0)),...groups(r).map(t=>measure(t,12)+25)));
+}
+function nodeHeight(r){return 45+8+Math.max(35,35*r.attrs.length)+groups(r).length*34+2;}
+function setView(v){view=v;mode=null;first=null;selection.clear();render();$("canvasScroll").scrollTo(0,0);}
+function updateViewControls(){
+  const isModel=view==="modell";
+  document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-pressed",b.dataset.view===view);});
+  $("viewHeading").textContent=isModel?"Modellierungsfläche":view==="tabellen"?"Tabellenansicht":view==="menge"?"Mengenansicht":"SQL-Ansicht";
+  $("canvas").hidden=!isModel;$("altView").hidden=isModel;
+  $("modelLegend").hidden=!isModel;$("altLegend").hidden=isModel||view==="sql";$("zoomControls").hidden=!isModel;$("snapControl").hidden=!isModel;
+  for(const id of ["addBtn","sideAdd","arrangeBtn","snapGrid"])$(id).disabled=!isModel;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=!isModel);
+  $("undoBtn").disabled=!isModel||!history.length;
+  $("exportBtn").disabled=!model.relations.length;$("texBtn").disabled=!model.relations.length;$("copySQL").hidden=view!=="sql";$("copySQL").disabled=!model.relations.length;$("arrangeBtn").hidden=!isModel;
+  $("snapGrid").checked=snapGrid;
+}
+function schemaAttr(a,fk){
+  const outer=make("span","schema-attr");
+  const name=make("span",a.pk?"schema-pk":"",a.name);outer.append(name);
+  if(fk.has(a.id)){const f=make("span","schema-fk","↑");f.title="Fremdschlüssel";outer.append(f);}
+  return outer;
+}
+function renderAlternative(){
+  const el=$("altView"),fk=allFK();el.replaceChildren();el.className="alt-view "+view;
+  if(!model.relations.length){
+    const empty=make("div","alt-empty");
+    empty.append(make("h2","","Dein Schema ist noch leer"),make("p","","Lege Relationen in der Modellansicht an."));
+    const b=make("button","btn primary","Zur Modellansicht");b.onclick=()=>setView("modell");empty.append(b);el.append(empty);return;
+  }
+  if(view==="sql"){renderSQL(el);return;}
+  for(const r of model.relations){
+    const block=make("section","alt-block");block.id="alt-"+r.id;
+    if(view==="tabellen"){
+      block.append(make("h3","alt-name",r.name));
+      const table=make("table","schema-table");const thead=make("thead");const head=make("tr");const tbody=make("tbody");const row=make("tr");
+      for(const a of r.attrs){const th=make("th");th.scope="col";th.append(schemaAttr(a,fk));head.append(th);row.append(make("td","","…"));}
+      if(!r.attrs.length){head.append(make("th","","Keine Attribute"));row.append(make("td","","…"));}
+      thead.append(head);tbody.append(row);table.append(thead,tbody);block.append(table);
+    }else{
+      const row=make("div","set-row");row.append(make("strong","",r.name));
+      const attrs=make("span","set-attrs");attrs.append(document.createTextNode("{"));
+      r.attrs.forEach((a,i)=>{if(i)attrs.append(document.createTextNode(", "));attrs.append(schemaAttr(a,fk));});
+      attrs.append(document.createTextNode("}"));row.append(attrs);block.append(row);
+    }
+    el.append(block);
+  }
+}
+function render(){
+  const fk=allFK(), nodes=$("nodes"), list=$("relationList");nodes.replaceChildren();list.replaceChildren();
+  $("relationCount").textContent=model.relations.length;
+  $("schemaCount").textContent=model.relations.length+" "+(model.relations.length===1?"Relation":"Relationen")+" · "+model.links.length+" "+(model.links.length===1?"Verbindung":"Verbindungen");
+  updateViewControls();$("empty").hidden=!!model.relations.length;
+  for(const r of model.relations){
+    const active=selection.has(r.id)||first===r.id;
+    const li=make("div","side-item"+(active?" selected":""));li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label",r.name+" auswählen");
+    const ico=make("span");ico.innerHTML=tableIcon;li.append(ico);const desc=make("div");desc.append(make("strong","",r.name),make("small","",r.attrs.length+" "+(r.attrs.length===1?"Attribut":"Attribute")));li.append(desc);
+    const eb=make("button","side-edit","⋯");eb.type="button";eb.title=r.name+" bearbeiten";eb.setAttribute("aria-label",eb.title);eb.onclick=e=>{e.stopPropagation();openEditor(r.id);};if(view==="modell")li.append(eb);
+    li.onclick=e=>{if(view!=="modell"){$("alt-"+r.id)?.scrollIntoView({block:"nearest",inline:"nearest"});return;}selectRelation(r.id,e?.shiftKey);if(!mode){const n=document.getElementById("node-"+r.id);n?.scrollIntoView({block:"nearest",inline:"nearest"});}};li.onkeydown=e=>{if(e.target===li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();li.click();}};list.append(li);
+    if(view!=="modell")continue;
+    const card=make("article","node"+(active?" selected":"")+(mode?" target":""));card.id="node-"+r.id;card.style.left=r.x+"px";card.style.top=r.y+"px";card.style.width=nodeWidth(r)+"px";card.tabIndex=0;card.setAttribute("aria-label","Relation "+r.name);
+    const head=make("div","node-head");const tab=make("span");tab.innerHTML=tableIcon;head.append(tab,make("strong","",r.name));
+    const edit=make("button","node-edit","⋯");edit.title=r.name+" bearbeiten";edit.setAttribute("aria-label",edit.title);edit.onclick=e=>{e.stopPropagation();openEditor(r.id);};head.append(edit);card.append(head);
+    const fields=make("div","node-fields");
+    for(const a of r.attrs){
+      const row=make("div","field-row"+(a.pk?" key":""));row.id="field-"+a.id;const icon=make("span","field-icon");
+      if(a.pk){icon.innerHTML=keyIcon;icon.title=fk.has(a.id)?"Primär- und Fremdschlüssel":"Primärschlüssel";}else if(fk.has(a.id)){icon.append(make("span","fk-marker"));icon.title="Fremdschlüssel";}
+      const name=make("span","field-name",a.name);name.title=a.name;const flags=make("span","flags");
+      for(const k of ["pk","nn","uq","ai"])if(a[k])flags.append(make("span","flag "+k,k.toUpperCase()));
+      row.append(icon,name,flags);fields.append(row);
+    }
+    if(!r.attrs.length)fields.append(make("div","empty-fields","Keine Attribute"));
+    card.append(fields);
+    for(const l of model.links.filter(l=>l.to===r.id&&l.kind==="1:1"&&l.pairs.length>1)){
+      const names=l.pairs.map(p=>r.attrs.find(a=>a.id===p.to)?.name).filter(Boolean);
+      card.append(make("div","group-unique","UQ ("+names.join(", ")+")"));
+    }
+    card.onclick=e=>{if(e.target.closest("button"))return;if(card.dataset.dragged==="1"){card.dataset.dragged="0";return;}selectRelation(r.id,e.shiftKey);};
+    card.ondblclick=e=>{if(!mode&&!e.target.closest("button"))openEditor(r.id);};
+    card.onkeydown=e=>{if(e.target!==card)return;if(e.key==="Enter"){e.preventDefault();mode?selectRelation(r.id):openEditor(r.id);}};
+    head.onpointerdown=e=>beginDrag(e,r,card);
+    nodes.append(card);
+  }
+  updateGuide();if(view==="modell"){resizeCanvas();drawEdges();}else renderAlternative();
+}
+function applySelection(ids){
+  selection=new Set(ids);
+  document.querySelectorAll(".node").forEach(n=>n.classList.toggle("selected",selection.has(n.id.slice(5))));
+  document.querySelectorAll(".side-item").forEach((el,i)=>el.classList.toggle("selected",selection.has(model.relations[i]?.id)));
+  updateGuide();
+}
+function selectRelation(id,extend=false){
+  if(view!=="modell")return;
+  if(!mode){
+    const next=extend?new Set(selection):new Set();
+    if(extend&&next.has(id))next.delete(id);else next.add(id);
+    applySelection(next);return;
+  }
+  if(!first){const r=rel(id);if(!r.attrs.some(a=>a.pk)){notice("Primärschlüssel fehlt","Die Relation „"+r.name+"“ benötigt einen Primärschlüssel. Lege ihn zuerst in der Relationsbearbeitung fest.");return;}first=id;render();return;}
+  if(first===id){notice("Zweite Relation auswählen","Wähle für diese Beziehung eine andere Relation.");return;}
+  const a=rel(first),b=rel(id),kind=mode;
+  if(kind==="n:m"&&!b.attrs.some(x=>x.pk)){notice("Primärschlüssel fehlt","Die Relation „"+b.name+"“ benötigt ebenfalls einen Primärschlüssel.");return;}
+  checkpoint();
+  if(kind==="n:m"){
+    const base="Beziehungstabelle";let name=base,n=2;while(model.relations.some(x=>x.name.toLowerCase()===name.toLowerCase()))name=base+" "+n++;
+    let x=Math.max(25,Math.round((a.x+b.x)/2)),y=Math.max(a.y+nodeHeight(a),b.y+nodeHeight(b))+90;
+    const bridge=relation(name,[],snapCoordinate(x),snapCoordinate(y));while(model.relations.some(r=>bridge.x<r.x+nodeWidth(r)+24&&bridge.x+280>r.x&&bridge.y<r.y+nodeHeight(r)+35&&bridge.y+250>r.y))bridge.y+=260;bridge.y=snapCoordinate(bridge.y);model.relations.push(bridge);
+    createLink(a,bridge,"1:n",true);createLink(b,bridge,"1:n",true);selection=new Set([bridge.id]);toast("Beziehungstabelle mit zusammengesetztem Primärschlüssel angelegt.");
+  }else{
+    createLink(a,b,kind,false);selection=new Set([b.id]);toast(kind+"-Beziehung erstellt – Fremdschlüssel eingefügt.");
+  }
+  mode=null;first=null;commitRender();
+  if(kind==="n:m")document.getElementById("node-"+selection.values().next().value)?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+}
+function uniqueAttrName(target,source,base){
+  const exists=n=>target.attrs.some(a=>a.name.toLowerCase()===n.toLowerCase());
+  if(!exists(base))return base;
+  let candidate=source.name+"_"+base,n=2;while(exists(candidate))candidate=source.name+"_"+base+"_"+n++;
+  return candidate;
+}
+function createLink(source,target,kind,bridge){
+  const pks=source.attrs.filter(a=>a.pk);
+  const pairs=pks.map(a=>{const b=attr(uniqueAttrName(target,source,a.name),{pk:bridge,uq:kind==="1:1"&&pks.length===1});target.attrs.push(b);return {from:a.id,to:b.id};});
+  const link={id:uuid(),from:source.id,to:target.id,kind,pairs};model.links.push(link);return link;
+}
+function deletionPlan(links,deletingRelationId=null){
+  const linkIds=new Set(links.map(l=>l.id)),attrsByRelation=new Map(),fieldIds=new Set();
+  for(const l of links){
+    if(l.to===deletingRelationId)continue;
+    if(!attrsByRelation.has(l.to))attrsByRelation.set(l.to,new Set());
+    for(const pair of l.pairs){fieldIds.add(pair.to);attrsByRelation.get(l.to).add(pair.to);}
+  }
+  const dependency=model.links.find(l=>!linkIds.has(l.id)&&l.pairs.some(p=>fieldIds.has(p.from)));
+  return {linkIds,attrsByRelation,dependency,fieldIds};
+}
+function executeDeletion(plan){
+  for(const [id,ids] of plan.attrsByRelation){const r=rel(id);if(r)r.attrs=r.attrs.filter(a=>!ids.has(a.id));}
+  model.links=model.links.filter(l=>!plan.linkIds.has(l.id));
+}
+function requestLinkDeletion(link){
+  const plan=deletionPlan([link]);
+  if(plan.dependency){
+    notice("Fremdschlüssel wird weiter referenziert","Entferne zuerst die abhängige Beziehung von „"+rel(plan.dependency.from).name+"“ zu „"+rel(plan.dependency.to).name+"“. Der Fremdschlüssel ist Bestandteil eines referenzierten Primärschlüssels.");return;
+  }
+  const target=rel(link.to),names=target.attrs.filter(a=>plan.fieldIds.has(a.id)).map(a=>a.name);
+  confirm("Verbindung entfernen?","Die Verbindung und "+(names.length===1?"das Fremdschlüsselattribut":"die Fremdschlüsselattribute")+" „"+names.join("“, „")+"“ in „"+target.name+"“ werden entfernt.",()=>{
+    checkpoint();executeDeletion(plan);commitRender();toast("Verbindung und zugehörige Fremdschlüssel entfernt.");
+  });
+}
+const svgNS="http://www.w3.org/2000/svg";
+function svg(tag,attrs){const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;}
+// Feldgenaue Anschlusspunkte mit seitlicher Verteilung und getrennten Leitungsbahnen.
+function edgeRoutes(){
+  const bounds=$("canvas").getBoundingClientRect();
+  const position=(id,field)=>{
+    const n=$("node-"+id),f=$("field-"+field);if(!n||!f)return null;
+    const nr=n.getBoundingClientRect(),fr=f.getBoundingClientRect();
+    return {left:(nr.left-bounds.left)/zoom,right:(nr.right-bounds.left)/zoom,y:(fr.top+fr.height/2-bounds.top)/zoom,h:fr.height/zoom,id,field};
+  };
+  const routes=[],sideUse=new Map();
+  function key(p,side){return p.id+"|"+p.field+"|"+side;}
+  function use(p,side){const k=key(p,side);sideUse.set(k,(sideUse.get(k)||0)+1);}
+  for(const l of model.links)for(const pair of l.pairs){
+    const a=position(l.from,pair.from),b=position(l.to,pair.to);if(!a||!b)continue;
+    let sign1,sign2;
+    if(a.right+28<b.left){sign1=1;sign2=-1;}
+    else if(b.right+28<a.left){sign1=-1;sign2=1;}
+    else{
+      const enoughLeft=Math.min(a.left,b.left)>=50;
+      const leftUse=(sideUse.get(key(a,-1))||0)+(sideUse.get(key(b,-1))||0);
+      const rightUse=(sideUse.get(key(a,1))||0)+(sideUse.get(key(b,1))||0);
+      // Bei vertikal/nahe beieinander stehenden Kästen beide Seiten nutzen.
+      sign1=sign2=enoughLeft&&rightUse>leftUse?-1:1;
+    }
+    use(a,sign1);use(b,sign2);
+    routes.push({l,pair,a,b,sign1,sign2,x1:sign1>0?a.right:a.left,x2:sign2>0?b.right:b.left});
+  }
+  const portGroups=new Map(),railGroups=new Map();
+  function add(map,k,item){if(!map.has(k))map.set(k,[]);map.get(k).push(item);}
+  for(const r of routes){
+    add(portGroups,key(r.a,r.sign1),{r,end:"1",p:r.a,other:r.b});
+    add(portGroups,key(r.b,r.sign2),{r,end:"2",p:r.b,other:r.a});
+    const same=r.sign1===r.sign2;
+    const rail=same?(r.sign1>0?Math.max(r.x1,r.x2):Math.min(r.x1,r.x2)):(r.x1+r.x2)/2;
+    add(railGroups,(same?"outer"+r.sign1:"inner")+":"+Math.round(rail/10),r);
+  }
+  for(const endpoints of portGroups.values()){
+    endpoints.sort((p,q)=>p.other.y-q.other.y||p.other.left-q.other.left);
+    const n=endpoints.length,step=n>1?Math.min(8,Math.max(0,(endpoints[0].p.h-10)/(n-1))):0;
+    endpoints.forEach((v,i)=>{v.r["y"+v.end]=v.p.y+(i-(n-1)/2)*step;v.r["labelShift"+v.end]=n>1?(i%2)*12:0;});
+  }
+  for(const group of railGroups.values()){
+    group.sort((a,b)=>a.y1-b.y1||a.y2-b.y2);
+    group.forEach((r,i)=>{
+      if(r.sign1===r.sign2){
+        const edge=r.sign1>0?Math.max(r.x1,r.x2):Math.min(r.x1,r.x2);
+        r.mid=r.sign1>0?edge+34+i*12:Math.max(6,edge-34-i*Math.min(12,Math.max(3,(edge-40)/Math.max(1,group.length-1))));
+      }else{
+        const left=Math.min(r.x1,r.x2),right=Math.max(r.x1,r.x2),gap=right-left;
+        const low=left+Math.min(18,gap/4),high=right-Math.min(18,gap/4);
+        r.mid=low+(high-low)*(i+1)/(group.length+1);
+      }
+    });
+  }
+  return routes;
+}
+function drawEdges(){
+  if(view!=="modell")return;
+  const s=$("edges");s.replaceChildren();
+  for(const r of edgeRoutes()){
+    const {l,x1,x2,y1,y2,mid,sign1,sign2}=r;
+    const path="M "+x1+" "+y1+" H "+mid+" V "+y2+" H "+x2;
+    const g=svg("g",{class:"edge-group","data-link-id":l.id});g.append(svg("path",{d:path,class:"edge-path"}));
+    const hit=svg("path",{d:path,class:"edge-hit",stroke:"transparent","stroke-width":12,fill:"none"});
+    hit.addEventListener("click",e=>{e.stopPropagation();if(!mode)requestLinkDeletion(l);});
+    const toggle=active=>{for(const element of s.children)if(element.getAttribute("data-link-id")===l.id)element.classList.toggle("highlight",active);};
+    hit.addEventListener("mouseenter",()=>toggle(true));hit.addEventListener("mouseleave",()=>toggle(false));
+    const title=svg("title",{});title.textContent=rel(l.from).name+" "+l.kind+" "+rel(l.to).name+" – zum Entfernen anklicken";hit.append(title);g.append(hit);
+    for(const [x,y,sign,label,shift] of [[x1,y1,sign1,"1",r.labelShift1],[x2,y2,sign2,l.kind==="1:1"?"1":"n",r.labelShift2]]){
+      const t=svg("text",{x:x+sign*(10+shift),y:y-6,"text-anchor":sign>0?"start":"end",class:"edge-tag"});t.textContent=label;g.append(t);
+    }
+    s.append(g);
+  }
+}
+function beginDrag(e,r,card){
+  if(mode||e.target.closest("button")||e.button!==0)return;
+  const startX=e.clientX,startY=e.clientY,head=e.currentTarget;
+  const ids=selection.has(r.id)?new Set(selection):e.shiftKey?new Set([...selection,r.id]):new Set([r.id]);
+  const originals=model.relations.filter(t=>ids.has(t.id)).map(t=>({t,x:t.x,y:t.y}));
+  const minX=Math.min(...originals.map(o=>o.x)),minY=Math.min(...originals.map(o=>o.y));
+  const origin=originals.find(o=>o.t.id===r.id);
+  let moving=false;
+  head.setPointerCapture(e.pointerId);
+  const move=ev=>{
+    let dx=(ev.clientX-startX)/zoom,dy=(ev.clientY-startY)/zoom;
+    if(!moving&&Math.hypot(dx,dy)<4)return;
+    if(!moving){checkpoint();moving=true;applySelection(ids);}
+    // Ein gemeinsamer Versatz hält Abstände und Layout innerhalb der Auswahl unverändert.
+    if(snapGrid){
+      dx=Math.round((origin.x+dx)/20)*20-origin.x;dy=Math.round((origin.y+dy)/20)*20-origin.y;
+      if(minX+dx<20)dx+=Math.ceil((20-minX-dx)/20)*20;
+      if(minY+dy<20)dy+=Math.ceil((20-minY-dy)/20)*20;
+    }else{dx=Math.max(12-minX,Math.round(dx));dy=Math.max(12-minY,Math.round(dy));}
+    for(const o of originals){
+      o.t.x=o.x+dx;o.t.y=o.y+dy;const n=$("node-"+o.t.id);n.style.left=o.t.x+"px";n.style.top=o.t.y+"px";
+    }
+    resizeCanvas();drawEdges();
+  };
+  const end=()=>{head.removeEventListener("pointermove",move);head.removeEventListener("pointerup",end);head.removeEventListener("pointercancel",end);if(moving){card.dataset.dragged="1";setTimeout(()=>card.dataset.dragged="0",150);save();}};
+  head.addEventListener("pointermove",move);head.addEventListener("pointerup",end,{once:true});head.addEventListener("pointercancel",end,{once:true});
+}
+function beginMarquee(e){
+  if(mode||view!=="modell"||e.button!==0||e.pointerType==="touch"||e.target.closest(".node,button,.edge-hit,.empty"))return;
+  const canvas=$("canvas"),frame=$("selectionFrame"),previous=new Set(selection);
+  const point=ev=>{const b=canvas.getBoundingClientRect();return {x:(ev.clientX-b.left)/zoom,y:(ev.clientY-b.top)/zoom};};
+  const start=point(e),shift=e.shiftKey;let moving=false;
+  canvas.setPointerCapture(e.pointerId);
+  const move=ev=>{
+    const p=point(ev);if(!moving&&Math.hypot(p.x-start.x,p.y-start.y)<4)return;moving=true;
+    const x=Math.min(start.x,p.x),y=Math.min(start.y,p.y),w=Math.abs(p.x-start.x),h=Math.abs(p.y-start.y);
+    frame.hidden=false;Object.assign(frame.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});
+    const ids=shift?new Set(previous):new Set();
+    for(const r of model.relations){
+      const n=$("node-"+r.id),nr=n.getBoundingClientRect(),cb=canvas.getBoundingClientRect();
+      const l=(nr.left-cb.left)/zoom,t=(nr.top-cb.top)/zoom,rt=(nr.right-cb.left)/zoom,bt=(nr.bottom-cb.top)/zoom;
+      if(l<=x+w&&rt>=x&&t<=y+h&&bt>=y)ids.add(r.id);
+    }
+    applySelection(ids);
+  };
+  const end=()=>{frame.hidden=true;canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",end);canvas.removeEventListener("pointercancel",end);if(!moving&&!shift)applySelection([]);};
+  canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",end,{once:true});canvas.addEventListener("pointercancel",end,{once:true});
+}
+function suggestName(base){let name=base,i=2;while(model.relations.some(r=>r.name.toLowerCase()===name.toLowerCase()))name=base+" "+i++;return name;}
+function suggestSpot(){
+  for(let i=0;i<1000;i++){const cols=Math.max(1,Math.floor($("canvasScroll").clientWidth/zoom/310)),x=45+(i%cols)*310,y=55+Math.floor(i/cols)*240;if(!model.relations.some(r=>x<r.x+nodeWidth(r)+30&&x+286>r.x&&y<r.y+nodeHeight(r)+45&&y+190>r.y))return [snapCoordinate(x),snapCoordinate(y)];}return [40,40];
+}
+function openEditor(id=null){
+  if(view!=="modell")return;
+  editingId=id;const r=rel(id);draft=r?clone(r):relation(suggestName("Neue Relation"),[attr("")],0,0);
+  $("editorTitle").textContent=r?"Relation bearbeiten":"Relation anlegen";$("relName").value=draft.name;$("deleteRelation").hidden=!r;$("editorError").hidden=true;renderEditRows();$("editor").showModal();$("relName").focus();$("relName").select();
+}
+function moveAttribute(i,direction){
+  const j=i+direction;if(i<0||j<0||i>=draft.attrs.length||j>=draft.attrs.length)return;
+  [draft.attrs[i],draft.attrs[j]]=[draft.attrs[j],draft.attrs[i]];
+}
+function renderEditRows(focusLast=false){
+  const body=$("editRows");body.replaceChildren();
+  draft.attrs.forEach((a,i)=>{
+    const row=make("tr");const nameCell=make("td");const input=make("input");input.type="text";input.value=a.name;input.placeholder="Attributname";input.maxLength=80;input.setAttribute("aria-label","Name des Attributs "+(i+1));input.oninput=()=>a.name=input.value;nameCell.append(input);row.append(nameCell);
+    for(const k of ["pk","nn","uq","ai"]){const td=make("td");const cb=make("input");cb.type="checkbox";cb.checked=a[k];cb.setAttribute("aria-label",k.toUpperCase()+" für Attribut "+(i+1));cb.onchange=()=>a[k]=cb.checked;td.append(cb);row.append(td);}
+    const td=make("td"),actions=make("div","attr-actions");
+    for(const [direction,symbol,label] of [[-1,"↑","nach oben"],[1,"↓","nach unten"]]){
+      const move=make("button","attr-move",symbol);move.type="button";move.disabled=i+direction<0||i+direction>=draft.attrs.length;
+      move.title="Attribut "+label+" verschieben";move.setAttribute("aria-label",(a.name||"Attribut "+(i+1))+" "+label+" verschieben");
+      move.onclick=()=>{if(move.disabled)return;moveAttribute(i,direction);renderEditRows();const buttons=body.querySelectorAll(".attr-move");buttons[(i+direction)*2+(direction===1?1:0)]?.focus();};actions.append(move);
+    }
+    const del=make("button","remove-attr","×");del.type="button";del.title="Attribut entfernen";del.setAttribute("aria-label","Attribut "+(i+1)+" entfernen");del.onclick=()=>{draft.attrs.splice(i,1);renderEditRows();};actions.append(del);td.append(actions);row.append(td);body.append(row);
+  });
+  if(focusLast)body.querySelector("tr:last-child input")?.focus();
+}
+function editorError(msg){$("editorError").textContent=msg;$("editorError").hidden=false;}
+$("attrAdd").onclick=()=>{draft.attrs.push(attr(""));renderEditRows(true);};
+$("editForm").onsubmit=e=>{
+  e.preventDefault();draft.name=$("relName").value.trim();draft.attrs.forEach(a=>a.name=a.name.trim());
+  if(!draft.name)return editorError("Gib der Relation einen Namen.");
+  if(model.relations.some(r=>r.id!==draft.id&&r.name.toLowerCase()===draft.name.toLowerCase()))return editorError("Dieser Relationsname ist bereits vorhanden.");
+  if(draft.attrs.some(a=>!a.name))return editorError("Alle Attribute benötigen einen Namen.");
+  if(new Set(draft.attrs.map(a=>a.name.toLowerCase())).size!==draft.attrs.length)return editorError("Attributnamen müssen innerhalb der Relation eindeutig sein.");
+  const old=rel(editingId);
+  if(old){
+    const ids=new Set(draft.attrs.map(a=>a.id)),pks=new Set(draft.attrs.filter(a=>a.pk).map(a=>a.id));
+    if(model.links.some(l=>l.from===old.id&&(l.pairs.length!==pks.size||l.pairs.some(p=>!pks.has(p.from)))))return editorError("Der Primärschlüssel wird von einer anderen Relation referenziert. Entferne zuerst die zugehörige Verbindung.");
+    if(model.links.some(l=>l.to===old.id&&l.pairs.some(p=>!ids.has(p.to))))return editorError("Ein zu löschendes Attribut ist ein Fremdschlüssel. Entferne zuerst seine Verbindung auf der Modellierungsfläche.");
+  }
+  checkpoint();
+  if(old)model.relations[model.relations.indexOf(old)]=draft;
+  else{[draft.x,draft.y]=suggestSpot();model.relations.push(draft);}
+  selection=new Set([draft.id]);mode=null;first=null;$("editor").close();commitRender();document.getElementById("node-"+selection.values().next().value)?.scrollIntoView({block:"nearest",inline:"nearest"});toast(old?"Relation gespeichert.":"Relation angelegt.");
+};
+$("deleteRelation").onclick=()=>{
+  const r=rel(editingId);if(!r)return;
+  const links=model.links.filter(l=>l.from===r.id||l.to===r.id),plan=deletionPlan(links,r.id);
+  if(plan.dependency){editorError("Ein zu entfernender Fremdschlüssel wird von einer weiteren Relation referenziert. Entferne zuerst die abhängige Beziehung von „"+rel(plan.dependency.from).name+"“ zu „"+rel(plan.dependency.to).name+"“.");return;}
+  confirm("Relation löschen?","„"+r.name+"“ und ihre Beziehungslinien werden entfernt."+(plan.fieldIds.size?" Die dabei erzeugten Fremdschlüsselattribute in anderen Relationen werden ebenfalls entfernt.":""),()=>{
+    checkpoint();executeDeletion(plan);model.relations=model.relations.filter(t=>t.id!==r.id);$("editor").close();selection.clear();mode=null;first=null;commitRender();toast("Relation gelöscht.");
+  });
+};
+$("closeEditor").onclick=$("cancelEditor").onclick=()=>$("editor").close();
+for(const id of ["addBtn","sideAdd","emptyAdd"])$(id).onclick=()=>openEditor();
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(mode===b.dataset.mode?null:b.dataset.mode));
+$("cancelMode").onclick=()=>setMode(null);
+$("undoBtn").onclick=undo;
+function replaceModel(newModel, newSnap=snapGrid, fileName="Relationenschema",asSaved=false){
+  checkpoint();model=newModel;snapGrid=newSnap;currentFileName=fileName;view="modell";mode=null;first=null;selection.clear();zoom=1;
+  if(asSaved)markSaved();else save();render();$("canvasScroll").scrollTo(0,0);
+}
+function confirmReplace(title,message,callback){if(model.relations.length)confirm(title,message,callback);else callback();}
+$("clearBtn").onclick=()=>confirmReplace("Neues Schema beginnen?","Die aktuelle Modellierungsfläche wird geleert. Speichere dein Schema vorher, wenn du es behalten möchtest.",()=>replaceModel(blank(),snapGrid));
+$("exampleBtn").onclick=()=>confirmReplace("Beispiel laden?","Das aktuelle Schema wird durch das Beispiel mit kunde und rechnung ersetzt.",()=>replaceModel(example(),snapGrid));
+$("helpBtn").onclick=()=>notice("So funktioniert die Werkstatt","Lege Relationen an und markiere ihre Constraints. Ziehe die Kopfzeilen, um die Relationen zu verschieben. Mit Rasterfang richten sich die Kästen am Punktraster aus. Wähle 1:n, n:m oder 1:1 und klicke nacheinander auf die beteiligten Relationen. Ziehe einen Rahmen über mehrere Relationen, um sie gemeinsam zu verschieben. Ein Doppelklick öffnet die Bearbeitung. Mit ↑ und ↓ kannst du Attribute umsortieren. Eine Verbindungslinie lässt sich zusammen mit dem zugehörigen Fremdschlüssel entfernen. Wechsle zwischen Modell, Tabellen, Mengen und SQL. Speichere das Schema vor dem Schließen als .relschema-Datei. Der PNG-Export enthält die aktuelle Darstellung, der TeX-Export das Schema in LaTeX-Syntax.");
+$("arrangeBtn").onclick=()=>{
+  if(!model.relations.length||view!=="modell")return;
+  checkpoint();const available=Math.max(320,$("canvasScroll").clientWidth/zoom-40);let x=40,y=60,maxH=0;
+  model.relations.forEach(r=>{const width=nodeWidth(r);if(x>40&&x+width>available){x=40;y+=maxH+85;maxH=0;}r.x=snapCoordinate(x);r.y=snapCoordinate(y);maxH=Math.max(maxH,nodeHeight(r));x+=width+85;});commitRender();
+};
+$("snapGrid").onchange=()=>{
+  snapGrid=$("snapGrid").checked;
+  if(snapGrid&&model.relations.some(r=>r.x!==snapCoordinate(r.x)||r.y!==snapCoordinate(r.y))){checkpoint();model.relations.forEach(r=>{r.x=snapCoordinate(r.x);r.y=snapCoordinate(r.y);});commitRender();}
+  else save();
+};
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+function setZoom(v){zoom=Math.min(1.6,Math.max(.5,Math.round(v*10)/10));resizeCanvas();drawEdges();}
+$("zoomOut").onclick=()=>setZoom(zoom-.1);$("zoomIn").onclick=()=>setZoom(zoom+.1);$("zoomReset").onclick=()=>setZoom(1);
+$("canvas").onpointerdown=beginMarquee;
+window.addEventListener("resize",()=>{resizeCanvas();drawEdges();});
+document.addEventListener("keydown",e=>{
+  if(document.querySelector("dialog[open]"))return;
+  if(e.key==="Escape")setMode(null);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();undo();}
+});
+render();
+
+</script>
+<script>
+// Portables, versioniertes Schemaformat.
+function serializeSchema(){return JSON.stringify({format:"relationenschema",version:1,settings:{snapGrid},model},null,2);}
+function parseSchema(raw){
+  const payload=JSON.parse(raw);
+  if(!payload||payload.format!=="relationenschema"||payload.version!==1)throw new Error("Die Datei hat kein unterstütztes .relschema-Format.");
+  const m=payload.model;
+  if(!m||!Array.isArray(m.relations)||!Array.isArray(m.links)||m.relations.length>200||m.links.length>1000)throw new Error("Die Modelldaten sind unvollständig oder zu umfangreich.");
+  const seen=new Set(),relationNames=new Set(),relationMap=new Map(),targetFields=new Set();
+  function identifier(value){
+    if(typeof value!=="string"||!value||value.length>150||seen.has(value))throw new Error("Ungültige oder doppelte Modell-ID.");
+    seen.add(value);return value;
+  }
+  function name(value){
+    if(typeof value!=="string"||!value.trim()||value.length>1000)throw new Error("Ein Relations- oder Attributname ist ungültig.");
+    return value;
+  }
+  const relations=m.relations.map(r=>{
+    if(!r||!Array.isArray(r.attrs)||r.attrs.length>300||!Number.isFinite(r.x)||!Number.isFinite(r.y)||r.x<0||r.y<0||r.x>100000||r.y>100000)throw new Error("Eine Relation enthält ungültige Attribute oder Positionen.");
+    const id=identifier(r.id),rname=name(r.name);if(relationNames.has(rname.toLowerCase()))throw new Error("Doppelte Relationsnamen.");relationNames.add(rname.toLowerCase());
+    const attrNames=new Set();
+    const attrs=r.attrs.map(a=>{
+      if(!a)throw new Error("Ein Attribut ist ungültig.");
+      const aid=identifier(a.id),aname=name(a.name);if(attrNames.has(aname.toLowerCase()))throw new Error("Doppelte Attributnamen in einer Relation.");attrNames.add(aname.toLowerCase());
+      if(["pk","nn","uq","ai"].some(k=>typeof a[k]!=="boolean"))throw new Error("Ein Constraint ist ungültig.");
+      return {id:aid,name:aname,pk:a.pk,nn:a.nn,uq:a.uq,ai:a.ai};
+    });
+    const rr={id,name:rname,attrs,x:r.x,y:r.y};relationMap.set(id,rr);return rr;
+  });
+  const links=m.links.map(l=>{
+    if(!l||!["1:n","1:1"].includes(l.kind)||l.from===l.to||!Array.isArray(l.pairs)||!l.pairs.length)throw new Error("Eine Beziehung ist ungültig.");
+    const id=identifier(l.id),source=relationMap.get(l.from),target=relationMap.get(l.to);
+    if(!source||!target)throw new Error("Eine Beziehung verweist auf eine fehlende Relation.");
+    const pks=source.attrs.filter(a=>a.pk),srcIds=new Set(pks.map(a=>a.id)),dstIds=new Set(target.attrs.map(a=>a.id)),used=new Set();
+    if(l.pairs.length!==pks.length)throw new Error("Ein referenzierter Primärschlüssel ist unvollständig.");
+    const pairs=l.pairs.map(p=>{
+      if(!p||!srcIds.has(p.from)||used.has(p.from)||!dstIds.has(p.to)||targetFields.has(p.to))throw new Error("Eine Beziehung verweist auf ungültige Attribute.");
+      used.add(p.from);targetFields.add(p.to);return {from:p.from,to:p.to};
+    });
+    return {id,from:source.id,to:target.id,kind:l.kind,pairs};
+  });
+  return {model:{relations,links},snapGrid:typeof payload.settings?.snapGrid==="boolean"?payload.settings.snapGrid:true};
+}
+function downloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function safeFileName(name){return name.replace(/[<>:"/\\|?*\x00-\x1f]/g,"_").replace(/\.relschema$/i,"").trim().replace(/\.+$/,"")||"Relationenschema";}
+$("saveBtn").onclick=()=>{$("fileName").value=currentFileName;$("saveDialog").showModal();$("fileName").focus();$("fileName").select();};
+$("saveClose").onclick=$("saveCancel").onclick=()=>$("saveDialog").close();
+$("saveForm").onsubmit=e=>{
+  e.preventDefault();currentFileName=safeFileName($("fileName").value);
+  downloadBlob(new Blob([serializeSchema()],{type:"application/json;charset=utf-8"}),currentFileName+".relschema");
+  markSaved();$("saveDialog").close();toast("Schemadatei zum Download bereitgestellt.");
+};
+$("loadBtn").onclick=()=>{$("loadInput").value="";$("loadInput").click();};
+$("loadInput").onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    if(file.size>10*1024*1024)throw new Error("Die Datei ist größer als 10 MB.");
+    const loaded=parseSchema(await file.text());
+    confirmReplace("Schema laden?","Das geöffnete Modell ersetzt das aktuelle Schema.",()=>{replaceModel(loaded.model,loaded.snapGrid,safeFileName(file.name),true);toast("Schema geladen.");});
+  }catch(err){notice("Datei konnte nicht geladen werden",err instanceof SyntaxError?"Die Datei enthält keine gültigen Schemadaten.":err.message);}
+};
+window.addEventListener("beforeunload",e=>{if(dirty&&model.relations.length){e.preventDefault();e.returnValue="";}});
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey){
+    if(e.key.toLowerCase()==="s"&&!document.querySelector("dialog[open]")){e.preventDefault();$("saveBtn").click();}
+    if(e.key.toLowerCase()==="o"&&!document.querySelector("dialog[open]")){e.preventDefault();$("loadBtn").click();}
+  }
+});
+
+// PNG-Export: eigenständiges Rendering des ganzen Schemas, unabhängig
+// von Zoom, Scrollposition und sichtbarem Ausschnitt.
+function exportSurface(w,h,bg="#fff"){
+  w=Math.max(1,Math.ceil(w));h=Math.max(1,Math.ceil(h));
+  const scale=Math.min(2,8192/w,8192/h,Math.sqrt(30000000/(w*h)));
+  if(scale<.3)throw new Error("Das Schema ist zu groß für ein lesbares PNG. Ordne die Relationen näher aneinander an.");
+  const canvas=document.createElement("canvas");canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);
+  const c=canvas.getContext("2d");c.scale(scale,scale);c.fillStyle=bg;c.fillRect(0,0,w,h);c.lineJoin="round";c.lineCap="round";return {canvas,c,w,h};
+}
+function write(c,t,x,y,size=14,weight=400,color="#263544",align="left"){
+  c.font=fontSpec(size,weight);c.fillStyle=color;c.textAlign=align;c.textBaseline="middle";c.fillText(t,x,y);return c.measureText(t).width;
+}
+function rr(c,x,y,w,h,r,fill,stroke){
+  c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}
+}
+function line(c,x1,y1,x2,y2,color="#dce4ea",width=1){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
+function drawKey(c,x,y){c.strokeStyle="#9e761f";c.lineWidth=1.6;c.beginPath();c.arc(x+4,y-2,3.2,0,Math.PI*2);c.stroke();line(c,x+6.6,y+.5,x+13,y+7,"#9e761f",1.6);line(c,x+10,y+4,x+12.7,y+1.3,"#9e761f",1.6);}
+function exportModel(){
+  const base=$("canvas").getBoundingClientRect();
+  const loc=el=>{const r=el.getBoundingClientRect();return {x:(r.left-base.left)/zoom,y:(r.top-base.top)/zoom,w:r.width/zoom,h:r.height/zoom};};
+  const cards=model.relations.map(r=>({r,box:loc($("node-"+r.id)),card:$("node-"+r.id)}));
+  const paths=Array.from(document.querySelectorAll("#edges .edge-path")).map(p=>p.getAttribute("d"));
+  const labels=Array.from(document.querySelectorAll("#edges .edge-tag")).map(t=>({x:+t.getAttribute("x"),y:+t.getAttribute("y"),align:t.getAttribute("text-anchor")==="end"?"right":"left",label:t.textContent}));
+  // Orthogonale Beziehungslinien: M x y H mitte V y H x
+  const pathCoords=paths.map(d=>d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number));
+  const minX=Math.min(...cards.map(o=>o.box.x),...pathCoords.flatMap(p=>[p[0],p[2],p[4]]))-36;
+  const minY=Math.min(...cards.map(o=>o.box.y),...pathCoords.flatMap(p=>[p[1],p[3]]))-36;
+  const maxX=Math.max(...cards.map(o=>o.box.x+o.box.w),...pathCoords.flatMap(p=>[p[0],p[2],p[4]]))+36;
+  const maxY=Math.max(...cards.map(o=>o.box.y+o.box.h),...pathCoords.flatMap(p=>[p[1],p[3]]))+36;
+  const {canvas,c}=exportSurface(maxX-minX,maxY-minY,"#edf2f5");c.translate(-minX,-minY);
+  if((maxX-minX)*(maxY-minY)<25000000){
+    c.fillStyle="#c1cdd4";
+    for(let x=Math.ceil(minX/20)*20;x<maxX;x+=20)for(let y=Math.ceil(minY/20)*20;y<maxY;y+=20){c.beginPath();c.arc(x,y,.8,0,Math.PI*2);c.fill();}
+  }
+  c.strokeStyle="#66889a";c.lineWidth=1.75;for(const p of paths)c.stroke(new Path2D(p));
+  for(const l of labels){c.font=fontSpec(13,780);c.textAlign=l.align;c.textBaseline="alphabetic";c.strokeStyle="#edf2f5";c.lineWidth=5;c.strokeText(l.label,l.x,l.y);c.fillStyle="#1e6170";c.fillText(l.label,l.x,l.y);}
+  const fk=allFK();
+  for(const {r,box,card} of cards){
+    const {x,y,w,h}=box;
+    c.save();c.shadowColor="#24364e1c";c.shadowBlur=10;c.shadowOffsetY=3;rr(c,x,y,w,h,9,"#fff");c.restore();
+    c.save();c.beginPath();c.roundRect(x,y,w,h,9);c.clip();c.fillStyle="#27465b";c.fillRect(x,y,w,46);
+    // Tabellen-Icon und Relationsname
+    c.strokeStyle="#c4d6e1";c.lineWidth=1.4;c.strokeRect(x+12,y+15,13,12);line(c,x+12,y+19,x+25,y+19,"#c4d6e1",1.2);line(c,x+18,y+19,x+18,y+27,"#c4d6e1",1.2);
+    write(c,r.name,x+36,y+23,15,650,"#fff");
+    r.attrs.forEach((a,i)=>{
+      const row=$("field-"+a.id),q=loc(row),cy=q.y+q.h/2;
+      if(i<r.attrs.length-1)line(c,x+1,q.y+q.h,x+w-1,q.y+q.h,"#eef2f5");
+      if(a.pk)drawKey(c,x+10,cy);else if(fk.has(a.id)){c.beginPath();c.arc(x+18,cy,3.5,0,Math.PI*2);c.strokeStyle="#288a91";c.lineWidth=2;c.stroke();}
+      write(c,a.name,x+34,cy,14,a.pk?680:400);
+      for(const flag of row.querySelectorAll(".flag")){
+        const fb=loc(flag),pk=flag.classList.contains("pk");
+        rr(c,fb.x,fb.y,fb.w,fb.h,3,pk?"#fff1cd":"#eef2f5");write(c,flag.textContent,fb.x+fb.w/2,fb.y+fb.h/2,10,740,pk?"#8a671b":"#586b7c","center");
+      }
+    });
+    if(!r.attrs.length)write(c,"Keine Attribute",x+12,y+67,13,400,"#8a99a3");
+    for(const g of card.querySelectorAll(".group-unique")){const b=loc(g);c.fillStyle="#f2f7f8";c.fillRect(b.x,b.y,b.w,b.h);line(c,b.x,b.y,b.x+b.w,b.y,"#e3eaee");write(c,g.textContent,b.x+10,b.y+b.h/2,12,400,"#526c7c");}
+    c.restore();rr(c,x,y,w,h,9,null,"#9cadb8");
+  }
+  return canvas;
+}
+function attrWidth(a,fk,size,weight){return measure(a.name,size,weight)+(fk.has(a.id)?measure("↑",size,600)+2:0);}
+function writeAttr(c,a,fk,x,y,size,weight){
+  const width=write(c,a.name,x,y,size,weight);
+  if(a.pk)line(c,x,y+size*.55,x+width,y+size*.55,"#263544",1.5);
+  return x+width+(fk.has(a.id)?2+write(c,"↑",x+width+2,y,size,600,"#244a5e"):0);
+}
+function exportTables(){
+  const fk=allFK(),pad=32;
+  const tables=model.relations.map(r=>{const widths=r.attrs.map(a=>Math.max(90,Math.ceil(attrWidth(a,fk,15,600)+40)));if(!widths.length)widths.push(170);return {r,widths,w:widths.reduce((a,b)=>a+b,0)};});
+  const w=Math.max(300,...tables.map(t=>Math.max(t.w,measure(t.r.name,18,700))))+pad*2;
+  const h=pad*2+tables.length*142-28;
+  const {canvas,c}=exportSurface(w,h);
+  let y=pad;
+  for(const {r,widths} of tables){
+    write(c,r.name,pad,y+12,18,700);let x=pad,top=y+35;
+    widths.forEach((cw,i)=>{
+      c.fillStyle="#edf3f6";c.fillRect(x,top,cw,42);c.strokeStyle="#879ba8";c.lineWidth=1;c.strokeRect(x,top,cw,42);c.strokeRect(x,top+42,cw,42);
+      if(r.attrs[i])writeAttr(c,r.attrs[i],fk,x+20,top+21,15,600);else write(c,"Keine Attribute",x+20,top+21,15,600);
+      write(c,"…",x+20,top+63,15,400,"#6e7c87");x+=cw;
+    });y+=142;
+  }
+  return canvas;
+}
+function exportSets(){
+  const fk=allFK(),size=17,pad=32,lines=[];
+  let maxWidth=0;
+  for(const r of model.relations){
+    const prefix=r.name+"   {",prefixW=measure(r.name,size,730)+measure("   {",size);
+    let list=[{kind:"name",value:r.name,weight:730},{kind:"text",value:"   {"}],x=prefixW;
+    r.attrs.forEach((a,i)=>{
+      const after=i<r.attrs.length-1?", ":"}",aw=attrWidth(a,fk,size,400),tw=aw+measure(after,size);
+      if(x+tw>1100&&list.some(item=>item.kind==="attr")){lines.push({items:list,width:x,indent:list[0]?.kind==="name"?0:28});list=[];x=28;}
+      list.push({kind:"attr",value:a},{kind:"text",value:after});x+=tw;
+    });
+    if(!r.attrs.length){list.push({kind:"text",value:"}"});x+=measure("}",size);}
+    lines.push({items:list,width:x,indent:list[0]?.kind==="name"?0:28,last:true});
+  }
+  maxWidth=Math.max(300,...lines.map(l=>l.width));
+  const h=pad*2+lines.reduce((n,l)=>n+(l.last?46:30),0)-16;
+  const {canvas,c}=exportSurface(maxWidth+pad*2,h);
+  let y=pad+12;
+  for(const l of lines){let x=pad+l.indent;for(const item of l.items){if(item.kind==="attr")x=writeAttr(c,item.value,fk,x,y,size,400);else x+=write(c,item.value,x,y,size,item.weight||400);}y+=l.last?46:30;}
+  return canvas;
+}
+$("exportBtn").onclick=async()=>{
+  if(!model.relations.length)return;
+  try{
+    const active=view,canvas=active==="modell"?exportModel():active==="tabellen"?exportTables():active==="sql"?exportSQL():exportSets();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("Das Bild konnte nicht erstellt werden.");
+    downloadBlob(blob,currentFileName+"-"+active+".png");toast("PNG zum Download bereitgestellt.");
+  }catch(err){notice("PNG konnte nicht erstellt werden",err.message);}
+};
+
+</script>
+<script>
+// SQL: didaktische CREATE-TABLE-Syntax mit Typ-Platzhaltern.
+// AUTO_INCREMENT ist auf Wunsch die MySQL-Variante.
+const reservedSQL=new Set(("ALL ALTER AND ANY AS ASC AUTHORIZATION BETWEEN BIGINT BOOLEAN BOTH BY CASE CHAR CHECK COLUMN CONSTRAINT CREATE CROSS CURRENT_DATE CURRENT_TIME CURRENT_TIMESTAMP DATABASE DATE DECIMAL DEFAULT DELETE DESC DISTINCT DOUBLE DROP ELSE END ESCAPE EXCEPT EXISTS FALSE FETCH FLOAT FOR FOREIGN FROM FULL GRANT GROUP HAVING IN INNER INSERT INT INTEGER INTERSECT INTO IS JOIN KEY LEFT LIKE LIMIT NATURAL NOT NULL NUMERIC OFFSET ON OR ORDER OUTER PRIMARY REFERENCES RIGHT ROW ROWS SELECT SET SMALLINT TABLE THEN TIME TIMESTAMP TO TRUE UNION UNIQUE UPDATE USER USING VALUES VARCHAR VIEW WHEN WHERE WITH").split(" "));
+function sqlIdentifier(name){
+  return /^[\p{L}_][\p{L}\p{N}_]*$/u.test(name)&&!reservedSQL.has(name.toUpperCase())?name:'"'+name.replace(/"/g,'""')+'"';
+}
+function relationsInSQLOrder(){
+  const waiting=[...model.relations],ordered=[],done=new Set();
+  while(waiting.length){
+    const i=waiting.findIndex(r=>model.links.filter(l=>l.to===r.id).every(l=>done.has(l.from)));
+    if(i===-1){ordered.push(...waiting);break;}
+    const r=waiting.splice(i,1)[0];ordered.push(r);done.add(r.id);
+  }
+  return ordered;
+}
+function sqlForRelation(r){
+  const definitions=r.attrs.map(a=>{
+    let s=sqlIdentifier(a.name)+" /*datentyp*/";
+    if(a.nn)s+=" NOT NULL";
+    if(a.ai)s+=" AUTO_INCREMENT";
+    if(a.uq)s+=" UNIQUE";
+    return s;
+  });
+  const pk=r.attrs.filter(a=>a.pk);
+  if(pk.length)definitions.push("PRIMARY KEY ("+pk.map(a=>sqlIdentifier(a.name)).join(", ")+")");
+  for(const l of model.links.filter(l=>l.to===r.id&&l.kind==="1:1"&&l.pairs.length>1)){
+    definitions.push("UNIQUE ("+l.pairs.map(p=>sqlIdentifier(r.attrs.find(a=>a.id===p.to).name)).join(", ")+")");
+  }
+  for(const l of model.links.filter(l=>l.to===r.id)){
+    const source=rel(l.from);
+    // Die Zuordnung bleibt auch beim Umsortieren eines zusammengesetzten PK erhalten.
+    const pairs=[...l.pairs].sort((a,b)=>source.attrs.findIndex(v=>v.id===a.from)-source.attrs.findIndex(v=>v.id===b.from));
+    const local=pairs.map(p=>sqlIdentifier(r.attrs.find(a=>a.id===p.to).name));
+    const remote=pairs.map(p=>sqlIdentifier(source.attrs.find(a=>a.id===p.from).name));
+    definitions.push("FOREIGN KEY ("+local.join(", ")+") REFERENCES "+sqlIdentifier(source.name)+" ("+remote.join(", ")+")");
+  }
+  return "CREATE TABLE "+sqlIdentifier(r.name)+" (\n"+(definitions.length?definitions.map(d=>"    "+d).join(",\n"):"    /*attribute*/")+"\n);";
+}
+function sqlText(){return relationsInSQLOrder().map(sqlForRelation).join("\n\n");}
+function sqlTokens(text){
+  return text.split(/(\/\*[^*]*\*\/|"(?:[^"]|"")*"|\b(?:CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|AUTO_INCREMENT)\b)/g).filter(Boolean).map(t=>({
+    text:t,kind:t.startsWith("/*")?"comment":/^(?:CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|AUTO_INCREMENT)$/.test(t)?"keyword":"ident"
+  }));
+}
+function renderSQL(el){
+  const note=make("p","sql-note","Datentyp-Platzhalter ergänzen, bevor die Anweisungen ausgeführt werden. AUTO_INCREMENT verwendet MySQL-Syntax.");
+  el.append(note);
+  for(const r of relationsInSQLOrder()){
+    const block=make("section","sql-block");block.id="alt-"+r.id;
+    const pre=make("pre","sql-code"),code=make("code");
+    for(const token of sqlTokens(sqlForRelation(r)))code.append(make("span","sql-"+token.kind,token.text));
+    pre.append(code);block.append(pre);el.append(block);
+  }
+}
+$("copySQL").onclick=async()=>{
+  if(!model.relations.length)return;
+  const text=sqlText();
+  try{
+    if(navigator.clipboard?.writeText){
+      try{await navigator.clipboard.writeText(text);toast("SQL-Code kopiert.");return;}catch{}
+    }
+    const input=make("textarea");input.value=text;input.setAttribute("readonly","");input.style.position="fixed";input.style.left="-9999px";document.body.append(input);input.select();
+    const copied=document.execCommand?.("copy");input.remove();
+    if(!copied)throw new Error("Kopieren nicht verfügbar.");
+    toast("SQL-Code kopiert.");
+  }catch{
+    try{const range=document.createRange();range.selectNodeContents($("altView"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);}catch{}
+    toast("Kopieren nicht verfügbar. Markiere den Code und kopiere ihn manuell.");
+  }
+};
+
+// Export in die benutzerdefinierte LaTeX-Umgebung, ohne zusätzliche Constraints.
+function texEscape(value){
+  const chars={"\\":"\\textbackslash{}","{":"\\{","}":"\\}","%":"\\%","&":"\\&","#":"\\#","_":"\\_","$":"\\$","~":"\\textasciitilde{}","^":"\\textasciicircum{}"};
+  return value.replace(/[\\{}%&#_$~^]/g,c=>chars[c]);
+}
+function texText(){
+  const fk=allFK(),chunks=[];
+  for(let i=0;i<model.relations.length;i+=4){
+    const relations=model.relations.slice(i,i+4),lines=["\\begin{relationschemata}["+relations.length+"]"];
+    for(const r of relations){
+      lines.push("    \\begin{relationschema*}{"+texEscape(r.name)+"}");
+      for(const a of r.attrs){
+        const command=a.pk?(fk.has(a.id)?"relpfk":"relpk"):(fk.has(a.id)?"relfk":"relattr");
+        lines.push("        \\"+command+"{"+texEscape(a.name)+"}");
+      }
+      lines.push("    \\end{relationschema*}");
+    }
+    lines.push("\\end{relationschemata}");chunks.push(lines.join("\n"));
+  }
+  return chunks.join("\n\n")+(chunks.length?"\n":"");
+}
+$("texBtn").onclick=()=>{
+  if(!model.relations.length)return;
+  downloadBlob(new Blob([texText()],{type:"text/x-tex;charset=utf-8"}),currentFileName+".tex");
+  toast("TeX-Datei zum Download bereitgestellt.");
+};
+function exportSQL(){
+  const blocks=relationsInSQLOrder().map(r=>sqlForRelation(r).split("\n")),pad=30,lineH=24,blockPad=18;
+  const font="14px monospace";
+  measureCtx.font=font;
+  const maxWidth=Math.max(300,...blocks.flat().map(t=>measureCtx.measureText(t).width));
+  const width=maxWidth+pad*2+blockPad*2;
+  const height=pad*2+blocks.reduce((sum,b)=>sum+b.length*lineH+blockPad*2+20,0)-20;
+  const {canvas,c}=exportSurface(width,height);
+  let y=pad;
+  for(const lines of blocks){
+    const h=lines.length*lineH+blockPad*2;
+    rr(c,pad,y,maxWidth+blockPad*2,h,8,"#f7f9fb","#dfe7ed");
+    for(const [i,t] of lines.entries()){
+      let x=pad+blockPad;const cy=y+blockPad+(i+.5)*lineH;
+      c.font=font;c.textAlign="left";c.textBaseline="middle";
+      for(const token of sqlTokens(t)){
+        c.fillStyle=token.kind==="keyword"?"#1e6170":token.kind==="comment"?"#798994":"#263544";
+        c.fillText(token.text,x,cy);x+=c.measureText(token.text).width;
+      }
+    }
+    y+=h+20;
+  }
+  return canvas;
+}
+
+</script>
+</body></html>
