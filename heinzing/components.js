@@ -351,7 +351,7 @@
     }
   };
   const dhtModule={
-    type:"dht11-3pin",name:"DHT11 · Modul",instancePrefix:"DHT11M",category:"sensor",mountable:true,width:124,height:186,
+    type:"dht11-3pin",name:"DHT11 · Modul",instancePrefix:"DHT11",category:"sensor",mountable:true,width:124,height:186,
     description:"DHT11 auf Trägerplatine · 3 Pins",
     note:"Sensorgehäuse um 180° gedreht; Anschlussleiste unten: GND, DATA, VCC.",
     pins:[
@@ -565,6 +565,34 @@
       return g;
     }
   };
+  // Schematische 128x64-Variante: horizontale Stiftleiste oben, aktiver Bereich 2:1.
+  const oled128x64={
+    type:"oled128x64-i2c",name:"OLED 128 × 64 · I²C",instancePrefix:"OLED",category:"display",mountable:true,width:220,height:200,
+    description:"OLED · 128 × 64 Pixel · I²C",
+    note:"Frontansicht; oben GND, VCC, SCL, SDA von links nach rechts.",
+    pins:["GND","VCC","SCL","SDA"].map((id,i)=>sensorPin(id,id,id,-40+i*20,-80)),
+    render({thumbnail=false}={}){
+      const g=s("g",{"data-part-graphic":"oled128x64-i2c","font-family":"ui-monospace, SFMono-Regular, Consolas, monospace"});
+      const add=(tag,attrs,text=null)=>{const e=s(tag,attrs,text);g.append(e);return e;};
+      add("rect",{x:-109,y:-99,width:218,height:198,rx:5,fill:"#175c99",stroke:"#144574","stroke-width":1.5});
+      add("rect",{x:-105,y:-95,width:210,height:190,rx:4,fill:"#267dc1",stroke:"#4599cf","stroke-width":.8});
+      for(const x of [-95,95])for(const y of [-85,85])mountingHole(add,x,y);
+      add("rect",{x:-50,y:-90,width:80,height:20,rx:2,fill:"#1e2d32",stroke:"#122126"});
+      for(const pin of this.pins){
+        add("rect",{x:pin.x-5,y:pin.y-5,width:10,height:10,rx:1,fill:"#c4b38a",stroke:"#776948"});
+        if(!thumbnail)add("text",{x:pin.x,y:-60,"font-size":8.5,"font-weight":700,"text-anchor":"middle",fill:"#edf5f1","pointer-events":"none"},pin.label);
+        g.append(smallPin(pin,thumbnail));
+      }
+      add("rect",{x:-25,y:61,width:50,height:15,rx:2,fill:"#d86e23",stroke:"#9c471b","data-oled-flex":"true"});
+      for(let i=0;i<8;i++)add("path",{d:"M"+(-21+i*6)+" 62 V74",stroke:"#f5b04c","stroke-width":1.3,fill:"none"});
+      add("rect",{x:-91,y:-48,width:182,height:116,rx:4,fill:"#202b38",stroke:"#111a24","stroke-width":1.3});
+      add("rect",{x:-85,y:-41,width:170,height:102,rx:2,fill:"#121a24",stroke:"#45556c","stroke-width":.8});
+      add("rect",{x:-80,y:-30,width:160,height:80,rx:1,fill:"#0b1118",stroke:"#25313f","data-oled-active":"128x64"});
+      add("path",{d:"M-79 -28 H79",stroke:"#3a4958","stroke-width":.7,fill:"none"});
+      if(!thumbnail)add("text",{x:0,y:87,"text-anchor":"middle","font-size":9,"font-weight":700,fill:"#e4f3fc"},"128 × 64");
+      return g;
+    }
+  };
   // Eigenständige Frontansicht eines Ultraschallmoduls mit vier Rasterkontakten.
   function ultrasonicModule(model,labels,note){
     const type=model.toLowerCase(),pins=labels.map((id,i)=>sensorPin(id,id,id,(i-Math.floor(labels.length/2))*20,80));
@@ -737,6 +765,7 @@
     "neopixel":neopixel,
     "lcd1602-i2c":lcd1602,
     "oled128x32-i2c":oled128,
+    "oled128x64-i2c":oled128x64,
     "resistor-220":resistor220,
     "resistor-4k7":resistor4700
   });

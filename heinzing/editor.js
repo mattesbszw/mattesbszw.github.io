@@ -4,6 +4,7 @@
   const defs=window.CPSComponents, s=window.CPSSvg, W=window.CPSWiring, P=window.CPSProjects, X=window.CPSExport, M=window.CPSPlacement;
   const stage=$("stage"), scene=$("scene"), wireLayer=$("wire-layer"), preview=$("wire-preview"), selectionLayer=$("selection-layer"), leadLayer=$("lead-layer");
   const GRID=20, BEND_GRID=10;
+  const DHT_VARIANTS=["dht11-3pin","dht11-4pin"], OLED_VARIANTS=["oled128x32-i2c","oled128x64-i2c"];
   const state={parts:[],wires:[],selectedIds:new Set(),selectedWire:null,nextId:1,nextWireId:1,zoom:1,mode:"edit",color:"black",showLabels:true};
   let viewport={width:1050,height:720},camera={x:0,y:0};
   let drag=null, draft=null, activeContact=null, espHover=null, initialResize=true;
@@ -348,6 +349,7 @@
     renderLeadFields(p);
     $("controller-details").hidden=def.category!=="controller";$("breadboard-details").hidden=def.category!=="breadboard";
     $("led-details").hidden=def.category!=="led";$("neopixel-details").hidden=def.category!=="neopixel";$("resistor-details").hidden=def.category!=="resistor";
+    $("dht11-details").hidden=!DHT_VARIANTS.includes(p.type);$("oled-details").hidden=!OLED_VARIANTS.includes(p.type);
     $("small-part-details").hidden=!def.mountable;
     if(def.mountable){
       const note=def.noteFor?def.noteFor(p.properties):def.note;
@@ -358,6 +360,8 @@
         $("led-color").value=c.id;$("led-color-preview").style.backgroundColor=c.body;
       }
       if(def.category==="neopixel")$("neopixel-variant").value=def.readProperties(p.properties).variant;
+      if(DHT_VARIANTS.includes(p.type))$("dht11-variant").value=p.type;
+      if(OLED_VARIANTS.includes(p.type))$("oled-variant").value=p.type;
       const mounted=M.mount(p,state.parts), container=$("small-part-pins"),anchors=def.flexibleLeads?M.probeAnchors(state.parts).get(p.id):null;container.replaceChildren();
       for(const pin of W.pinsFor(p)){
         const row=document.createElement("div");row.className="small-part-pin";
@@ -604,6 +608,25 @@
     const p=chosen();if(!p||getDef(p).category!=="neopixel")return;
     p.properties=getDef(p).readProperties({variant:e.target.value});render();fitIfNeeded();
   });
+  // Bauformen nutzen die bisherigen Typ-IDs. Alte Dateien bleiben dadurch lesbar,
+  // und das Umschalten ändert nur den Typ sowie ggf. den Namen eines logischen Pins.
+  // Prüfe alle betroffenen Kabel vorab, damit keines unbemerkt verloren geht.
+  function switchPartVariant(newType,types,pinAliases={}){
+    const p=chosen();if(!p||!types.includes(p.type)||!types.includes(newType)||p.type===newType)return;
+    const targetPins=new Set(defs[newType].pins.map(pin=>pin.id)),updates=[];
+    for(const wire of state.wires)for(const endpoint of [wire.from,wire.to]){
+      if(endpoint.partId!==p.id)continue;
+      const newPin=Object.hasOwn(pinAliases,endpoint.pinId)?pinAliases[endpoint.pinId]:endpoint.pinId;
+      if(!targetPins.has(newPin)){
+        renderInspector();showMessage("Bitte zuerst das Kabel am nicht vorhandenen Anschluss "+endpoint.pinId+" entfernen oder umstecken.",true);return;
+      }
+      updates.push([endpoint,newPin]);
+    }
+    p.type=newType;for(const [endpoint,pinId] of updates)endpoint.pinId=pinId;
+    render();fitIfNeeded();
+  }
+  $("dht11-variant").addEventListener("change",e=>switchPartVariant(e.target.value,DHT_VARIANTS));
+  $("oled-variant").addEventListener("change",e=>switchPartVariant(e.target.value,OLED_VARIANTS,{SCK:"SCL",SCL:"SCK"}));
 
   function projectName(){return P.normalizeName($("project-name").value);}
   function snapshot(){return P.stringify(projectName(),state.parts,state.wires);}
