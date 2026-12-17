@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17253a">
+  <title>Heinzing!</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="components.js"></script>
+  <script defer src="wiring.js"></script>
+  <script defer src="placement.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="export.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" data-brand-icon="anchor">
+      <circle cx="18" cy="7" r="3.25"/>
+      <path d="M18 10.25V31M12 15h12M5.5 21.5C5.5 27 11 31 18 31s12.5-4 12.5-9.5M2.5 25l3-3.5 3.8 2.8M33.5 25l-3-3.5-3.8 2.8"/>
+    </svg></div><div><h1>Heinzing!</h1><span>Schaltungseditor für IT-Technik</span></div></div>
+    <div class="divider-vertical"></div>
+    <div class="project-title">
+      <input id="project-name" type="text" maxlength="80" value="Neue Schaltung" aria-label="Projektname" title="Projektname">
+      <span id="project-status">Neue Datei</span>
+    </div>
+    <div class="top-spacer"></div>
+    <div class="file-actions" aria-label="Projektdateien">
+      <button id="open-project" class="file-button" title="Schaltung aus .heinz-Datei laden"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v3M3 19h15l4-8H7Z"/></svg><span>Laden</span></button>
+      <button id="save-project" class="file-button" title="Schaltung als .heinz-Datei speichern"><svg viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></svg><span>Speichern</span></button>
+      <button id="export-png" class="file-button" title="Schaltung als transparentes PNG exportieren"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-5 4 3 3-5 5 7"/></svg><span>PNG</span></button>
+    </div>
+    <input id="project-file" type="file" accept=".heinz,.json,application/json" hidden>
+    <span class="version">0.93</span>
+  </header>
+  <main class="app">
+    <aside class="library" aria-label="Bauteilbibliothek">
+      <div class="section-title"><h2>Bauteile</h2><span class="count">15</span></div>
+      <div class="component-catalog">
+      <p class="section-label">Controller</p>
+      <button class="part-card" id="add-board" data-part="esp32-dev-38" draggable="true" aria-label="ESP32 Dev Module hinzufügen">
+        <div class="part-thumb" id="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>ESP32 Dev Module</strong><small>38 Pins · Micro-USB</small></span>
+        <span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="section-label category-next">Steckplatinen</p>
+      <button class="part-card" id="add-bb30" data-part="breadboard-30" draggable="true" aria-label="Breadboard 30 Reihen hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>Breadboard 30</strong><small>30 Reihen · 420 Kontakte</small></span>
+        <span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="section-label category-next">Aktoren</p>
+      <button class="part-card compact-part" id="add-led" data-part="led" draggable="true" aria-label="LED hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>LED</strong><small>5 Farben · A / K</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-neopixel" data-part="neopixel" draggable="true" aria-label="NeoPixel hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>NeoPixel</strong><small>8er-Streifen / 12er-Ring</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="section-label category-next">Eingabe</p>
+      <button class="part-card compact-part" id="add-button" data-part="push-button" draggable="true" aria-label="Taster hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>Taster</strong><small>4 Pins · Schließer</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="section-label category-next">Sensoren</p>
+      <button class="part-card compact-part" id="add-dht-module" data-part="dht11-3pin" draggable="true" aria-label="DHT11 Modul 3 Pins hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>DHT11 Modul</strong><small>3 Pins · Trägerplatine</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-dht-bare" data-part="dht11-4pin" draggable="true" aria-label="DHT11 Sensor 4 Pins hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>DHT11 Sensor</strong><small>4 Pins · ohne Platine</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-ds" data-part="ds18b20-to92" draggable="true" aria-label="DS18B20 hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>DS18B20</strong><small>3 Pins · TO-92</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-ds-probe" data-part="ds18b20-probe" draggable="true" aria-label="DS18B20 Edelstahlfühler hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>DS18B20 Fühler</strong><small>3 Adern · Edelstahl</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-ultrasonic" data-part="hc-sr04" draggable="true" aria-label="HC-SR04 Ultraschallsensor hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>HC-SR04</strong><small>Ultraschall · 4 Pins</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-pir" data-part="hc-sr501" draggable="true" aria-label="HC-SR501 PIR Bewegungsmelder hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>HC-SR501</strong><small>PIR · 3 Pins</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="section-label category-next">Displays</p>
+      <button class="part-card compact-part" id="add-lcd1602" data-part="lcd1602-i2c" draggable="true" aria-label="LCD1602 I²C hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>LCD1602</strong><small>16 × 2 Zeichen · I²C</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-oled128x32" data-part="oled128x32-i2c" draggable="true" aria-label="OLED 128 × 32 I²C hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>OLED 128 × 32</strong><small>128 × 32 Pixel · I²C</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="section-label category-next">Widerstände</p>
+      <button class="part-card compact-part" id="add-resistor" data-part="resistor-220" draggable="true" aria-label="Widerstand 220 Ohm hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>220 Ω</strong><small>z.B. für LEDs</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <button class="part-card compact-part" id="add-resistor-4k7" data-part="resistor-4k7" draggable="true" aria-label="Widerstand 4,7 kOhm hinzufügen">
+        <div class="part-thumb" aria-hidden="true"></div>
+        <span class="part-description"><strong>4,7 kΩ</strong><small>z.B. für DS18B20</small></span><span class="add-symbol" aria-hidden="true">+</span>
+      </button>
+      <p class="hint">Klicken oder auf die Arbeitsfläche ziehen.</p>
+      </div>
+      <div class="wiring-library">
+        <p class="section-label">Jumper-Kabel</p>
+        <button id="wire-toggle" class="wire-toggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h5v14h5"/></svg>
+          <span id="wire-toggle-label">Verkabeln</span>
+        </button>
+        <label id="wire-color-label">Kabelfarbe: Schwarz</label>
+        <div id="wire-colors" class="wire-colors" aria-label="Kabelfarben"></div>
+        <p id="wire-hint" class="wire-hint">Verbindungsmodus aktivieren und zwei Anschlüsse anklicken.</p>
+      </div>
+    </aside>
+    <section class="workspace" aria-label="Arbeitsfläche">
+      <div class="toolbar">
+        <div class="tools" aria-label="Bauteile bearbeiten">
+          <button id="box-select" class="tool" title="Rahmenauswahl (auch über Bauteilen)" aria-label="Rahmenauswahl" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2"/></svg><span>Rahmen</span></button>
+          <button id="rotate" class="tool" title="Um 90° drehen (R)" aria-label="Drehen"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5"/></svg><span>Drehen</span></button>
+          <button id="duplicate" class="tool" title="Duplizieren" aria-label="Duplizieren"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Duplizieren</span></button>
+          <button id="delete" class="tool danger" title="Entfernen (Entf)" aria-label="Entfernen"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v7m4-7v7"/></svg><span>Entfernen</span></button>
+          <label class="label-toggle" for="show-labels" title="Komponentennamen auf der Arbeitsfläche und im PNG-Export anzeigen"><input type="checkbox" id="show-labels" checked>Beschriftungen anzeigen</label>
+        </div>
+        <button id="fit-view" class="tool fit-view" title="Alle Bauteile einpassen" aria-label="Alle Bauteile einpassen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span>Einpassen</span></button>
+        <div class="zoom" aria-label="Zoom">
+          <button id="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button>
+          <button id="zoom-reset" title="Zoom zurücksetzen"><span id="zoom-label">100 %</span></button>
+          <button id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="Schaltungsarbeitsfläche" tabindex="0">
+          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1" fill="#afbeca"/></pattern></defs>
+          <rect x="-10000" y="-10000" width="20000" height="20000" fill="#eff3f6"/>
+          <rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#grid)" />
+          <g id="scene"></g>
+          <g id="wire-layer"></g>
+          <g id="lead-layer"></g>
+          <g id="wire-preview" pointer-events="none"></g>
+          <g id="selection-layer" pointer-events="none"></g>
+        </svg>
+        <div id="wire-instruction" class="wire-instruction" hidden><span class="mode-dot"></span><span id="wire-instruction-text"></span></div>
+        <div id="pin-tooltip" class="pin-tooltip" role="tooltip" hidden><strong id="pin-tooltip-label"></strong><small id="pin-tooltip-board"></small></div>
+        <div id="file-message" class="file-message" role="status" aria-live="polite" hidden></div>
+        <div id="empty" class="empty" hidden><strong>Deine Arbeitsfläche ist leer.</strong><p>Wähle ein Bauteil aus der Bibliothek.</p></div>
+      </div>
+      <footer class="statusbar"><span id="status" role="status" aria-live="polite"></span><span id="contact-status">Raster: 20 · Ziehen zum Verschieben</span></footer>
+    </section>
+    <aside class="inspector" aria-label="Bauteileigenschaften">
+      <div class="section-title"><h2>Eigenschaften</h2></div>
+      <div id="no-selection" class="hint">Wähle ein Bauteil oder Kabel auf der Arbeitsfläche aus.</div>
+      <div id="group-details" hidden>
+        <div class="detail-title"><strong id="group-title"></strong><small>Mehrfachauswahl</small></div>
+        <div id="group-list" class="group-list"></div>
+        <p class="pin-note">Ziehe eines der markierten Bauteile, um die Auswahl gemeinsam zu verschieben. Mit Entf kannst du alle markierten Bauteile entfernen.</p>
+      </div>
+      <div id="wire-details" hidden>
+        <div class="detail-title"><strong>Jumper-Kabel</strong><small id="selected-wire-id"></small></div>
+        <label for="selected-wire-color">Kabelfarbe</label>
+        <div class="wire-color-field"><span id="selected-wire-preview" class="wire-color-preview"></span><select id="selected-wire-color"></select></div>
+        <div class="pins-heading"><h3>Verbindung</h3></div>
+        <div class="wire-endpoints">
+          <div><div class="wire-end-label"><small>Von</small><button type="button" class="replug-button" id="replug-from" aria-label="Startanschluss umstecken">Umstecken</button></div><strong id="wire-from"></strong></div>
+          <div class="endpoint-line" aria-hidden="true"></div>
+          <div><div class="wire-end-label"><small>Nach</small><button type="button" class="replug-button" id="replug-to" aria-label="Zielanschluss umstecken">Umstecken</button></div><strong id="wire-to"></strong></div>
+        </div>
+        <p class="pin-note">Blaue Endgriffe anklicken oder auf einen neuen Pin ziehen. Vorhandene Knickpunkte lassen sich verschieben.</p>
+      </div>
+      <div id="details" hidden>
+        <div class="detail-title"><strong id="selected-name"></strong><small id="selected-type"></small></div>
+        <label for="instance-name">Bezeichnung</label>
+        <input id="instance-name" type="text" maxlength="60" autocomplete="off">
+        <div class="fields">
+          <div><label for="position-x">X</label><input id="position-x" type="number" step="20"></div>
+          <div><label for="position-y">Y</label><input id="position-y" type="number" step="20"></div>
+        </div>
+        <label for="rotation">Drehung</label>
+        <select id="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+        <div id="led-details" hidden>
+          <div class="pins-heading"><h3>LED-Farbe</h3></div>
+          <div class="wire-color-field"><span id="led-color-preview" class="wire-color-preview"></span><select id="led-color" aria-label="LED-Farbe"></select></div>
+        </div>
+        <div id="neopixel-details" hidden>
+          <div class="pins-heading"><h3>Bauform</h3></div>
+          <select id="neopixel-variant" aria-label="NeoPixel-Bauform">
+            <option value="strip">8-LED-Streifen</option>
+            <option value="ring">12-LED-Ring</option>
+          </select>
+        </div>
+        <div id="resistor-details" hidden>
+          <div class="pins-heading"><h3>Widerstandswert</h3></div>
+          <div class="resistor-value"><strong id="resistor-display"></strong><span>Axial</span></div>
+        </div>
+        <div id="lead-details" hidden>
+          <div class="pins-heading"><h3 id="lead-title">Anschlusslängen</h3></div>
+          <p class="pin-note" id="lead-help">Verlängerung je Anschluss in Rasterabständen. Alternativ die blauen Griffe auf der Arbeitsfläche ziehen.</p>
+          <div id="lead-fields" class="lead-fields"></div>
+        </div>
+        <div id="small-part-details" hidden>
+          <div class="pins-heading"><h3>Anschlüsse</h3></div>
+          <div id="small-part-pins" class="small-part-pins"></div>
+          <p id="mount-status" class="pin-note">Auf Breadboard-Kontakte ziehen, um das Bauteil einzustecken.</p>
+          <p id="part-note" class="pin-note" hidden></p>
+        </div>
+        <div id="controller-details">
+          <div class="pins-heading"><h3>Pinbelegung</h3><span>19 + 19</span></div>
+          <p class="pin-note">Grundorientierung: Micro-USB unten. Beide Spalten von oben nach unten.</p>
+          <div id="pin-list" class="pin-list"></div>
+        </div>
+        <div id="breadboard-details" hidden>
+          <div class="pins-heading"><h3>Kontaktstruktur</h3><span id="bb-row-count"></span></div>
+          <div class="bb-summary">
+            <div><span>Kontakte gesamt</span><strong id="bb-pin-count"></strong></div>
+            <div><span>Kontaktgruppen a–e / f–j</span><strong id="bb-group-count"></strong></div>
+            <div><span>Getrennte Stromschienen</span><strong>4</strong></div>
+            <div><span>Kontakte pro Stromschiene</span><strong id="bb-rail-count"></strong></div>
+          </div>
+          <p class="pin-note">Fahre mit der Maus über ein Kontaktloch, um die intern verbundenen Kontakte hervorzuheben.</p>
+          <div id="contact-detail" class="contact-detail" hidden></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
