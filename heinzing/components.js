@@ -19,9 +19,57 @@
   const rightBottomUp = ["CLK","SD0","SD1","G15","G2","G0","G4","G16","G17","G5","G18","G19","GND","G21","RXD","TXD","G22","G23","GND"];
   const right = [...rightBottomUp].reverse();
   const pinY = i => -180 + i*20;
+  // Didaktische Einstufung für den klassischen ESP32 (nicht S2/S3/C3).
+  // Quellen: ESP-IDF GPIO Summary, ESP32-DevKitC V4 User Guide und esptool Boot Mode Selection.
+  // https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html
+  // https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
+  // https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html
+  const espPinCategories=Object.freeze({
+    regular:{label:"Reguläre I/O",boardColor:"#a1e4b7",ink:"#17643b"},
+    input:{label:"Nur Eingang",boardColor:"#9dd6ff",ink:"#1769a8"},
+    caution:{label:"Mit Vorsicht",boardColor:"#ffce87",ink:"#975709"},
+    avoid:{label:"Meiden / reserviert",boardColor:"#ffaaa7",ink:"#a52d30"},
+    neutral:{label:"Versorgung / EN",boardColor:"#d0dbe0",ink:"#586f80"}
+  });
+  const espGpioAliases={SP:36,SN:39,TXD:1,RXD:3,SD0:7,SD1:8,SD2:9,SD3:10,CMD:11,CLK:6};
+  const espAdc1=new Set([32,33,34,35,36,39]),espAdc2=new Set([0,2,4,12,13,14,15,25,26,27]);
+  const espBootNotes={
+    0:"GPIO 0: LOW beim Reset kann den Download-Modus aktivieren.",
+    2:"GPIO 2: Für den seriellen Download LOW oder offen lassen.",
+    5:"GPIO 5: Strapping-Pin; sein Pegel beim Reset beeinflusst die Startkonfiguration.",
+    15:"GPIO 15: LOW beim Reset unterdrückt die ROM-Bootmeldungen."
+  };
+  function espPinInfo(label){
+    const gpio=/^G\d+$/.test(label)?Number(label.slice(1)):espGpioAliases[label];
+    if(gpio===undefined){
+      const details={"3V3":"3,3-V-Versorgung; kein GPIO.",V5:"5-V-Versorgungsanschluss; kein GPIO.",GND:"Masse / gemeinsames Bezugspotential.",EN:"Chip Enable / Reset; LOW hält den ESP32 im Reset."};
+      return {gpio:null,category:"neutral",status:label==="EN"?"Enable / Reset":"Versorgung",mode:"Kein gewöhnlicher GPIO",pull:"",adc:"",note:details[label],warning:""};
+    }
+    const adc=espAdc1.has(gpio)?"ADC1 · analoger Eingang":espAdc2.has(gpio)?"ADC2 · Analogmessung bei WLAN eingeschränkt":"";
+    const info={gpio,category:"regular",status:"Reguläre I/O",mode:"Digitaler Ein- und Ausgang",pull:"Interner Pull-up und Pull-down verfügbar",adc,note:"",warning:""};
+    if(gpio>=34){
+      Object.assign(info,{category:"input",status:"Nur Eingang",mode:"Digitaler Eingang · keine Ausgabe",pull:"Kein interner Pull-up oder Pull-down",note:"Bei Bedarf externen Pull-up/Pull-down verwenden.",warning:"Nur Eingang; kein interner Pull-up/Pull-down."});
+    }else if(gpio>=6&&gpio<=11){
+      Object.assign(info,{category:"avoid",status:"Flash reserviert",mode:"Intern für SPI-Flash belegt",pull:"",adc:"",note:"Nicht als freien GPIO verwenden.",warning:"Für den Flash-Speicher reserviert; besser nicht verwenden."});
+    }else if(gpio===12){
+      Object.assign(info,{category:"avoid",status:"Startkritisch",note:"HIGH beim Reset kann auf 1,8 V Flash-Spannung umschalten; bei 3,3-V-Flash sind Startprobleme möglich.",warning:"HIGH beim Reset kann bei 3,3-V-Flash Startprobleme verursachen."});
+    }else if(Object.hasOwn(espBootNotes,gpio)){
+      Object.assign(info,{category:"caution",status:"Strapping-Pin",note:espBootNotes[gpio],warning:espBootNotes[gpio]});
+    }else if(gpio===1||gpio===3){
+      const note=gpio===1?"UART0 TX: serielle Ausgabe und Programmierung.":"UART0 RX: serieller Empfang und Programmierung.";
+      Object.assign(info,{category:"caution",status:"Serielle Schnittstelle",note,warning:"Wird normalerweise für UART0 und Programmierung verwendet."});
+    }else if(gpio===16||gpio===17){
+      Object.assign(info,{category:"caution",status:"Modulabhängig",note:"Bei WROOM / SOLO-1 nutzbar; bei WROVER intern belegt (PSRAM).",warning:"Modultyp prüfen: bei WROVER intern belegt."});
+    }else if(gpio===21||gpio===22){
+      info.note="Typischer I²C-"+(gpio===21?"SDA":"SCL")+"-Anschluss (Arduino Generic ESP32).";
+    }else if(gpio===25||gpio===26){
+      info.note="Zusätzlich DAC"+(gpio===25?"1":"2")+" (analoges Ausgangssignal).";
+    }
+    return info;
+  }
   const pins = [
-    ...left.map((label,i)=>({id:"L"+String(i+1).padStart(2,"0"),label,side:"left",x:-100,y:pinY(i)})),
-    ...right.map((label,i)=>({id:"R"+String(i+1).padStart(2,"0"),label,side:"right",x:100,y:pinY(i)}))
+    ...left.map((label,i)=>({id:"L"+String(i+1).padStart(2,"0"),label,side:"left",x:-100,y:pinY(i),info:espPinInfo(label)})),
+    ...right.map((label,i)=>({id:"R"+String(i+1).padStart(2,"0"),label,side:"right",x:100,y:pinY(i),info:espPinInfo(label)}))
   ];
   const esp32 = {
     type:"esp32-dev-38",
@@ -32,6 +80,7 @@
     width:220,
     height:480,
     pins,
+    pinCategories:espPinCategories,
     render({thumbnail=false}={}) {
       const g = s("g",{"font-family":"ui-monospace, SFMono-Regular, Consolas, monospace"});
       const add = (tag,attrs,text=null) => {const e=s(tag,attrs,text);g.append(e);return e;};
@@ -77,11 +126,11 @@
       add("path",{d:"M-13 229H13L11 234H-11Z",fill:"#17252b"});
 
       for (const pin of pins) {
-        const pg = s("g",{"class":"esp-contact","data-pin-id":pin.id,"data-pin-label":pin.label,"aria-label":pin.label});
+        const pg = s("g",{"class":"esp-contact","data-pin-id":pin.id,"data-pin-label":pin.label,"data-pin-category":pin.info.category,"aria-label":pin.label+" · "+pin.info.status});
         pg.append(s("rect",{x:pin.x-5.5,y:pin.y-6.1,width:11,height:12.2,rx:1.3,fill:"#101e22",stroke:"#526364","stroke-width":0.8}));
         pg.append(s("circle",{class:"esp-pin-pad",cx:pin.x,cy:pin.y,r:4.2,fill:"#d6bf84",stroke:"#947f50","stroke-width":0.75}));
         pg.append(s("circle",{cx:pin.x,cy:pin.y,r:1.9,fill:"#26363a"}));
-        if(!thumbnail) pg.append(s("text",{x:pin.side==="left"?-88:88,y:pin.y+3.3,"text-anchor":pin.side==="left"?"start":"end","font-size":10,fill:pin.label==="GND"?"#b8c9d0":pin.label==="3V3"||pin.label==="V5"?"#ffcf92":"#f2f5f2","font-weight":600},pin.label));
+        if(!thumbnail) pg.append(s("text",{x:pin.side==="left"?-88:88,y:pin.y+3.3,"text-anchor":pin.side==="left"?"start":"end","font-size":10,fill:espPinCategories[pin.info.category].boardColor,"font-weight":650},pin.label));
         if(!thumbnail) pg.append(s("rect",{x:pin.x-9,y:pin.y-9,width:18,height:18,fill:"transparent"}));
         g.append(pg);
       }

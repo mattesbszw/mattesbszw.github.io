@@ -31,7 +31,7 @@
       <button id="export-png" class="file-button" title="Schaltung als transparentes PNG exportieren"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-5 4 3 3-5 5 7"/></svg><span>PNG</span></button>
     </div>
     <input id="project-file" type="file" accept=".heinz,.json,application/json" hidden>
-    <span class="version">0.94</span>
+    <span class="version">0.95</span>
   </header>
   <main class="app">
     <aside class="library" aria-label="Bauteilbibliothek">
@@ -143,7 +143,15 @@
           <g id="selection-layer" pointer-events="none"></g>
         </svg>
         <div id="wire-instruction" class="wire-instruction" hidden><span class="mode-dot"></span><span id="wire-instruction-text"></span></div>
-        <div id="pin-tooltip" class="pin-tooltip" role="tooltip" hidden><strong id="pin-tooltip-label"></strong><small id="pin-tooltip-board"></small></div>
+        <div id="pin-tooltip" class="pin-tooltip" role="tooltip" hidden>
+          <strong id="pin-tooltip-label"></strong><small id="pin-tooltip-board"></small>
+          <div id="pin-tooltip-details" class="pin-tooltip-details" hidden>
+            <div id="pin-tooltip-category" class="pin-tooltip-category"></div>
+            <div id="pin-tooltip-mode"></div><div id="pin-tooltip-pull"></div><div id="pin-tooltip-adc"></div>
+            <div id="pin-tooltip-note" class="pin-tooltip-note"></div>
+          </div>
+        </div>
+        <div id="pin-advice" class="pin-advice" role="status" aria-live="polite" hidden></div>
         <div id="file-message" class="file-message" role="status" aria-live="polite" hidden></div>
         <div id="empty" class="empty" hidden><strong>Deine Arbeitsfläche ist leer.</strong><p>Wähle ein Bauteil aus der Bibliothek.</p></div>
       </div>
@@ -222,6 +230,8 @@
         <div id="controller-details">
           <div class="pins-heading"><h3>Pinbelegung</h3><span>19 + 19</span></div>
           <p class="pin-note">Grundorientierung: Micro-USB unten. Beide Spalten von oben nach unten.</p>
+          <div id="pin-legend" class="pin-legend" aria-label="Pin-Kategorien"></div>
+          <p class="pin-note">Fahre über einen Pin für Informationen zu Ein-/Ausgabe, Pull-Widerständen, ADC und Besonderheiten.</p>
           <div id="pin-list" class="pin-list"></div>
         </div>
         <div id="breadboard-details" hidden>

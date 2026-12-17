@@ -8,7 +8,7 @@
   const state={parts:[],wires:[],selectedIds:new Set(),selectedWire:null,nextId:1,nextWireId:1,zoom:1,mode:"edit",color:"black",showLabels:true};
   let viewport={width:1050,height:720},camera={x:0,y:0};
   let drag=null, draft=null, activeContact=null, espHover=null, initialResize=true;
-  let savedSnapshot="", hasFile=false, messageTimer=null;
+  let savedSnapshot="", hasFile=false, messageTimer=null, pinAdviceTimer=null;
   const snap=(n,step=GRID)=>Math.round(n/step)*step;
   const chosen=()=>state.selectedIds.size===1?state.parts.find(p=>state.selectedIds.has(p.id)):undefined;
   const selectedParts=()=>state.parts.filter(p=>state.selectedIds.has(p.id));
@@ -83,7 +83,7 @@
   }
 
   function setMode(mode){
-    draft=null;state.mode=mode;state.selectedIds.clear();state.selectedWire=null;selectionLayer.replaceChildren();render();
+    hidePinAdvice();draft=null;state.mode=mode;state.selectedIds.clear();state.selectedWire=null;selectionLayer.replaceChildren();render();
   }
   function toggleMode(){if(draft?.replug){cancelDraft();return;}setMode(state.mode==="wire"?"edit":"wire");}
   function chooseColor(id){
@@ -138,11 +138,22 @@
   }
   function showTooltip(pin,e,part){
     if(espHover!==pin){clearContact();espHover=pin;pin.classList.add("esp-hover");}
-    $("pin-tooltip-label").textContent=getDef(part).category==="neopixel"?(W.pinsFor(part).find(p=>p.id===pin.dataset.pinId)?.name||pin.dataset.pinLabel):pin.dataset.pinLabel;
+    const def=getDef(part),definition=W.pinsFor(part).find(p=>p.id===pin.dataset.pinId),info=definition?.info;
+    $("pin-tooltip-label").textContent=def.category==="neopixel"?(definition?.name||pin.dataset.pinLabel):pin.dataset.pinLabel;
     const mounted=M.mount(part,state.parts);
     const contact=mounted?.contacts.find(c=>c.pinId===pin.dataset.pinId);
     $("pin-tooltip-board").textContent=part.name+(contact?" · "+mounted.boardName+" "+contact.label:"");
-    const tooltip=$("pin-tooltip");tooltip.hidden=false;
+    const tooltip=$("pin-tooltip"),details=$("pin-tooltip-details");
+    details.hidden=!info;
+    if(info){
+      tooltip.classList.add("extended");
+      const category=$("pin-tooltip-category");category.textContent=(info.gpio!==null?"GPIO "+info.gpio+" · ":"")+info.status;
+      category.style.color=def.pinCategories[info.category].boardColor;
+      for(const [id,value] of [["pin-tooltip-mode",info.mode],["pin-tooltip-pull",info.pull],["pin-tooltip-adc",info.adc],["pin-tooltip-note",info.note]]){
+        const node=$(id);node.textContent=value;node.hidden=!value;
+      }
+    }else tooltip.classList.remove("extended");
+    tooltip.hidden=false;
     const box=stage.getBoundingClientRect();
     const x=e.clientX-box.left,y=e.clientY-box.top;
     const tw=tooltip.offsetWidth||105,th=tooltip.offsetHeight||57;
@@ -380,9 +391,27 @@
     }
     if($("pin-list").dataset.type!==p.type){
       const list=$("pin-list");list.replaceChildren();list.dataset.type=p.type;
-      const createRow=(a,b)=>{const row=document.createElement("div");row.className="pin-row";for(const v of [a,b]){const span=document.createElement("span");span.textContent=v;row.append(span);}list.append(row);};
+      const legend=$("pin-legend");legend.replaceChildren();
+      for(const [key,category] of Object.entries(def.pinCategories||{})){
+        const item=document.createElement("div"),dot=document.createElement("span"),label=document.createElement("span");
+        item.className="pin-legend-item";item.setAttribute("data-pin-category",key);dot.className="pin-legend-dot";dot.style.backgroundColor=category.ink;
+        label.textContent=category.label;item.append(dot,label);legend.append(item);
+      }
+      const createRow=(a,b)=>{
+        const row=document.createElement("div");row.className="pin-row";
+        for(const v of [a,b]){
+          const span=document.createElement("span");span.textContent=typeof v==="string"?v:v.label;
+          if(v.info){
+            span.className="pin-cell";span.setAttribute("data-pin-category",v.info.category);span.style.color=def.pinCategories[v.info.category].ink;
+            const title=[v.label,v.info.gpio!==null?"GPIO "+v.info.gpio:"",v.info.status,v.info.mode,v.info.pull,v.info.adc,v.info.note].filter(Boolean).join(" · ");
+            span.setAttribute("title",title);span.setAttribute("aria-label",title);
+          }
+          row.append(span);
+        }
+        list.append(row);
+      };
       createRow("Links","Rechts");
-      const l=def.pins.filter(pin=>pin.side==="left"),r=def.pins.filter(pin=>pin.side==="right");l.forEach((pin,i)=>createRow(pin.label,r[i].label));
+      const l=def.pins.filter(pin=>pin.side==="left"),r=def.pins.filter(pin=>pin.side==="right");l.forEach((pin,i)=>createRow(pin,r[i]));
     }
   }
   function render(){renderScene();renderWires();renderLeadHandles();renderPreview();renderInspector();renderMode();}
@@ -413,6 +442,24 @@
     state.selectedIds=new Set();render();
   }
 
+  function hidePinAdvice(){
+    if(pinAdviceTimer!==null){clearTimeout(pinAdviceTimer);pinAdviceTimer=null;}
+    $("pin-advice").hidden=true;
+  }
+  function showPinAdvice(endpoints){
+    hidePinAdvice();
+    const notes=[],seen=new Set();let severity="input";
+    for(const endpoint of endpoints){
+      const resolved=W.resolve(state.parts,endpoint),info=resolved?.pin.info;
+      if(!info?.warning)continue;
+      const key=endpoint.partId+":"+endpoint.pinId;if(seen.has(key))continue;seen.add(key);
+      if(info.category==="avoid")severity="avoid";else if(info.category==="caution"&&severity!=="avoid")severity="caution";
+      notes.push((info.category==="input"?"Hinweis: ":"Vorsicht: ")+resolved.part.name+" · "+resolved.pin.label+" – "+info.warning);
+    }
+    if(!notes.length)return;
+    const el=$("pin-advice");el.setAttribute("data-level",severity);el.textContent=notes.join("\n");el.hidden=false;
+    pinAdviceTimer=setTimeout(()=>{el.hidden=true;pinAdviceTimer=null;},6500);
+  }
   function beginReplug(wire,side){
     if(!wire||!["from","to"].includes(side))return false;
     const fixed=side==="from"?wire.to:wire.from,loose=wire[side],r=W.resolve(state.parts,loose);
@@ -426,18 +473,19 @@
   }
   function finishWire(endpoint){
     if(!draft||!endpoint||W.samePhysicalEndpoint(state.parts,draft.from,endpoint))return false;
+    const firstEndpoint=draft.from;
     if(draft.replug){
       const {wireId,side}=draft.replug,wire=state.wires.find(w=>w.id===wireId);
       if(!wire)return false;
       wire[side]={...endpoint};wire.color=draft.color;
       wire.bends=draft.bends.map(b=>({...b}));if(side==="from")wire.bends.reverse();
-      draft=null;state.mode="edit";state.selectedWire=wireId;render();return true;
+      draft=null;state.mode="edit";state.selectedWire=wireId;render();showPinAdvice([firstEndpoint,endpoint]);return true;
     }
     state.wires.push({id:"wire-"+state.nextWireId++,color:draft.color,from:draft.from,to:endpoint,bends:draft.bends});
-    draft=null;renderWires();renderPreview();renderInspector();renderMode();return true;
+    draft=null;renderWires();renderPreview();renderInspector();renderMode();showPinAdvice([firstEndpoint,endpoint]);return true;
   }
   function cancelDraft(){
-    const wireId=draft?.replug?.wireId;draft=null;
+    const wireId=draft?.replug?.wireId;draft=null;hidePinAdvice();
     if(wireId){state.mode="edit";state.selectedWire=wireId;render();}
     else{renderPreview();renderMode();clearContact();}
   }
@@ -445,7 +493,7 @@
     const endpoint=endpointFor(pin);
     if(endpoint){
       const r=W.resolve(state.parts,endpoint);if(!r)return;
-      if(!draft){draft={from:endpoint,color:state.color,bends:[],cursor:{x:r.x,y:r.y}};renderPreview();renderMode();return;}
+      if(!draft){draft={from:endpoint,color:state.color,bends:[],cursor:{x:r.x,y:r.y}};renderPreview();renderMode();showPinAdvice([endpoint]);return;}
       finishWire(endpoint);return;
     }
     if(draft){
@@ -666,7 +714,7 @@
       const project=P.parse(await file.text());
       if((isDirty()||draft)&&!window.confirm("Die aktuelle Schaltung enthält ungespeicherte Änderungen. Trotzdem laden?"))return;
       // Erst nach vollständiger Validierung und ggf. Bestätigung austauschen.
-      draft=null;drag=null;state.mode="edit";state.selectedIds.clear();state.selectedWire=null;selectionLayer.replaceChildren();
+      hidePinAdvice();draft=null;drag=null;state.mode="edit";state.selectedIds.clear();state.selectedWire=null;selectionLayer.replaceChildren();
       state.parts=project.parts;state.wires=project.wires;
       state.nextId=P.nextId(state.parts,"part");state.nextWireId=P.nextId(state.wires,"wire");
       $("project-name").value=project.name;hasFile=true;savedSnapshot=snapshot();

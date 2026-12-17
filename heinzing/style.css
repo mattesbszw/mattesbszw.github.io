@@ -74,6 +74,11 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .pin-row span{padding:4px 3px}
 .pin-row span+span{border-left:1px solid #ecf0f3}
 .pin-row:nth-child(odd):not(:first-child){background:#f8fafb}
+.pin-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;margin:10px 0;font-size:10px;line-height:1.35;color:#43586d}
+.pin-legend-item{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.pin-legend-dot{width:9px;height:9px;border-radius:50%;margin-top:2px;flex:none}
+.pin-row .pin-cell{font-weight:650;cursor:help;white-space:nowrap}
+.pin-cell::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:currentColor;vertical-align:1px}
 @media(max-width:1000px){.app{grid-template-columns:182px minmax(0,1fr) 205px}.library,.inspector{padding:16px 12px}.tool span{display:none}.tool{padding:8px}.part-thumb{width:30px}}
 @media(max-width:700px){.topbar{height:64px;padding:0 12px;gap:8px}.project-name,.divider-vertical{display:none}.brand span{display:none}.app{height:auto;min-height:calc(100dvh - 64px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(500px,70dvh) auto}.library,.inspector{padding:14px;border:0}.section-title{margin-bottom:10px}.part-card{max-width:320px}.library .section-label,.library .hint{display:none}.statusbar span+span{display:none}}
 .category-next{margin-top:22px}
@@ -113,6 +118,15 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .pin-tooltip{position:absolute;pointer-events:none;z-index:4;background:#142b40;color:#fff;border:1px solid #3c617f;min-width:92px;border-radius:7px;padding:9px 13px;box-shadow:0 5px 15px #182f4750;white-space:nowrap;max-width:calc(100% - 16px)}
 .pin-tooltip strong{display:block;font:700 24px/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em}
 .pin-tooltip small{display:block;color:#b8d0e3;font-size:10px;margin-top:5px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.pin-tooltip.extended{width:252px;white-space:normal;overflow-wrap:anywhere}
+.pin-tooltip.extended small{max-width:none}
+.pin-tooltip-details{margin-top:9px;padding-top:8px;border-top:1px solid #536b80;font-size:11px;line-height:1.4;color:#e3edf6}
+.pin-tooltip-details>div+div{margin-top:4px}
+.pin-tooltip-category{font-size:12px;font-weight:700}
+.pin-tooltip-note{color:#c3d4e4}
+.pin-advice{position:absolute;top:56px;right:12px;max-width:min(360px,calc(100% - 24px));z-index:3;pointer-events:none;padding:9px 12px;border:1px solid #d5ab61;border-radius:7px;background:#fff3dc;color:#81510f;box-shadow:0 2px 9px #223a4f20;font-size:12px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.pin-advice[data-level="avoid"]{background:#ffebe9;border-color:#dfa2a0;color:#912d31}
+.pin-advice[data-level="input"]{background:#e8f4ff;border-color:#a6cdec;color:#155b91}
 .wire-color-field{display:flex;align-items:center;gap:8px}
 .wire-color-preview{width:24px;height:24px;border:1px solid #909faa;border-radius:5px;flex:none}
 .wire-endpoints{padding:10px;border:1px solid #dce5eb;border-radius:7px;background:#f8fafc}
