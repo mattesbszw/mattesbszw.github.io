@@ -12,7 +12,7 @@ header{height:auto;min-height:64px;display:flex;align-items:center;gap:10px;padd
 .icon{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.workspace{display:flex;flex:1;min-height:0;position:relative}.tools{width:144px;flex-shrink:0;padding:16px 10px;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:5px;overflow:auto}.tools button{justify-content:flex-start;border-color:transparent;padding:10px 9px;min-height:42px;width:100%}.tools button.active{border-color:#c1d5ee}.tools .group-label{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;margin:4px 8px 7px}.tools hr{border:0;border-top:1px solid var(--line);width:100%;margin:12px 0 8px}
 .canvas-wrap{min-width:0;flex:1;position:relative;overflow:hidden;background:#fafbfc}#stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;outline:none}.empty{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted)}.empty h2{font-size:20px;font-weight:650;color:var(--ink);margin:12px 0 4px}.empty p{margin:0;max-width:330px}.empty svg{margin:auto;color:#8296ab;fill:none;stroke:currentColor;stroke-width:1.3}.empty[hidden]{display:none}
 .inspector{width:246px;flex-shrink:0;border-left:1px solid var(--line);background:var(--surface);padding:18px 16px;overflow:auto}.inspector h2{margin:0 0 18px;font-size:15px;font-weight:700}.inspector .muted{color:var(--muted);margin:0 0 14px;font-size:13px}.inspector label{display:block;font-weight:650;margin:15px 0 6px;font-size:12px}.inspector input[type=text],.inspector select{width:100%;border:1px solid #c9d2dd;padding:8px 10px;border-radius:6px;background:#fff;color:var(--ink)}.inspector .check-label{display:flex;align-items:center;gap:8px;font-size:13px;margin:16px 0}.inspector input[type=checkbox]{accent-color:var(--blue);height:17px;width:17px}.inspector .block{display:flex;width:100%;margin-top:19px}.type-tag{font-size:12px;color:var(--blue);font-weight:650;margin:0 0 10px}.field-hint{font-size:12px;color:var(--muted);margin:7px 0}
-footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;border-top:1px solid var(--line);padding:5px 14px;font-size:12px;color:var(--muted)}footer button{padding:3px 8px;min-height:28px}#zoom-value{min-width:44px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}#status{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;border-top:1px solid var(--line);padding:5px 14px;font-size:12px;color:var(--muted)}footer button{padding:3px 8px;min-height:28px}#zoom-value{min-width:44px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}#status{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.snap-toggle{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink);cursor:pointer;padding:3px 8px;border-right:1px solid var(--line);margin-right:2px}.snap-toggle input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
 .node{cursor:grab}.node:active{cursor:grabbing}.edge{cursor:pointer}.node text,.edge text{pointer-events:none}.node .shape{stroke:#243b53;stroke-width:1.7;fill:#fff}.node.selected .shape,.node.connecting .shape{stroke:#286fbd;stroke-width:2.5;fill:#edf5ff}.edge .visible{stroke:#364454;stroke-width:1.65;fill:none}.edge.selected .visible{stroke:#286fbd;stroke-width:2.65}.edge .hit{stroke:transparent;stroke-width:18;fill:none}.edge text{fill:#263448;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fafbfc;stroke-width:4px;stroke-linejoin:round}
 #file-input{display:none}.dialog{width:min(440px,calc(100% - 35px));border:1px solid var(--line);border-radius:12px;padding:24px;color:var(--ink);box-shadow:0 12px 50px #192c4230}.dialog::backdrop{background:#15253855}.dialog h2{font-size:18px;margin:0 0 12px}.dialog p{margin:0 0 18px}.dialog menu{display:flex;justify-content:flex-end;gap:8px;margin:18px 0 0;padding:0}
 @media(max-width:850px){.inspector{width:202px;padding:14px 12px}.tools{width:125px;padding:12px 7px}.tools button{padding:8px 5px;font-size:12px}header{padding:8px 10px;gap:7px}header h1{font-size:18px}.sep{display:none}.top-actions button{font-size:12px}}
@@ -33,6 +33,7 @@ footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;b
  <div class="grow"></div>
  <div class="top-actions">
   <button id="export-svg" title="Modell als SVG exportieren">SVG</button>
+  <button id="export-tex" title="Modell als LaTeX-TikZ-Datei exportieren">TEX</button>
   <button id="export-png" class="primary" title="Modell als PNG exportieren"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>PNG</button>
  </div>
  <input id="file-input" type="file" accept=".erm,.json,application/json">
@@ -51,7 +52,7 @@ footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;b
  </nav>
  <main class="canvas-wrap" aria-label="Zeichenfläche">
   <svg id="stage" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="ER-Modell Zeichenfläche">
-   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d1d9e3"/></pattern></defs>
+   <defs><pattern id="grid" x="-10" y="-10" width="20" height="20" patternUnits="userSpaceOnUse" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1" fill="#d1d9e3"/></pattern></defs>
    <rect id="background" width="100%" height="100%" fill="url(#grid)"/>
    <g id="world"><g id="edges"></g><g id="nodes"></g><rect id="marquee" display="none" pointer-events="none" fill="#2874c8" fill-opacity=".09" stroke="#286fbd" stroke-width="1.5" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"/></g>
   </svg>
@@ -62,13 +63,16 @@ footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;b
  </main>
  <aside class="inspector" aria-label="Eigenschaften"><h2>Eigenschaften</h2><div id="properties"></div></aside>
 </div>
-<footer><span id="status" role="status">Bereit</span><button id="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zoom-value">100 %</span><button id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button><button id="fit" title="Gesamtes Modell anzeigen">Einpassen</button></footer>
+<footer><span id="status" role="status">Bereit</span><label class="snap-toggle" title="Elemente am Punktraster ausrichten"><input id="snap-grid" type="checkbox" checked>Rasterfang</label><button id="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zoom-value">100 %</span><button id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button><button id="fit" title="Gesamtes Modell anzeigen">Einpassen</button></footer>
 <dialog id="confirm-dialog" class="dialog"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><menu><button value="cancel">Abbrechen</button><button class="primary" value="ok" id="confirm-ok">OK</button></menu></form></dialog>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), NS="http://www.w3.org/2000/svg";
 const stage=$("#stage"), world=$("#world"), nodesLayer=$("#nodes"), edgesLayer=$("#edges"), props=$("#properties"), marquee=$("#marquee");
 const types={entity:"Entitätstyp",relation:"Beziehung",attribute:"Attribut"};
+const GRID=20, TEX_UNIT=40;
+let snapEnabled=true;
+const snapCoordinate=v=>Math.round(v/GRID)*GRID||0;
 const defaults={entity:"Entitätstyp",relation:"Beziehung",attribute:"Attribut"};
 let model={nodes:[],edges:[]}, selection=null, tool="select", connectFrom=null, undoStack=[],redoStack=[], drag=null, camera={x:0,y:0,k:1}, savedState="", pendingName=false;
 const snapshot=()=>JSON.stringify(model);
@@ -86,7 +90,7 @@ function change(fn){finishName();const before=snapshot();fn();record(before);ren
 function restore(s){model=JSON.parse(s);selection=null;connectFrom=null;render()}
 function undo(){finishName();if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());status("Rückgängig gemacht")}
 function redo(){finishName();if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());status("Wiederhergestellt")}
-function updateButtons(){$("#undo").disabled=!undoStack.length;$("#redo").disabled=!redoStack.length;$("#export-svg").disabled=!model.nodes.length;$("#export-png").disabled=!model.nodes.length;$("#empty").hidden=!!model.nodes.length||!["select","pan"].includes(tool)}
+function updateButtons(){$("#undo").disabled=!undoStack.length;$("#redo").disabled=!redoStack.length;$("#export-svg").disabled=!model.nodes.length;$("#export-tex").disabled=!model.nodes.length;$("#export-png").disabled=!model.nodes.length;$("#empty").hidden=!!model.nodes.length||!["select","pan"].includes(tool)}
 function setTool(t){finishName();tool=t;connectFrom=null;for(const b of $$("[data-tool]")){let a=b.dataset.tool===t;b.classList.toggle("active",a);b.setAttribute("aria-pressed",String(a))}stage.style.cursor=t==="pan"?"grab":t==="select"?"default":"crosshair";status(t==="connect"?"Erstes Element anklicken, danach das zweite.":t==="select"?"Element anklicken oder Auswahlrahmen auf einer freien Fläche ziehen.":t==="pan"?"Zeichenfläche ziehen.":"Auf die Zeichenfläche klicken, um das Element anzulegen.");render()}
 function select(kind,i){finishName();selection=kind?{kind,id:i}:null;render()}
 function selectedNodeIds(){return selection?.kind==="node"?[selection.id]:selection?.kind==="group"?selection.ids:[]}
@@ -126,7 +130,7 @@ let del=plain("button",{class:"block danger",text:"Element löschen"},props);del
 }else{plain("p",{class:"muted",text:"Wähle ein Element oder eine Verbindung aus. Für mehrere Elemente ziehe einen Rahmen auf der Zeichenfläche."},props)}}
 function render(){draw();propsRender()}
 function removeSelection(){if(!selection)return;change(()=>{if(selection.kind==="edge")model.edges=model.edges.filter(e=>e.id!==selection.id);else{const ids=new Set(selectedNodeIds());model.nodes=model.nodes.filter(n=>!ids.has(n.id));model.edges=model.edges.filter(e=>!ids.has(e.a)&&!ids.has(e.b))}selection=null});status("Gelöscht")}
-function add(type,x,y){const n={id:id(),type:type==="key"?"attribute":type,label:type==="key"?"Schlüssel":defaults[type],key:type==="key",x,y};change(()=>{model.nodes.push(n);selection={kind:"node",id:n.id}});setTool("select");let el=$("#label-input");if(el){el.focus();el.select()}status("Beschriftung eingeben oder Element verschieben.")}
+function add(type,x,y){if(snapEnabled){x=snapCoordinate(x);y=snapCoordinate(y)}const n={id:id(),type:type==="key"?"attribute":type,label:type==="key"?"Schlüssel":defaults[type],key:type==="key",x,y};change(()=>{model.nodes.push(n);selection={kind:"node",id:n.id}});setTool("select");let el=$("#label-input");if(el){el.focus();el.select()}status("Beschriftung eingeben oder Element verschieben.")}
 function position(ev){const r=stage.getBoundingClientRect();return{x:(ev.clientX-r.left-camera.x)/camera.k,y:(ev.clientY-r.top-camera.y)/camera.k}}
 function setCamera(){world.setAttribute("transform",`translate(${camera.x} ${camera.y}) scale(${camera.k})`);$("#grid").setAttribute("patternTransform",`translate(${camera.x} ${camera.y}) scale(${camera.k})`);$("#zoom-value").textContent=Math.round(camera.k*100)+" %"}
 function zoomAt(f,x,y){const k=Math.max(.25,Math.min(3,camera.k*f));camera.x=x-(x-camera.x)*k/camera.k;camera.y=y-(y-camera.y)*k/camera.k;camera.k=k;setCamera()}
@@ -138,17 +142,18 @@ stage.addEventListener("pointerdown",ev=>{if(drag||ev.button!==0&&ev.button!==1)
 if(tool==="pan"||ev.button===1){startDrag(ev,{kind:"pan",sx:ev.clientX,sy:ev.clientY,x:camera.x,y:camera.y});stage.style.cursor="grabbing";return}
 if(tool==="connect"){if(!ne){connectFrom=null;render();return}let target=ne.dataset.node;if(!connectFrom){connectFrom=target;selection=null;render();status("Zweites Element anklicken.")}else{let e={id:id(),a:connectFrom,b:target,cardinality:""};change(()=>{model.edges.push(e);selection={kind:"edge",id:e.id};connectFrom=null});setTool("select");status("Verbindung erstellt. Kardinalität rechts einstellen.")}return}
 if(["entity","relation","attribute","key"].includes(tool)){add(tool,p.x,p.y);return}
-if(ne){const target=ne.dataset.node;if(!selectedNodeIds().includes(target))select("node",target);const items=selectedNodeIds().map(getNode).filter(Boolean).map(n=>({id:n.id,x:n.x,y:n.y}));startDrag(ev,{kind:"nodes",items,start:p,before:snapshot()});stage.style.cursor="grabbing"}
+if(ne){const target=ne.dataset.node;if(!selectedNodeIds().includes(target))select("node",target);const items=selectedNodeIds().map(getNode).filter(Boolean).map(n=>({id:n.id,x:n.x,y:n.y}));startDrag(ev,{kind:"nodes",items,anchorId:target,start:p,before:snapshot()});stage.style.cursor="grabbing"}
 else if(ee)select("edge",ee.dataset.edge);
 else{select(null,null);startDrag(ev,{kind:"marquee",start:p});showMarquee(selectionRect(p,p));stage.style.cursor="crosshair"}
 });
-function updateDrag(ev){if(!drag||drag.pointerId!==ev.pointerId)return;if(drag.kind==="pan"){camera.x=drag.x+ev.clientX-drag.sx;camera.y=drag.y+ev.clientY-drag.sy;setCamera();return}const p=position(ev);if(drag.kind==="marquee"){const r=selectionRect(drag.start,p);showMarquee(r);setNodeSelection(nodesInRect(r));draw();return}const dx=p.x-drag.start.x,dy=p.y-drag.start.y;for(const item of drag.items){const n=getNode(item.id);if(n){n.x=item.x+dx;n.y=item.y+dy}}draw()}
+function updateDrag(ev){if(!drag||drag.pointerId!==ev.pointerId)return;if(drag.kind==="pan"){camera.x=drag.x+ev.clientX-drag.sx;camera.y=drag.y+ev.clientY-drag.sy;setCamera();return}const p=position(ev);if(drag.kind==="marquee"){const r=selectionRect(drag.start,p);showMarquee(r);setNodeSelection(nodesInRect(r));draw();return}let dx=p.x-drag.start.x,dy=p.y-drag.start.y;if(Math.hypot(dx,dy)*camera.k<3){dx=0;dy=0}else if(snapEnabled){const anchor=drag.items.find(n=>n.id===drag.anchorId);if(anchor){dx=snapCoordinate(anchor.x+dx)-anchor.x;dy=snapCoordinate(anchor.y+dy)-anchor.y}}for(const item of drag.items){const n=getNode(item.id);if(n){n.x=item.x+dx;n.y=item.y+dy}}draw()}
 stage.addEventListener("pointermove",updateDrag);
 function stopDrag(ev){if(!drag||drag.pointerId!==ev.pointerId)return;const kind=drag.kind;if(ev.type==="pointerup")updateDrag(ev);if(kind==="nodes")record(drag.before);else if(kind==="marquee"){hideMarquee();propsRender();const count=selectedNodeIds().length;status(count>1?count+" Elemente ausgewählt. Ziehe eines der markierten Elemente.":count===1?"Element ausgewählt.":"Element anklicken oder Auswahlrahmen ziehen.")}drag=null;if(stage.hasPointerCapture(ev.pointerId))stage.releasePointerCapture(ev.pointerId);stage.style.cursor=tool==="pan"?"grab":tool==="select"?"default":"crosshair"}
 stage.addEventListener("pointerup",stopDrag);stage.addEventListener("pointercancel",stopDrag);
 stage.addEventListener("dblclick",ev=>{let ne=ev.target.closest("[data-node]");let n=ne?getNode(ne.dataset.node):selection?.kind==="node"?getNode(selection.id):null;if(tool==="select"&&n){select("node",n.id);$("#label-input")?.focus();$("#label-input")?.select()}});
 stage.addEventListener("wheel",ev=>{ev.preventDefault();if(drag)return;let r=stage.getBoundingClientRect();zoomAt(Math.exp(-ev.deltaY*.0015),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
 for(const b of $$("[data-tool]"))b.onclick=()=>setTool(b.dataset.tool);
+$("#snap-grid").addEventListener("change",ev=>{snapEnabled=ev.target.checked;status(snapEnabled?"Rasterfang aktiviert.":"Rasterfang deaktiviert.")});
 $("#undo").onclick=undo;$("#redo").onclick=redo;$("#zoom-in").onclick=()=>zoom(1.2);$("#zoom-out").onclick=()=>zoom(1/1.2);$("#fit").onclick=fit;
 function download(blob,name){const url=URL.createObjectURL(blob),a=plain("a",{href:url,download:name},document.body);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function save(){document.activeElement?.blur();let data={format:"ERM-Tool",version:2,nodes:model.nodes,edges:model.edges};download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"Modell.erm");savedState=snapshot();status("Projektdatei gespeichert.")}
@@ -160,6 +165,35 @@ $("#open").onclick=async()=>{if(await canReplace())$("#file-input").click()};
 $("#save").onclick=save;
 function parseProject(text,report={}){const d=JSON.parse(text);if(!d||d.format!=="ERM-Tool"||![1,2].includes(d.version)||!Array.isArray(d.nodes)||!Array.isArray(d.edges)||d.nodes.length>1000||d.edges.length>2000)throw Error("Ungültiges Dateiformat.");let ids=new Set(),nodes=d.nodes.map(n=>{if(!n||typeof n.id!=="string"||!n.id||n.id.length>120||ids.has(n.id)||!Object.hasOwn(types,n.type)||typeof n.label!=="string"||n.label.length>80||!Number.isFinite(n.x)||!Number.isFinite(n.y)||Math.abs(n.x)>1e6||Math.abs(n.y)>1e6)throw Error("Ungültiges Element.");ids.add(n.id);return{id:n.id,type:n.type,label:n.label,key:n.type==="attribute"&&n.key===true,x:n.x,y:n.y}});let edgeIds=new Set(),edges=d.edges.map(e=>{if(!e||typeof e.id!=="string"||!e.id||e.id.length>120||edgeIds.has(e.id)||!ids.has(e.a)||!ids.has(e.b) )throw Error("Ungültige Verbindung.");edgeIds.add(e.id);const allowed=["","1","n","m"];let cardinality;if(d.version===1){if(!allowed.includes(e.ca)||!allowed.includes(e.cb))throw Error("Ungültige Kardinalität.");const a=nodes.find(n=>n.id===e.a),b=nodes.find(n=>n.id===e.b);cardinality=b.type==="entity"&&a.type!=="entity"?e.cb||e.ca:e.ca||e.cb;if(e.ca&&e.cb&&e.ca!==e.cb)report.reduced=(report.reduced||0)+1}else{if(!allowed.includes(e.cardinality))throw Error("Ungültige Kardinalität.");cardinality=e.cardinality}return{id:e.id,a:e.a,b:e.b,cardinality}});return{nodes,edges}}
 $("#file-input").onchange=async ev=>{let f=ev.target.files[0];ev.target.value="";if(!f)return;try{if(f.size>2e6)throw Error("Datei ist zu groß.");let report={};let next=parseProject(await f.text(),report);reset(next);status(report.reduced?"Modell geöffnet. "+report.reduced+" Verbindung(en) auf eine Kardinalität reduziert.":"Modell geöffnet.")}catch(e){status("Datei konnte nicht geöffnet werden: "+e.message);alert("Datei konnte nicht geöffnet werden: "+e.message)}};
+function escapeTex(label){const map={"\\":"\\textbackslash{}","{":"\\{","}":"\\}","%":"\\%","$":"\\$","&":"\\&","#":"\\#","_":"\\_","^":"\\textasciicircum{}","~":"\\textasciitilde{}"};return String(label).replace(/[\\{}%$&#_^~]/g,c=>map[c]).replace(/[\r\n\t]+/g," ")}
+function exportTex(){
+ const entities=model.nodes.filter(n=>n.type==="entity"),relations=model.nodes.filter(n=>n.type==="relation"),attrs=model.nodes.filter(n=>n.type==="attribute");
+ const nodesById=new Map(model.nodes.map(n=>[n.id,n])),linearOrder=new Map(model.nodes.map((n,i)=>[n.id,i]));
+ const reference=entities.length?entities:model.nodes;
+ const origin=axis=>reference.length?snapCoordinate((Math.min(...reference.map(n=>n[axis]))+Math.max(...reference.map(n=>n[axis])))/2):0;
+ const ox=origin("x"),oy=origin("y");
+ function format(v){return String(Number(v.toFixed(3)))}
+ function point(n){return `(${format((n.x-ox)/TEX_UNIT)},${format((oy-n.y)/TEX_UNIT)})`}
+ const name=n=>`{${escapeTex(n.label)}}`;
+ const linksByNode=new Map();
+ for(const e of model.edges){if(!linksByNode.has(e.a))linksByNode.set(e.a,[]);linksByNode.get(e.a).push(e);if(e.b!==e.a){if(!linksByNode.has(e.b))linksByNode.set(e.b,[]);linksByNode.get(e.b).push(e)}}
+ function adjacent(n){return (linksByNode.get(n.id)||[]).map(edge=>({edge,node:nodesById.get(edge.a===n.id?edge.b:edge.a)})).filter(v=>v.node)}
+ // Each binary relation is emitted once; select its two entity-type endpoints in visual order.
+ const relationLinks=new Map();
+ for(const rel of relations){const ends=adjacent(rel).filter(v=>v.node.type==="entity").sort((a,b)=>a.node.x-b.node.x||a.node.y-b.node.y||linearOrder.get(a.node.id)-linearOrder.get(b.node.id));if(ends.length>=2)relationLinks.set(rel.id,ends.slice(0,2))}
+ // Attributes are associated with their first representable owner; no synthetic model elements or warnings.
+ const owned=new Map();
+ for(const attr of attrs){const owner=adjacent(attr).map(v=>v.node).find(n=>n.type==="entity"||n.type==="relation"&&relationLinks.has(n.id));if(owner){if(!owned.has(owner.id))owned.set(owner.id,[]);owned.get(owner.id).push(attr)}}
+ const lines=["\\begin{tikzpicture}[erd]"];
+ const emitAttrs=owner=>{for(const n of owned.get(owner.id)||[])lines.push(`    \\erdattr${n.key?"*":""}${point(n)}${name(owner)}${name(n)}`)};
+ for(const n of entities)lines.push(`    \\erdentity${point(n)}${name(n)}`);
+ for(const n of entities)emitAttrs(n);
+ for(const rel of relations){const ends=relationLinks.get(rel.id);if(!ends)continue;const [a,b]=ends;lines.push(`    \\erdrel${point(rel)}${name(a.node)}(${a.edge.cardinality||""})${name(rel)}(${b.edge.cardinality||""})${name(b.node)}`)}
+ for(const rel of relations)if(relationLinks.has(rel.id))emitAttrs(rel);
+ lines.push("\\end{tikzpicture}");
+ return lines.join("\n")+"\n";
+}
+$("#export-tex").onclick=()=>{download(new Blob([exportTex()],{type:"text/plain;charset=utf-8"}),"Modell.tex");status("TEX exportiert.")};
 function exportSvg(){const b=bounds(),root=svg("svg",{viewBox:`${b.x} ${b.y} ${b.w} ${b.h}`,width:b.w,height:b.h});svg("rect",{x:b.x,y:b.y,width:b.w,height:b.h,fill:"#fff"},root);for(const e of model.edges)drawEdge(root,e,false);for(const n of model.nodes)drawNode(root,n,false);return{xml:new XMLSerializer().serializeToString(root),b}}
 $("#export-svg").onclick=()=>{const {xml}=exportSvg();download(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}),"Modell.svg");status("SVG exportiert.")};
 $("#export-png").onclick=async()=>{try{const {xml,b}=exportSvg(),url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));const img=new Image();try{img.src=url;await img.decode();let factor=Math.min(2,4096/Math.max(b.w,b.h));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.ceil(b.w*factor));cv.height=Math.max(1,Math.ceil(b.h*factor));cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)throw Error("PNG konnte nicht erstellt werden.");download(blob,"Modell.png");status("PNG exportiert.")}finally{URL.revokeObjectURL(url)}}catch(e){status("Export fehlgeschlagen: "+e.message)}};
