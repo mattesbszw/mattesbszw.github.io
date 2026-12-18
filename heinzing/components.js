@@ -58,8 +58,6 @@
     }else if(gpio===1||gpio===3){
       const note=gpio===1?"UART0 TX: serielle Ausgabe und Programmierung.":"UART0 RX: serieller Empfang und Programmierung.";
       Object.assign(info,{category:"caution",status:"Serielle Schnittstelle",note,warning:"Wird normalerweise für UART0 und Programmierung verwendet."});
-    }else if(gpio===16||gpio===17){
-      Object.assign(info,{category:"caution",status:"Modulabhängig",note:"Bei WROOM / SOLO-1 nutzbar; bei WROVER intern belegt (PSRAM).",warning:"Modultyp prüfen: bei WROVER intern belegt."});
     }else if(gpio===21||gpio===22){
       info.note="Typischer I²C-"+(gpio===21?"SDA":"SCL")+"-Anschluss (Arduino Generic ESP32).";
     }else if(gpio===25||gpio===26){
@@ -457,7 +455,7 @@
   // Alte v0.8-Verlängerungen werden verlustfrei in die neue Geometrie übernommen.
   function flexibleProbe(pins){
     const legacy=extendable(pins,Object.fromEntries(pins.map(pin=>[pin.id,{x:0,y:1}])));
-    const defaultRoute=pin=>({end:{x:pin.x,y:pin.y},bends:[{x:pin.x,y:80}]});
+    const defaultRoute=pin=>({end:{x:pin.x,y:pin.y},bends:[]});
     const lookup=id=>{const pin=pins.find(p=>p.id===id);if(!pin)throw new Error("Unbekannte Ader.");return pin;};
     function validPoint(pt,step){
       if(!pt||typeof pt!=="object"||Array.isArray(pt)||![pt.x,pt.y].every(n=>Number.isInteger(n)&&Math.abs(n)<=2000000&&n%step===0))throw new Error("Ungültige Aderposition.");
@@ -468,7 +466,10 @@
       const routes=props?.routes;
       if(routes===undefined){
         const {extensions}=legacy.readProperties(props);
-        return {routes:Object.fromEntries(pins.map(pin=>{const route=defaultRoute(pin);route.end.y+=extensions[pin.id]*20;return [pin.id,route];}))};
+        return {routes:Object.fromEntries(pins.map(pin=>{const route=defaultRoute(pin);route.end.y+=extensions[pin.id]*20;
+          // Bei alten Verlängerungsdaten die damalige Aderform beibehalten.
+          if(props?.extensions!==undefined)route.bends.push({x:pin.x,y:80});
+          return [pin.id,route];}))};
       }
       if(!routes||typeof routes!=="object"||Array.isArray(routes)||Object.keys(routes).some(id=>!pins.some(p=>p.id===id)))throw new Error("Ungültige Aderführung.");
       return {routes:Object.fromEntries(pins.map(pin=>{
@@ -505,11 +506,11 @@
     return {flexibleLeads:true,readProperties,pinsFor,routePoints,withRouteEnd,withRouteBend,withInsertedBend,withoutBend,resetRoute,rebaseProperties};
   }
   const dsProbe={
-    type:"ds18b20-probe",name:"DS18B20 · Edelstahlfühler",instancePrefix:"DS18B20P",category:"sensor",mountable:true,width:106,height:280,
+    type:"ds18b20-probe",name:"DS18B20 · Edelstahlfühler",instancePrefix:"DS18B20P",category:"sensor",mountable:true,width:106,height:280,defaultRotation:270,
     description:"Temperaturfühler · 3 farbige Adern",
     note:"Schwarze Ader = GND; rote Ader = VCC; gelbe Ader = DQ. Kabellänge symbolisch verkürzt.",
     pins:probePins,...flexibleProbe(probePins),
-    render({thumbnail=false,properties}={}){
+    render({thumbnail=false,properties,rotation=0}={}){
       const g=s("g",{"data-part-graphic":"ds18b20-probe","font-family":"ui-monospace, SFMono-Regular, Consolas, monospace"});
       const add=(tag,attrs,text=null)=>{const e=s(tag,attrs,text);g.append(e);return e;};
       // Schwarzer Mantel und Knickschutz; die Kabellänge ist didaktisch verkürzt.
@@ -521,7 +522,7 @@
       add("rect",{x:-10,y:-120,width:5,height:70,rx:2,fill:"#e8eef0"});
       add("rect",{x:5,y:-120,width:5,height:70,rx:2,fill:"#9daeb7"});
       add("path",{d:"M-15 -118 H15 M-15 -48 H15",stroke:"#6f8089","stroke-width":.9,fill:"none"});
-      if(!thumbnail)add("text",{x:0,y:-85,transform:"rotate(-90 0 -85)","text-anchor":"middle","font-size":8,"font-weight":700,fill:"#405562"},"DS18B20");
+      if(!thumbnail)add("text",{x:0,y:-85,transform:"rotate("+([180,270].includes(rotation)?90:-90)+" 0 -85)","text-anchor":"middle","font-size":8,"font-weight":700,fill:"#405562"},"DS18B20");
       add("rect",{x:-9,y:-45,width:18,height:13,rx:3,fill:"#26343b",stroke:"#151f25"});
       add("rect",{x:-7,y:-33,width:14,height:5,rx:1,fill:"#394953"});
       const branches=[
@@ -544,7 +545,12 @@
         }
       }
       add("rect",{x:-6,y:36,width:12,height:10,rx:2,fill:"#20282e",stroke:"#4b5862","stroke-width":.7});
-      sensorPinLabels(g,ends,thumbnail,-9);
+      // Horizontale, gut lesbare Aderbeschriftungen auch bei 270°.
+      if(!thumbnail)for(const pin of ends){
+        const side=rotation===270?-1:rotation===90?1:0;
+        add("text",{x:side*10,y:side?3:-9,transform:"translate("+pin.x+" "+pin.y+") rotate("+(-rotation)+")","font-size":7.8,"font-weight":700,"text-anchor":side<0?"end":side>0?"start":"middle",fill:"#344b62",stroke:"#f8fafc","stroke-width":1.7,"paint-order":"stroke fill","stroke-linejoin":"round","pointer-events":"none"},pin.short);
+      }
+      for(const pin of ends)g.append(smallPin(pin,thumbnail));
       return g;
     }
   };

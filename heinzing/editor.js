@@ -4,7 +4,7 @@
   const defs=window.CPSComponents, s=window.CPSSvg, W=window.CPSWiring, P=window.CPSProjects, X=window.CPSExport, M=window.CPSPlacement;
   const stage=$("stage"), scene=$("scene"), wireLayer=$("wire-layer"), preview=$("wire-preview"), selectionLayer=$("selection-layer"), leadLayer=$("lead-layer");
   const GRID=20, BEND_GRID=10;
-  const DHT_VARIANTS=["dht11-3pin","dht11-4pin"], OLED_VARIANTS=["oled128x32-i2c","oled128x64-i2c"];
+  const DHT_VARIANTS=["dht11-3pin","dht11-4pin"], OLED_VARIANTS=["oled128x32-i2c","oled128x64-i2c"], DS_VARIANTS=["ds18b20-probe","ds18b20-to92"];
   const state={parts:[],wires:[],selectedIds:new Set(),selectedWire:null,nextId:1,nextWireId:1,zoom:1,mode:"edit",color:"black",showLabels:true};
   let viewport={width:1050,height:720},camera={x:0,y:0};
   let drag=null, draft=null, activeContact=null, espHover=null, initialResize=true;
@@ -17,8 +17,11 @@
 
   for(const button of document.querySelectorAll(".part-card[data-part]")){
     const def=defs[button.dataset.part];
-    const thumb=s("svg",{viewBox:[-def.width/2-5,-def.height/2-5,def.width+10,def.height+10].join(" "),"aria-hidden":"true"});
-    thumb.append(def.render({thumbnail:true}));
+    const rotation=def.defaultRotation||0,w=rotation%180?def.height:def.width,h=rotation%180?def.width:def.height;
+    const thumb=s("svg",{viewBox:[-w/2-5,-h/2-5,w+10,h+10].join(" "),"aria-hidden":"true"});
+    const graphic=def.render({thumbnail:true,rotation});
+    if(rotation)graphic.setAttribute("transform","rotate("+rotation+")");
+    thumb.append(graphic);
     button.querySelector(".part-thumb").append(thumb);
   }
   const swatches=[];
@@ -69,13 +72,13 @@
     if(b.left<camera.x-hw+8||b.right>camera.x+hw-8||b.top<camera.y-hh+8||b.bottom>camera.y+hh-8)fitAll();
   }
 
-  function addPart(type,x=0,y=0,rotation=0,properties){
+  function addPart(type,x=0,y=0,rotation=defs[type].defaultRotation||0,properties){
     const n=state.nextId++,p={id:"part-"+n,type,name:defs[type].instancePrefix+"-"+n,x:snap(x),y:snap(y),rotation};
     if(defs[type].readProperties)p.properties=defs[type].readProperties(properties);
     draft=null;state.mode="edit";state.parts.push(p);state.selectedIds=new Set([p.id]);state.selectedWire=null;
     render();return p;
   }
-  function autoAdd(type,rotation=0,properties){
+  function autoAdd(type,rotation=defs[type].defaultRotation||0,properties){
     const b=allBounds(false),local=M.bodyBounds({type,x:0,y:0,rotation,properties});
     const x=b?Math.ceil((b.right-local.left+36)/GRID)*GRID:snap(camera.x);
     const y=b?snap((b.top+b.bottom-local.top-local.bottom)/2):snap(camera.y);
@@ -187,9 +190,9 @@
       const def=getDef(p),active=state.selectedIds.has(p.id),b=W.localBounds(p);
       const group=s("g",{"class":"component","data-id":p.id,transform:"translate("+p.x+" "+p.y+") rotate("+p.rotation+")",role:"group","aria-label":p.name});
       if(active)group.append(s("rect",{x:b.left-7,y:b.top-7,width:b.right-b.left+14,height:b.bottom-b.top+14,rx:11,fill:"#d5e9fb","fill-opacity":.4,stroke:"#287ecb","stroke-width":1.6,"stroke-dasharray":"5 4","pointer-events":"none"}));
-      group.append(def.render({properties:p.properties}));
+      group.append(def.render({properties:p.properties,rotation:p.rotation}));
       if(state.showLabels&&(!def.mountable||active||!M.mount(p,state.parts)))
-        group.append(s("text",{class:"component-label",x:0,y:b.top-17,fill:active?"#145b9d":"#60788c","font-family":"system-ui, sans-serif","font-size":12,"font-weight":600,"text-anchor":"middle","pointer-events":"none"},p.name));
+        group.append(s("text",{class:"component-label",...X.nameLabel(p,b),fill:active?"#145b9d":"#60788c","font-family":"system-ui, sans-serif","font-size":12,"font-weight":600,"text-anchor":"middle","pointer-events":"none"},p.name));
       scene.append(group);
     }
     $("empty").hidden=state.parts.length!==0;
@@ -360,7 +363,7 @@
     renderLeadFields(p);
     $("controller-details").hidden=def.category!=="controller";$("breadboard-details").hidden=def.category!=="breadboard";
     $("led-details").hidden=def.category!=="led";$("neopixel-details").hidden=def.category!=="neopixel";$("resistor-details").hidden=def.category!=="resistor";
-    $("dht11-details").hidden=!DHT_VARIANTS.includes(p.type);$("oled-details").hidden=!OLED_VARIANTS.includes(p.type);
+    $("dht11-details").hidden=!DHT_VARIANTS.includes(p.type);$("ds18b20-details").hidden=!DS_VARIANTS.includes(p.type);$("oled-details").hidden=!OLED_VARIANTS.includes(p.type);
     $("small-part-details").hidden=!def.mountable;
     if(def.mountable){
       const note=def.noteFor?def.noteFor(p.properties):def.note;
@@ -372,6 +375,7 @@
       }
       if(def.category==="neopixel")$("neopixel-variant").value=def.readProperties(p.properties).variant;
       if(DHT_VARIANTS.includes(p.type))$("dht11-variant").value=p.type;
+      if(DS_VARIANTS.includes(p.type))$("ds18b20-variant").value=p.type;
       if(OLED_VARIANTS.includes(p.type))$("oled-variant").value=p.type;
       const mounted=M.mount(p,state.parts), container=$("small-part-pins"),anchors=def.flexibleLeads?M.probeAnchors(state.parts).get(p.id):null;container.replaceChildren();
       for(const pin of W.pinsFor(p)){
@@ -661,6 +665,10 @@
   // Prüfe alle betroffenen Kabel vorab, damit keines unbemerkt verloren geht.
   function switchPartVariant(newType,types,pinAliases={}){
     const p=chosen();if(!p||!types.includes(p.type)||!types.includes(newType)||p.type===newType)return;
+    const ds=DS_VARIANTS.includes(p.type);
+    if(ds&&(p.type==="ds18b20-probe"?M.probeAnchors(state.parts).get(p.id)?.size:M.mount(p,state.parts))){
+      renderInspector();showMessage("Bitte zuerst die direkt gesteckten Anschlüsse vom Breadboard lösen.",true);return;
+    }
     const targetPins=new Set(defs[newType].pins.map(pin=>pin.id)),updates=[];
     for(const wire of state.wires)for(const endpoint of [wire.from,wire.to]){
       if(endpoint.partId!==p.id)continue;
@@ -670,10 +678,16 @@
       }
       updates.push([endpoint,newPin]);
     }
+    if(ds){
+      p.rotation=(p.rotation-(defs[p.type].defaultRotation||0)+(defs[newType].defaultRotation||0)+360)%360;
+      // Die frei geführten Adern gehören nur zum Edelstahlfühler.
+      delete p.properties;if(defs[newType].readProperties)p.properties=defs[newType].readProperties();
+    }
     p.type=newType;for(const [endpoint,pinId] of updates)endpoint.pinId=pinId;
     render();fitIfNeeded();
   }
   $("dht11-variant").addEventListener("change",e=>switchPartVariant(e.target.value,DHT_VARIANTS));
+  $("ds18b20-variant").addEventListener("change",e=>switchPartVariant(e.target.value,DS_VARIANTS,{VDD:"VCC",VCC:"VDD"}));
   $("oled-variant").addEventListener("change",e=>switchPartVariant(e.target.value,OLED_VARIANTS,{SCK:"SCL",SCL:"SCK"}));
 
   function projectName(){return P.normalizeName($("project-name").value);}
@@ -737,6 +751,14 @@
   $("project-file").addEventListener("change",e=>{const file=e.target.files?.[0];e.target.value="";if(file)return loadProject(file);});
   $("save-project").addEventListener("click",saveProject);
   $("export-png").addEventListener("click",exportPNG);
+  $("export-tex").addEventListener("click",()=>{
+    if(!state.parts.length){showMessage("Die Schaltung enthält noch keine Bauteile.",true);return;}
+    try{
+      const project=P.make(projectName(),state.parts,state.wires);
+      download(new Blob([X.toTEX(project.parts,project.wires)],{type:"text/plain;charset=utf-8"}),P.filename(project.name,"tex"));
+      showMessage("TEX-Download gestartet");
+    }catch(error){showMessage("TEX-Export fehlgeschlagen: "+error.message,true);}
+  });
   $("project-name").addEventListener("input",renderProjectStatus);
   $("project-name").addEventListener("change",()=>{$("project-name").value=projectName();renderProjectStatus();});
   window.addEventListener("beforeunload",e=>{if(isDirty()||draft){e.preventDefault();e.returnValue="";}});

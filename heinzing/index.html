@@ -28,10 +28,11 @@
     <div class="file-actions" aria-label="Projektdateien">
       <button id="open-project" class="file-button" title="Schaltung aus .heinz-Datei laden"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v3M3 19h15l4-8H7Z"/></svg><span>Laden</span></button>
       <button id="save-project" class="file-button" title="Schaltung als .heinz-Datei speichern"><svg viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></svg><span>Speichern</span></button>
+      <button id="export-tex" class="file-button" title="Schaltung als LaTeX-Umgebung exportieren"><svg viewBox="0 0 24 24"><path d="M9 5H5v14h4M15 5h4v14h-4M13 8l-2 8"/></svg><span>TEX</span></button>
       <button id="export-png" class="file-button" title="Schaltung als transparentes PNG exportieren"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-5 4 3 3-5 5 7"/></svg><span>PNG</span></button>
     </div>
     <input id="project-file" type="file" accept=".heinz,.json,application/json" hidden>
-    <span class="version">0.95</span>
+    <span class="version">0.96.1</span>
   </header>
   <main class="app">
     <aside class="library" aria-label="Bauteilbibliothek">
@@ -68,13 +69,9 @@
         <div class="part-thumb" aria-hidden="true"></div>
         <span class="part-description"><strong>DHT11</strong><small>Mit / ohne Trägerplatine</small></span><span class="add-symbol" aria-hidden="true">+</span>
       </button>
-      <button class="part-card compact-part" id="add-ds" data-part="ds18b20-to92" draggable="true" aria-label="DS18B20 hinzufügen">
+      <button class="part-card compact-part" id="add-ds" data-part="ds18b20-probe" draggable="true" aria-label="DS18B20 hinzufügen">
         <div class="part-thumb" aria-hidden="true"></div>
-        <span class="part-description"><strong>DS18B20</strong><small>3 Pins · TO-92</small></span><span class="add-symbol" aria-hidden="true">+</span>
-      </button>
-      <button class="part-card compact-part" id="add-ds-probe" data-part="ds18b20-probe" draggable="true" aria-label="DS18B20 Edelstahlfühler hinzufügen">
-        <div class="part-thumb" aria-hidden="true"></div>
-        <span class="part-description"><strong>DS18B20 Fühler</strong><small>3 Adern · Edelstahl</small></span><span class="add-symbol" aria-hidden="true">+</span>
+        <span class="part-description"><strong>DS18B20</strong><small>Edelstahlfühler / TO-92</small></span><span class="add-symbol" aria-hidden="true">+</span>
       </button>
       <button class="part-card compact-part" id="add-ultrasonic" data-part="hc-sr04" draggable="true" aria-label="HC-SR04 Ultraschallsensor hinzufügen">
         <div class="part-thumb" aria-hidden="true"></div>
@@ -203,6 +200,13 @@
           <select id="dht11-variant" aria-label="DHT11-Bauform">
             <option value="dht11-3pin">Mit Trägerplatine (3 Pins)</option>
             <option value="dht11-4pin">Ohne Trägerplatine (4 Pins)</option>
+          </select>
+        </div>
+        <div id="ds18b20-details" hidden>
+          <div class="pins-heading"><h3>Bauform</h3></div>
+          <select id="ds18b20-variant" aria-label="DS18B20-Bauform">
+            <option value="ds18b20-probe">Edelstahlfühler</option>
+            <option value="ds18b20-to92">TO-92</option>
           </select>
         </div>
         <div id="oled-details" hidden>
