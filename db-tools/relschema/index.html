@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relationenschema – Modellierungswerkstatt (Version 3.9c)</title><style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relationenschema – Modellierungswerkstatt</title><style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20303f;background:#f8fafc;--navy:#213b50;--teal:#086c70;--light:#edf6f5;--border:#dce4ea;--muted:#697a88;--card-width:256px}
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid #118c90;outline-offset:3px}button[hidden],div[hidden]{display:none!important}.header{height:80px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--border);gap:20px;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff}.brand h1{font-size:21px;letter-spacing:-.7px;margin:0;font-weight:720}.brand p{font-size:13px;color:var(--muted);margin:2px 0 0}.head-actions{display:flex;gap:10px;align-items:center}.save-state{font-size:13px;color:#57716a;margin-right:12px;display:flex;align-items:center;gap:7px;white-space:nowrap}.save-state span{width:7px;height:7px;background:#3a9670;border-radius:50%}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 13px;border:1px solid #d6e0e6;border-radius:7px;color:var(--navy);font-size:14px;font-weight:600;background:white;white-space:nowrap;transition:background .15s,border-color .15s}.btn:hover:not(:disabled){background:#f0f5f7;border-color:#96aebc}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover{background:#07595d;border-color:#07595d}.btn.quiet{background:transparent;border-color:transparent}.btn.quiet:hover{border-color:var(--border);background:#f1f5f7}.btn svg{width:17px;height:17px}.plus{font-size:24px;line-height:20px;font-weight:400}.toolbar{background:white;padding:13px 28px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap}.separator{height:30px;width:1px;background:var(--border);margin:0 4px}.toolbar-label{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}.notation{font-weight:760;letter-spacing:.1px;font-size:15px}.tool-long{font-weight:500;font-size:13px;color:#597080}.tool.active{background:#dff1f0;border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 1px var(--teal)}.toolbar-end{margin-left:auto;display:flex;gap:6px}.icon-btn{width:40px;padding:8px}.workspace{display:flex;flex:1;min-height:0}.sidebar{width:248px;flex:0 0 248px;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--border);padding:24px 16px 16px;min-height:0}.side-heading{display:flex;align-items:center;justify-content:space-between;padding:0 8px 14px}.side-heading h2{font-size:15px;margin:0}.count{font-size:12px;background:#eef2f5;border-radius:7px;padding:3px 8px;color:#607080;font-weight:650}.relation-list{max-height:58%;overflow:auto;display:flex;flex-direction:column;gap:5px}.side-item{text-align:left;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;border-radius:7px;padding:10px 8px;width:100%;color:#34495b}.side-item:hover,.side-item.selected{background:#eef6f7;border-color:#d6e6e8}.side-item svg{width:18px;height:18px;flex-shrink:0;color:#658899}.side-item div{min-width:0;flex:1}.side-item strong{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-item small{font-size:12px;color:#738491;display:block;margin-top:3px}.side-edit{font-size:18px;color:#64788a;margin-left:auto;border:0;background:transparent;border-radius:5px;padding:2px 6px}.add-side{background:transparent;border:0;color:var(--teal);font-size:14px;font-weight:650;text-align:left;border-radius:6px;padding:12px 8px;align-self:stretch}.add-side:hover{background:#eef6f7}.side-bottom{margin-top:auto;padding:16px 6px 0;border-top:1px solid var(--border)}.legend h3{margin:0 0 12px;font-size:13px;color:#31495c}.legend dl{margin:0;display:grid;gap:9px}.legend dl div{display:flex;align-items:center;gap:10px}.legend dt{font-size:11px;width:27px;font-weight:760;background:#ecf0f3;border-radius:4px;padding:3px;text-align:center;color:#506376}.legend dd{margin:0;font-size:13px;color:#65798b}.legend-fk{display:flex;align-items:center;gap:9px;font-size:13px;color:#65798b;margin-top:15px}.fk-marker{display:inline-block;width:8px;height:8px;border:2px solid #288a91;border-radius:50%;margin:0 5px}
 .canvas-shell{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}.canvas-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#f8fafb;border-bottom:1px solid var(--border);flex-shrink:0}.canvas-bar h2{font-size:17px;margin:0 0 3px;letter-spacing:-.2px}.canvas-bar span{font-size:13px;color:var(--muted)}.canvas-scroll{flex:1;overflow:auto;position:relative;background:#edf2f5;min-height:0}.canvas{position:relative;min-width:100%;min-height:100%;background-image:radial-gradient(#bac7d0 0.9px,transparent 0.9px);background-size:20px 20px;transform-origin:top left}.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.edge-hit{pointer-events:stroke;cursor:pointer}.edge-path{fill:none;stroke:#66889a;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}.edge-tag{fill:#1e6170;font-size:13px;font-weight:780;paint-order:stroke;stroke:#edf2f5;stroke-width:5px;stroke-linejoin:round}.node{position:absolute;width:var(--card-width);background:#fff;border:1px solid #9cadb8;border-radius:9px;overflow:hidden;box-shadow:0 4px 12px #24364e12;z-index:2;user-select:none;touch-action:none}.node.selected{border-color:#0a7e83;box-shadow:0 0 0 2px #0a7e8333,0 6px 18px #20465422;z-index:3}.node.target{cursor:crosshair}.node.target:hover{border-color:#0a7e83;box-shadow:0 0 0 2px #0a7e8355}.node-head{height:45px;padding:0 12px;background:#27465b;color:white;display:flex;align-items:center;gap:8px;cursor:grab}.node-head:active{cursor:grabbing}.target .node-head{cursor:crosshair}.node-head strong{font-size:15px;font-weight:650;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex:1}.node-head svg{width:17px;height:17px;flex-shrink:0;color:#c4d6e1}.node-edit{border:0;color:#d9e7ee;background:transparent;font-size:20px;line-height:18px;padding:5px 6px;border-radius:5px}.node-edit:hover{background:#ffffff20}.node-fields{padding:4px 0}.field-row{min-height:35px;padding:6px 10px 6px 9px;display:flex;gap:7px;align-items:center;border-bottom:1px solid #eef2f5;position:relative}.field-row:last-child{border-bottom:0}.field-icon{width:17px;height:18px;display:grid;place-items:center;flex-shrink:0}.field-icon svg{width:17px;height:17px;color:#9e761f}.field-name{font-size:14px;color:#243646;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.field-row.key .field-name{font-weight:680}.flags{display:flex;gap:3px;flex-shrink:0}.flag{font-size:10px;line-height:16px;letter-spacing:.1px;font-weight:740;color:#586b7c;background:#eef2f5;padding:0 4px;border-radius:3px}.flag.pk{color:#8a671b;background:#fff1cd}.group-unique{padding:7px 10px;font-size:12px;background:#f2f7f8;border-top:1px solid #e3eaee;color:#526c7c}.empty-fields{font-size:13px;color:#8a99a3;padding:12px}.empty{position:absolute;left:45%;top:40%;transform:translate(-50%,-50%);text-align:center;min-width:270px;z-index:3}.empty-icon{font-size:36px;color:#668c99}.empty h2{font-size:19px;color:#2d485a}.empty p{color:#6b808d;font-size:14px;margin-bottom:20px}.canvas-footer{display:flex;align-items:center;gap:12px;min-height:54px;background:#fff;border-top:1px solid var(--border);padding:8px 16px;flex-shrink:0}.guide{display:flex;align-items:center;gap:8px;flex:1;font-size:13px;color:#67808b}.guide svg{height:20px;width:20px;flex-shrink:0;color:#6b95a1}.guide.active{color:#086c70;font-weight:660}.zoom{display:flex;align-items:center;border:1px solid var(--border);border-radius:7px;white-space:nowrap}.zoom button{border:0;background:#fff;color:#2f485a;min-height:30px;padding:5px 10px;font-size:14px}.zoom button:first-child{border-radius:7px 0 0 7px}.zoom button:last-child{border-radius:0 7px 7px 0}.zoom button:hover{background:#eef5f7}
@@ -89,12 +89,55 @@
 .sample-fk-button{display:inline-block;font:inherit;color:#08747b;border:0;background:transparent;padding:0 2px;border-radius:3px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8fbfc1;cursor:pointer;text-align:left}
 .sample-fk-button:hover{background:#dceeee;text-decoration-color:#08747b}
 .sample-fk-button:focus-visible{outline:2px solid #08747b;outline-offset:3px}
+/* Datentypen werden nur im optionalen Modellierungsmodus angezeigt. */
+.field-type{font-size:12px;color:#687b89;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;margin-right:3px}
+.dialog.editor.with-types{width:min(920px,calc(100vw - 28px))}
+.with-types .edit-table{min-width:730px}
+.with-types .edit-table th:first-child{width:29%}
+.with-types .type-heading{width:30%;text-align:left}
+.with-types .type-cell{text-align:left;vertical-align:middle}
+.type-control{display:flex;flex-direction:column;gap:6px;min-width:200px}
+.type-select,.type-param{font:inherit;font-size:13px;border:1px solid #cbd9e1;border-radius:6px;background:#fff;color:#20303f;padding:7px 8px;min-width:0}
+.type-select{width:100%}
+.type-select:focus-visible,.type-param:focus-visible{outline:2px solid #118c90;outline-offset:2px}
+.type-params{display:flex;gap:8px;align-items:flex-end}
+.type-param-label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#637789;flex:1;min-width:0;white-space:nowrap}
+.type-params .type-param{padding:5px 7px;width:100%;height:auto}
+.type-control :disabled{background:#edf1f3;color:#697c89;opacity:1;cursor:default}
+.type-hint{font-size:12px;line-height:1.5;color:#637789;margin:8px 0 0}
+.dialog.with-types .type-params .type-param{height:30px;padding:4px 7px;font-size:13px}
+.dialog.with-types .type-control :disabled{background:#edf1f3;color:#697c89}
+/* Eigenes Dropdown: geschlossen wie ein gewöhnliches Auswahlfeld; die Hilfe erscheint nur bei der Auswahl. */
+.type-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:33px;text-align:left;cursor:pointer}
+.type-trigger:disabled{cursor:default}
+.type-trigger-value{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-chevron{width:7px;height:7px;flex-shrink:0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 0}
+.type-trigger[aria-expanded=true]{border-color:#118c90;box-shadow:0 0 0 1px #118c90}
+.type-trigger[aria-expanded=true] .type-chevron{transform:rotate(225deg);margin:4px 3px 0 0}
+.type-popup{position:fixed;z-index:20;display:grid;grid-template-columns: minmax(140px, 36%) minmax(0,1fr);background:#fff;border:1px solid #cbd9e1;border-radius:8px;box-shadow:0 12px 35px #17324735;overflow:auto;overscroll-behavior:contain;color:#20303f;font-size:13px;text-align:left;line-height:1.5}
+.type-options{display:flex;flex-direction:column;padding:5px;min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
+.type-option{position:relative;padding:6px 26px 6px 10px;cursor:pointer;border-radius:5px;white-space:nowrap;min-height:31px;flex-shrink:0}
+.type-option.highlighted{background:#dff1f0;color:#086c70;font-weight:650}
+.type-option[aria-selected=true]::after{content:"✓";position:absolute;right:9px;color:#0b7779;font-weight:700}
+.type-help{min-height:0;padding:14px 16px;background:#f4f8f9;border-left:1px solid #e0e9ed;min-width:0;overflow-wrap:anywhere;overflow:auto}
+.type-help-title{display:block;color:#1b5360;font-size:14px;margin-bottom:8px}
+.type-help-text{margin:0;color:#324858;line-height:1.55}
+.type-help-example{margin:10px 0 0;padding-top:10px;border-top:1px solid #d5e5e7;font-variant-numeric:tabular-nums;font-size:12px;color:#315b65}
+.type-range{font-size:11px;line-height:1.35;color:#526b78;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+.type-range.invalid{color:#a34835}
+@media(max-width:440px){.type-popup{grid-template-columns:minmax(0,1fr)}.type-options{max-height:min(230px,43vh)}.type-help{padding:11px 13px;border-left:0;border-top:1px solid #e0e9ed}}
+/* Feldgenaue, rein visuelle Referenzhilfe in der Modellansicht. */
+.field-row.key-hover-related{background:#e8f4f3;box-shadow:inset 3px 0 #91c9c5}
+.field-row.key-hover-origin{background:#cfeae7;box-shadow:inset 3px 0 #0b8387}
+.field-row.key-hover-origin .field-name,.field-row.key-hover-related .field-name{color:#085a61}
+.edge-group.key-hover-link .edge-path{stroke:#087c83;stroke-width:2.6px}
+.edge-group.key-hover-link .edge-tag{fill:#087c83}
 
 </style></head>
 <body>
 <header class="header">
   <div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="12" height="14" rx="2"/><path d="M3 8h12m-9 4h6M15 12h5v9h-3"/><rect x="17" y="16" width="12" height="13" rx="2"/><path d="M17 21h12m-9 4h6"/></svg></div><div><h1>Relationenschema</h1><p>Modellierungswerkstatt</p></div></div>
-  <div class="head-actions"><button class="btn quiet" id="clearBtn">Neues Schema</button><button class="btn quiet" id="exampleBtn" title="Beispielmodell laden">Beispiel laden</button><span class="separator file-separator"></span><button class="btn" id="loadBtn" title="Eine .relschema-Datei öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 19V5h7l3 3h8v11z"/><path d="M3 19l4-8h14l-2 8"/></svg> Öffnen</button><button class="btn" id="saveBtn" title="Schema als .relschema-Datei speichern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M8 21v-8h8v8"/></svg> Speichern</button><button class="btn" id="texBtn" title="Relationenschema in LaTeX-Syntax exportieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 5H5v14h4M15 5h4v14h-4M13 8l-2 8"/></svg> TeX</button><button class="btn" id="exportBtn" title="Aktuelle Darstellungsform als PNG exportieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-6 5 5"/></svg> PNG</button><input type="file" id="loadInput" accept=".relschema,application/json" hidden></div>
+  <div class="head-actions"><button class="btn quiet" id="clearBtn">Neues Schema</button><button class="btn quiet" id="exampleBtn" title="Beispielmodell laden">Beispiel laden</button><span class="separator file-separator"></span><button class="btn" id="loadBtn" title="Eine .relschema- oder .erm-Datei öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 19V5h7l3 3h8v11z"/><path d="M3 19l4-8h14l-2 8"/></svg> Öffnen</button><button class="btn" id="saveBtn" title="Schema als .relschema-Datei speichern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M8 21v-8h8v8"/></svg> Speichern</button><button class="btn" id="texBtn" title="Relationenschema in LaTeX-Syntax exportieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 5H5v14h4M15 5h4v14h-4M13 8l-2 8"/></svg> TeX</button><button class="btn" id="exportBtn" title="Aktuelle Darstellungsform als PNG exportieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-6 5 5"/></svg> PNG</button><input type="file" id="loadInput" accept=".relschema,.erm,application/json" hidden></div>
 </header>
 <nav class="toolbar" aria-label="Modellierungswerkzeuge">
   <button class="btn primary" id="addBtn"><span class="plus">+</span> Relation anlegen</button>
@@ -104,7 +147,7 @@
   <button class="btn tool" data-mode="n:m"><span class="notation">n : m</span><span class="tool-long"> Viele zu viele</span></button>
   <button class="btn tool" data-mode="1:1"><span class="notation">1 : 1</span><span class="tool-long"> Eins zu eins</span></button>
   <span class="separator"></span>
-  <div class="toolbar-end"><button class="btn icon-btn" id="undoBtn" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg></button><button class="btn icon-btn" id="helpBtn" aria-label="Hilfe" title="Hilfe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.8c-1.6 1-1.8 1.7-1.8 3m0 2.5v1"/></svg></button></div>
+  <div class="toolbar-end"><button class="btn icon-btn" id="undoBtn" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg></button><button class="btn icon-btn tool" id="typeBtn" title="Datentypen-Modus" aria-label="Datentypen-Modus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></button><button class="btn icon-btn" id="helpBtn" aria-label="Hilfe" title="Hilfe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.8c-1.6 1-1.8 1.7-1.8 3m0 2.5v1"/></svg></button></div>
 </nav>
 <main class="workspace">
   <aside class="sidebar">
@@ -122,7 +165,7 @@
     <div class="canvas-footer"><div class="guide" id="guide" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>Relationen verschieben oder per Doppelklick bearbeiten.</span></div><button class="btn quiet" id="cancelMode" hidden>Abbrechen</button><label class="snap-control" id="snapControl"><input type="checkbox" id="snapGrid" checked> Rasterfang</label><div class="zoom" id="zoomControls"><button id="zoomOut" aria-label="Verkleinern">−</button><button id="zoomReset" aria-label="Zoom zurücksetzen"><span id="zoomValue">100%</span></button><button id="zoomIn" aria-label="Vergrößern">+</button></div></div>
   </section>
 </main>
-<dialog id="editor" class="dialog editor"><form id="editForm" method="dialog"><div class="dialog-head"><div><h2 id="editorTitle">Relation anlegen</h2><p>Name, Attribute und Constraints festlegen.</p></div><button class="close" type="button" id="closeEditor" aria-label="Schließen">×</button></div><div class="dialog-body"><label class="field-label" for="relName">Relationsname</label><input id="relName" required maxlength="70" placeholder="z. B. Kunde" autocomplete="off"><div class="attr-label">Attribute</div><div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Attributname</th><th title="Primary Key">PK</th><th title="Not Null">NN</th><th title="Unique">UQ</th><th title="Auto Increment">AI</th><th class="attribute-actions-heading">Reihenfolge</th></tr></thead><tbody id="editRows"></tbody></table></div><button type="button" class="add-side" id="attrAdd">＋ Attribut hinzufügen</button><ul class="edit-hints"><li><strong>PK (Primary Key):</strong> Mehrere PK-Checkboxen bilden gemeinsam einen zusammengesetzten Primärschlüssel.</li><li><strong>NN (Not Null):</strong> Das Attribut muss einen Wert enthalten.</li><li><strong>UQ (Unique):</strong> Jeder eingetragene Wert des Attributs darf nur einmal pro Tabelle vorkommen.</li><li><strong>AI (Auto Increment):</strong> Bei neuen Datensätzen wird automatisch eine fortlaufende Nummer vergeben.</li></ul><div id="editorError" class="error" hidden role="alert"></div></div><div class="dialog-foot"><button type="button" class="btn danger" id="deleteRelation">Relation löschen</button><div class="spacer"></div><button type="button" class="btn" id="cancelEditor">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div></form></dialog>
+<dialog id="editor" class="dialog editor"><form id="editForm" method="dialog"><div class="dialog-head"><div><h2 id="editorTitle">Relation anlegen</h2><p>Name, Attribute und Constraints festlegen.</p></div><button class="close" type="button" id="closeEditor" aria-label="Schließen">×</button></div><div class="dialog-body"><label class="field-label" for="relName">Relationsname</label><input id="relName" required maxlength="70" placeholder="z. B. Kunde" autocomplete="off"><div class="attr-label">Attribute</div><div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Attributname</th><th id="typeHeading" class="type-heading" hidden>Datentyp</th><th title="Primary Key">PK</th><th title="Not Null">NN</th><th title="Unique">UQ</th><th title="Auto Increment">AI</th><th class="attribute-actions-heading">Reihenfolge</th></tr></thead><tbody id="editRows"></tbody></table></div><button type="button" class="add-side" id="attrAdd">＋ Attribut hinzufügen</button><ul class="edit-hints"><li><strong>PK (Primary Key):</strong> Mehrere PK-Checkboxen bilden gemeinsam einen zusammengesetzten Primärschlüssel.</li><li><strong>NN (Not Null):</strong> Das Attribut muss einen Wert enthalten.</li><li><strong>UQ (Unique):</strong> Jeder eingetragene Wert des Attributs darf nur einmal pro Tabelle vorkommen.</li><li><strong>AI (Auto Increment):</strong> Bei neuen Datensätzen wird automatisch eine fortlaufende Nummer vergeben.</li></ul><p class="type-hint" id="typeHint" hidden>Fremdschlüssel übernehmen ihren Datentyp vom referenzierten Primärschlüssel.</p><div id="editorError" class="error" hidden role="alert"></div></div><div class="dialog-foot"><button type="button" class="btn danger" id="deleteRelation">Relation löschen</button><div class="spacer"></div><button type="button" class="btn" id="cancelEditor">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div></form></dialog>
 <dialog class="dialog small" id="notice"><div class="dialog-head"><h2 id="noticeTitle">Hinweis</h2><button class="close" id="closeNotice" aria-label="Schließen">×</button></div><div class="dialog-body" id="noticeText"></div><div class="dialog-foot"><div class="spacer"></div><button class="btn primary" id="noticeOk">Verstanden</button></div></dialog>
 <dialog class="dialog small" id="confirmDialog"><div class="dialog-head"><h2 id="confirmTitle"></h2></div><div class="dialog-body" id="confirmText"></div><div class="dialog-foot"><div class="spacer"></div><button class="btn" id="confirmCancel">Abbrechen</button><button class="btn primary" id="confirmOk">Bestätigen</button></div></dialog>
 <dialog id="saveDialog" class="dialog small"><form id="saveForm"><div class="dialog-head"><h2>Schema speichern</h2><button class="close" type="button" id="saveClose" aria-label="Schließen">×</button></div><div class="dialog-body"><label class="field-label" for="fileName">Dateiname</label><div class="filename-input"><input id="fileName" value="Relationenschema" required maxlength="100"><span>.relschema</span></div></div><div class="dialog-foot"><div class="spacer"></div><button type="button" class="btn" id="saveCancel">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div></form></dialog>
@@ -145,6 +188,170 @@ function example(){
 const blank=()=>({relations:[],links:[]});
 let model=blank(), mode=null, first=null, selection=new Set(), zoom=1, draft=null, editingId=null, history=[], confirmAction=null, toastTimer=null;
 let view="modell", snapGrid=true, currentFileName="Relationenschema", dirty=false;
+let datatypeMode=false;
+let keyHoverId=null,keyHoverRelated=new Set();
+// Optionale Datentypen: kanonische SQL-Schreibweise, kein impliziter Standardtyp.
+const dataTypeChoices=["INT","INT UNSIGNED","DECIMAL","DOUBLE","CHAR","VARCHAR","DATE","TIME","DATETIME","BOOLEAN"];
+function typeParts(value){
+  if(!value)return {base:"",args:[]};
+  const match=/^([A-Z ]+)(?:\(([^()]*)\))?$/.exec(value);
+  return match?{base:match[1],args:match[2]===undefined?[]:match[2].split(",")}:{base:"",args:[]};
+}
+function validDataType(value){
+  if(typeof value!=="string")return false;
+  const {base,args}=typeParts(value);
+  if(!dataTypeChoices.includes(base))return false;
+  if(base==="CHAR"||base==="VARCHAR")return args.length===1&&/^\d+$/.test(args[0])&&+args[0]>=1&&+args[0]<=(base==="CHAR"?255:65535);
+  if(base==="DECIMAL")return args.length===2&&args.every(x=>/^\d+$/.test(x))&&+args[0]>=1&&+args[0]<=65&&+args[1]<=30&&+args[1]<=+args[0];
+  return args.length===0&&value===base;
+}
+function setAttributeType(a,value){if(value)a.dataType=value;else delete a.dataType;}
+function syncDataTypes(schema){
+  const attrs=new Map(schema.relations.flatMap(r=>r.attrs.map(a=>[a.id,a])));
+  const incoming=new Map(schema.links.flatMap(l=>l.pairs.map(p=>[p.to,p.from])));
+  const resolved=new Map();
+  for(const a of attrs.values()){
+    const path=[],seen=new Set();let id=a.id;
+    while(!resolved.has(id)&&incoming.has(id)&&!seen.has(id)){seen.add(id);path.push(id);id=incoming.get(id);}
+    let value;
+    if(resolved.has(id))value=resolved.get(id);
+    else if(seen.has(id)){
+      const types=new Set(path.slice(path.indexOf(id)).map(k=>attrs.get(k)?.dataType).filter(Boolean));
+      if(types.size>1)throw new Error("Zyklisch referenzierte Fremdschlüssel haben widersprüchliche Datentypen.");
+      value=types.values().next().value;
+    }else value=attrs.get(id)?.dataType;
+    resolved.set(id,value);for(const k of path)resolved.set(k,value);
+  }
+  for(const [id,value] of resolved)setAttributeType(attrs.get(id),value);
+}
+// Kurze, didaktische Erläuterungen zur Auswahl der Datentypen.
+const dataTypeHelp={
+  "":"Noch kein Datentyp festgelegt. Du kannst ihn später ergänzen.",
+  "INT":"Ganzzahl von −2.147.483.648 bis 2.147.483.647.",
+  "INT UNSIGNED":"Nicht negative Ganzzahl von 0 bis 4.294.967.295.",
+  "DECIMAL":"Exakte Dezimalzahl mit festgelegter Stellenzahl (insgesamt und nach dem Komma). Anders als DOUBLE besonders für Geldbeträge geeignet.",
+  "DOUBLE":"Näherungsweise gespeicherte Gleitkommazahl mit etwa 15 signifikanten Dezimalstellen und sehr großem Wertebereich (betragsmäßig bis ca. 1,8 · 10³⁰⁸). Geeignet für Messwerte.",
+  "CHAR":"Zeichenkette fester Länge. Kürzere Werte werden bei der Speicherung mit Leerzeichen aufgefüllt, die bei der Abfrage in der Regel nicht angezeigt werden.",
+  "VARCHAR":"Zeichenkette variabler Länge mit maximal n Zeichen. Kürzere Werte werden nicht mit Leerzeichen aufgefüllt.",
+  "DATE":"Datum ohne Uhrzeit.",
+  "TIME":"Uhrzeit oder Zeitdauer.",
+  "DATETIME":"Datum und Uhrzeit.",
+  "BOOLEAN":"Wahrheitswert (TRUE oder FALSE)."
+};
+// Zeichenketten statt Gleitkommaarithmetik: auch DECIMAL(65,30) bleibt exakt.
+function decimalRange(type){
+  if(!validDataType(type)||typeParts(type).base!=="DECIMAL")return null;
+  const [precision,scale]=typeParts(type).args.map(Number);
+  const whole=("9".repeat(precision-scale)||"0").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  const max=whole+(scale?","+"9".repeat(scale):"");
+  return "−"+max+" bis "+max;
+}
+const typeOptions=["",...dataTypeChoices];
+let activeTypeMenu=null,typePopup=null;
+function positionTypeMenu(){
+  if(!activeTypeMenu)return;
+  const {trigger}=activeTypeMenu,r=trigger.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,gap=5,margin=10;
+  const width=Math.min(520,vw-2*margin);
+  typePopup.style.width=width+"px";typePopup.style.maxHeight=Math.max(80,vh-2*margin)+"px";
+  const h=typePopup.getBoundingClientRect().height;
+  const below=vh-margin-r.bottom-gap,above=r.top-margin-gap;
+  const desired=below>=h||below>=above?r.bottom+gap:r.top-gap-h;
+  typePopup.style.left=Math.max(margin,Math.min(r.left,vw-margin-width))+"px";
+  typePopup.style.top=Math.max(margin,Math.min(desired,vh-margin-h))+"px";
+}
+function closeTypeMenu(refocus=false){
+  if(!activeTypeMenu)return;
+  const {trigger}=activeTypeMenu;activeTypeMenu=null;typePopup.hidden=true;
+  trigger.setAttribute("aria-expanded","false");trigger.removeAttribute("aria-activedescendant");trigger.removeAttribute("aria-controls");
+  if(refocus)trigger.focus();
+}
+function highlightTypeOption(index,scroll=false){
+  const menu=activeTypeMenu;if(!menu)return;
+  menu.index=(index+typeOptions.length)%typeOptions.length;
+  const choice=typeOptions[menu.index];
+  menu.options.forEach((op,i)=>op.classList.toggle("highlighted",i===menu.index));
+  menu.trigger.setAttribute("aria-activedescendant",menu.options[menu.index].id);
+  menu.helpTitle.textContent=choice||"Kein Datentyp";menu.helpText.textContent=dataTypeHelp[choice];
+  if(choice==="DECIMAL"){
+    const example=decimalRange(menu.attribute.dataType)?menu.attribute.dataType:"DECIMAL(8,2)";
+    menu.helpExample.textContent=example+": "+decimalRange(example);menu.helpExample.hidden=false;
+  }else{menu.helpExample.textContent="";menu.helpExample.hidden=true;}
+  if(scroll){
+    const option=menu.options[menu.index],listRect=menu.list.getBoundingClientRect(),opRect=option.getBoundingClientRect();
+    if(opRect.top<listRect.top)menu.list.scrollTop-=listRect.top-opRect.top;
+    else if(opRect.bottom>listRect.bottom)menu.list.scrollTop+=opRect.bottom-listRect.bottom;
+  }
+  positionTypeMenu();
+}
+function chooseTypeOption(index){
+  if(!activeTypeMenu)return;
+  const {apply}=activeTypeMenu;const choice=typeOptions[index];
+  closeTypeMenu(true);apply(choice);
+}
+function openTypeMenu(trigger,attribute,apply){
+  if(trigger.disabled)return;
+  closeTypeMenu();
+  if(!typePopup){typePopup=make("div","type-popup");typePopup.id="typePopup";$("editor").append(typePopup);}
+  typePopup.replaceChildren();typePopup.hidden=false;
+  const list=make("div","type-options");list.id="typeOptions";list.setAttribute("role","listbox");list.setAttribute("aria-label","Datentypen");
+  const help=make("div","type-help"),helpTitle=make("strong","type-help-title"),helpText=make("p","type-help-text"),helpExample=make("p","type-help-example");
+  help.setAttribute("role","status");help.setAttribute("aria-live","polite");help.append(helpTitle,helpText,helpExample);
+  const selected=typeParts(attribute.dataType).base;
+  const options=typeOptions.map((choice,i)=>{
+    const option=make("div","type-option",choice||"–");option.id="type-option-"+i;option.setAttribute("role","option");option.setAttribute("aria-selected",choice===selected);
+    option.onpointerenter=e=>{if(e?.pointerType!=="touch")highlightTypeOption(i);};
+    option.onmousedown=e=>e.preventDefault();option.onclick=()=>chooseTypeOption(i);list.append(option);return option;
+  });
+  typePopup.append(list,help);activeTypeMenu={trigger,attribute,apply,list,options,helpTitle,helpText,helpExample,index:0};
+  trigger.setAttribute("aria-expanded","true");trigger.setAttribute("aria-controls","typeOptions");highlightTypeOption(Math.max(0,typeOptions.indexOf(selected)),true);
+}
+function makeTypeControl(a,i,isFK){
+  const td=make("td","type-cell"),wrapper=make("div","type-control"),trigger=make("button","type-select type-trigger");
+  trigger.type="button";trigger.disabled=isFK;
+  const display=make("span","type-trigger-value",typeParts(a.dataType).base||"–"),chevron=make("span","type-chevron");
+  chevron.setAttribute("aria-hidden","true");trigger.append(display,chevron);
+  trigger.setAttribute("aria-label","Datentyp für Attribut "+(i+1)+": "+(typeParts(a.dataType).base||"nicht festgelegt"));
+  trigger.setAttribute("role","combobox");trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+  if(isFK){trigger.title="Wird vom referenzierten Primärschlüssel übernommen.";wrapper.title=trigger.title;}
+  const params=make("div","type-params"),range=make("div","type-range");
+  range.setAttribute("aria-live","polite");
+  function updateRange(){
+    const result=decimalRange(a.dataType);
+    range.hidden=typeParts(a.dataType).base!=="DECIMAL";
+    range.textContent=result?"Wertebereich: "+result:"Wertebereich: bitte gültige Stellenzahlen eingeben.";
+    range.classList.toggle("invalid",!result);
+  }
+  function renderParams(args){
+    params.replaceChildren();const base=typeParts(a.dataType).base;
+    const bounds=base==="DECIMAL"?[["Stellen insg.",1,65],["Nachkommastellen",0,30]]:base==="CHAR"||base==="VARCHAR"?[["Länge",1,base==="CHAR"?255:65535]]:[];
+    const inputs=[];
+    bounds.forEach(([label,min,max],j)=>{
+      const l=make("label","type-param-label",label),input=make("input","type-param");input.type="number";input.min=String(min);input.max=String(max);input.step="1";input.value=args[j]??"";input.disabled=isFK;input.setAttribute("aria-label",label+" für Attribut "+(i+1));
+      input.oninput=()=>{setAttributeType(a,base+"("+inputs.map(x=>x.value).join(",")+")");updateRange();};inputs.push(input);l.append(input);params.append(l);
+    });
+    params.hidden=!bounds.length;updateRange();
+  }
+  function apply(base){
+    if(base===typeParts(a.dataType).base)return;
+    const args=base==="DECIMAL"?["8","2"]:base==="CHAR"?["1"]:base==="VARCHAR"?["50"]:[];
+    setAttributeType(a,base+(args.length?"("+args.join(",")+")":""));
+    display.textContent=base||"–";trigger.setAttribute("aria-label","Datentyp für Attribut "+(i+1)+": "+(base||"nicht festgelegt"));renderParams(args);
+  }
+  trigger.onclick=()=>{if(isFK)return;if(activeTypeMenu?.trigger===trigger)closeTypeMenu();else openTypeMenu(trigger,a,apply);};
+  trigger.onkeydown=e=>{
+    if(isFK)return;const open=activeTypeMenu?.trigger===trigger;
+    if(e.key==="Tab"){if(open)closeTypeMenu();return;}
+    if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();closeTypeMenu(true);return;}
+    if(!["ArrowDown","ArrowUp","Home","End","Enter"," "].includes(e.key))return;
+    e.preventDefault();e.stopPropagation();
+    if(!open){openTypeMenu(trigger,a,apply);if(e.key==="Home")highlightTypeOption(0,true);if(e.key==="End")highlightTypeOption(typeOptions.length-1,true);return;}
+    const idx=activeTypeMenu.index;
+    if(e.key==="Enter"||e.key===" ")chooseTypeOption(idx);
+    else highlightTypeOption(e.key==="Home"?0:e.key==="End"?typeOptions.length-1:idx+(e.key==="ArrowDown"?1:-1),true);
+  };
+  renderParams(typeParts(a.dataType).args);wrapper.append(trigger,params,range);td.append(wrapper);return td;
+}
+
 let showSamples=false,sampleData=null,sampleHighlight=null;
 let savedFingerprint=JSON.stringify({model,snapGrid});
 const rel=id=>model.relations.find(r=>r.id===id);
@@ -171,7 +378,7 @@ function updateGuide(){
   document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===mode);b.setAttribute("aria-pressed",b.dataset.mode===mode);});
   $("cancelMode").hidden=!mode;$("guide").classList.toggle("active",!!mode);
   const s=$("guide").querySelector("span");
-  if(view==="tabellen"&&showSamples)s.textContent=sampleHighlight?("Fremdschlüssel: "+(rel(sampleHighlight.link.to)?.name||"")+" → "+(rel(sampleHighlight.link.from)?.name||"")):"Beispieldaten · Klicke auf einen Fremdschlüsselwert, um den zugehörigen Datensatz zu markieren.";
+  if(view==="tabellen"&&showSamples)s.textContent=sampleHighlight?("Fremdschlüssel: "+(rel(sampleHighlight.link.to)?.name||"")+" → "+(rel(sampleHighlight.link.from)?.name||"")):((sampleData?.count<SAMPLE_COUNT?sampleData.count+" Beispieldatensätze (begrenzte Wertebereiche) · ":"Beispieldaten · ")+"Klicke auf einen Fremdschlüsselwert, um den zugehörigen Datensatz zu markieren.");
   else if(view!=="modell")s.textContent="Nur Ansicht · Änderungen sind in der Modellansicht möglich.";
   else if(!mode)s.textContent=selection.size>1?selection.size+" Relationen ausgewählt · Gemeinsam am Kopf einer Relation verschieben.":"Relationen verschieben, per Doppelklick bearbeiten oder mit einem Auswahlrahmen markieren.";
   else if(!first)s.textContent=mode==="n:m"?"n:m · Wähle die erste Relation.":mode==="1:n"?"1:n · Wähle die Relation auf der 1-Seite.":"1:1 · Wähle die Relation, deren Primärschlüssel referenziert wird.";
@@ -187,12 +394,13 @@ function resizeCanvas(){
 }
 function groups(r){return model.links.filter(l=>l.to===r.id&&l.kind==="1:1"&&l.pairs.length>1).map(l=>"UQ ("+l.pairs.map(p=>r.attrs.find(a=>a.id===p.to)?.name).filter(Boolean).join(", ")+")");}
 function nodeWidth(r){
-  return Math.ceil(Math.max(256,measure(r.name,15,650)+90,...r.attrs.map(a=>measure(a.name,14,a.pk?680:400)+48+["pk","nn","uq","ai"].filter(k=>a[k]).reduce((total,k)=>total+measure(k.toUpperCase(),10,740)+11,0)),...groups(r).map(t=>measure(t,12)+25)));
+  return Math.ceil(Math.max(256,measure(r.name,15,650)+90,...r.attrs.map(a=>measure(a.name,14,a.pk?680:400)+48+(datatypeMode?measure(a.dataType||"–",12,400)+12:0)+["pk","nn","uq","ai"].filter(k=>a[k]).reduce((total,k)=>total+measure(k.toUpperCase(),10,740)+11,0)),...groups(r).map(t=>measure(t,12)+25)));
 }
 function nodeHeight(r){return 45+8+Math.max(35,35*r.attrs.length)+groups(r).length*34+2;}
 function setView(v){view=v;mode=null;first=null;selection.clear();render();$("canvasScroll").scrollTo(0,0);}
 function updateViewControls(){
   const isModel=view==="modell";
+  $("typeBtn").classList.toggle("active",datatypeMode);$("typeBtn").setAttribute("aria-pressed",datatypeMode);$("typeBtn").disabled=!isModel;
   document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-pressed",b.dataset.view===view);});
   $("viewHeading").textContent=isModel?"Modellierungsfläche":view==="tabellen"?"Tabellenansicht":view==="menge"?"Mengenansicht":"SQL-Ansicht";
   $("canvas").hidden=!isModel;$("altView").hidden=isModel;
@@ -260,8 +468,30 @@ function renderAlternative(){
   }
   if(examples)paintSampleHighlight(false);
 }
+// Feldgenaue Hervorhebung: ausgehend vom berührten Attribut nur direkt referenzierte bzw. referenzierende Schlüssel.
+function paintKeyHoverEdges(){
+  for(const group of $("edges").children){
+    group.classList.toggle("key-hover-link",!!keyHoverId&&(group.getAttribute("data-field-from")===keyHoverId||group.getAttribute("data-field-to")===keyHoverId));
+  }
+}
+function clearKeyHover(){
+  if(!keyHoverId)return;
+  $("field-"+keyHoverId)?.classList.toggle("key-hover-origin",false);
+  for(const id of keyHoverRelated)$("field-"+id)?.classList.toggle("key-hover-related",false);
+  keyHoverId=null;keyHoverRelated.clear();paintKeyHoverEdges();
+}
+function hoverKeyField(id){
+  if(view!=="modell"||mode)return;
+  clearKeyHover();const related=new Set();
+  for(const l of model.links)for(const p of l.pairs){if(p.from===id)related.add(p.to);if(p.to===id)related.add(p.from);}
+  if(!related.size)return;
+  keyHoverId=id;keyHoverRelated=related;
+  $("field-"+id)?.classList.toggle("key-hover-origin",true);
+  for(const other of related)$("field-"+other)?.classList.toggle("key-hover-related",true);
+  paintKeyHoverEdges();
+}
 function render(){
-  const fk=allFK(), nodes=$("nodes"), list=$("relationList");nodes.replaceChildren();list.replaceChildren();
+  clearKeyHover();const fk=allFK(), nodes=$("nodes"), list=$("relationList");nodes.replaceChildren();list.replaceChildren();
   $("relationCount").textContent=model.relations.length;
   $("schemaCount").textContent=model.relations.length+" "+(model.relations.length===1?"Relation":"Relationen")+" · "+model.links.length+" "+(model.links.length===1?"Verbindung":"Verbindungen");
   updateViewControls();$("empty").hidden=!!model.relations.length;
@@ -281,7 +511,11 @@ function render(){
       if(a.pk){icon.innerHTML=keyIcon;icon.title=fk.has(a.id)?"Primär- und Fremdschlüssel":"Primärschlüssel";}else if(fk.has(a.id)){icon.append(make("span","fk-marker"));icon.title="Fremdschlüssel";}
       const name=make("span","field-name",a.name);name.title=a.name;const flags=make("span","flags");
       for(const k of ["pk","nn","uq","ai"])if(a[k])flags.append(make("span","flag "+k,k.toUpperCase()));
-      row.append(icon,name,flags);fields.append(row);
+      if(a.pk||fk.has(a.id)){
+        row.onpointerenter=e=>{if(e?.pointerType!=="touch")hoverKeyField(a.id);};
+        const leave=()=>{if(keyHoverId===a.id)clearKeyHover();};row.onpointerleave=leave;row.onpointercancel=leave;
+      }
+      row.append(icon,name);if(datatypeMode)row.append(make("span","field-type",a.dataType||"–"));row.append(flags);fields.append(row);
     }
     if(!r.attrs.length)fields.append(make("div","empty-fields","Keine Attribute"));
     card.append(fields);
@@ -333,7 +567,7 @@ function uniqueAttrName(target,source,base){
 }
 function createLink(source,target,kind,bridge){
   const pks=source.attrs.filter(a=>a.pk);
-  const pairs=pks.map(a=>{const b=attr(uniqueAttrName(target,source,a.name),{pk:bridge,uq:kind==="1:1"&&pks.length===1});target.attrs.push(b);return {from:a.id,to:b.id};});
+  const pairs=pks.map(a=>{const b=attr(uniqueAttrName(target,source,a.name),{pk:bridge,uq:kind==="1:1"&&pks.length===1});setAttributeType(b,a.dataType);target.attrs.push(b);return {from:a.id,to:b.id};});
   const link={id:uuid(),from:source.id,to:target.id,kind,pairs};model.links.push(link);return link;
 }
 function deletionPlan(links,deletingRelationId=null){
@@ -423,7 +657,7 @@ function drawEdges(){
   for(const r of edgeRoutes()){
     const {l,x1,x2,y1,y2,mid,sign1,sign2}=r;
     const path="M "+x1+" "+y1+" H "+mid+" V "+y2+" H "+x2;
-    const g=svg("g",{class:"edge-group","data-link-id":l.id});g.append(svg("path",{d:path,class:"edge-path"}));
+    const g=svg("g",{class:"edge-group","data-link-id":l.id,"data-field-from":r.pair.from,"data-field-to":r.pair.to});g.append(svg("path",{d:path,class:"edge-path"}));
     const hit=svg("path",{d:path,class:"edge-hit",stroke:"transparent","stroke-width":12,fill:"none"});
     hit.addEventListener("click",e=>{e.stopPropagation();if(!mode)requestLinkDeletion(l);});
     const toggle=active=>{for(const element of s.children)if(element.getAttribute("data-link-id")===l.id)element.classList.toggle("highlight",active);};
@@ -434,6 +668,7 @@ function drawEdges(){
     }
     s.append(g);
   }
+  paintKeyHoverEdges();
 }
 function beginDrag(e,r,card){
   if(mode||e.target.closest("button")||e.button!==0)return;
@@ -489,7 +724,9 @@ function suggestSpot(){
 }
 function openEditor(id=null){
   if(view!=="modell")return;
+  clearKeyHover();
   editingId=id;const r=rel(id);draft=r?clone(r):relation(suggestName("Neue Relation"),[attr("")],0,0);
+  $("typeHeading").hidden=!datatypeMode;$("typeHint").hidden=!datatypeMode;$("editor").classList.toggle("with-types",datatypeMode);
   $("editorTitle").textContent=r?"Relation bearbeiten":"Relation anlegen";$("relName").value=draft.name;$("deleteRelation").hidden=!r;$("editorError").hidden=true;renderEditRows();$("editor").showModal();$("relName").focus();$("relName").select();
 }
 function moveAttribute(i,direction){
@@ -497,9 +734,10 @@ function moveAttribute(i,direction){
   [draft.attrs[i],draft.attrs[j]]=[draft.attrs[j],draft.attrs[i]];
 }
 function renderEditRows(focusLast=false){
-  const body=$("editRows");body.replaceChildren();
+  closeTypeMenu();const body=$("editRows");body.replaceChildren();const fk=allFK();
   draft.attrs.forEach((a,i)=>{
     const row=make("tr");const nameCell=make("td");const input=make("input");input.type="text";input.value=a.name;input.placeholder="Attributname";input.maxLength=80;input.setAttribute("aria-label","Name des Attributs "+(i+1));input.oninput=()=>a.name=input.value;nameCell.append(input);row.append(nameCell);
+    if(datatypeMode)row.append(makeTypeControl(a,i,fk.has(a.id)));
     for(const k of ["pk","nn","uq","ai"]){const td=make("td");const cb=make("input");cb.type="checkbox";cb.checked=a[k];cb.setAttribute("aria-label",k.toUpperCase()+" für Attribut "+(i+1));cb.onchange=()=>a[k]=cb.checked;td.append(cb);row.append(td);}
     const td=make("td"),actions=make("div","attr-actions");
     for(const [direction,symbol,label] of [[-1,"↑","nach oben"],[1,"↓","nach unten"]]){
@@ -514,20 +752,23 @@ function renderEditRows(focusLast=false){
 function editorError(msg){$("editorError").textContent=msg;$("editorError").hidden=false;}
 $("attrAdd").onclick=()=>{draft.attrs.push(attr(""));renderEditRows(true);};
 $("editForm").onsubmit=e=>{
-  e.preventDefault();draft.name=$("relName").value.trim();draft.attrs.forEach(a=>a.name=a.name.trim());
+  e.preventDefault();closeTypeMenu();draft.name=$("relName").value.trim();draft.attrs.forEach(a=>a.name=a.name.trim());
   if(!draft.name)return editorError("Gib der Relation einen Namen.");
   if(model.relations.some(r=>r.id!==draft.id&&r.name.toLowerCase()===draft.name.toLowerCase()))return editorError("Dieser Relationsname ist bereits vorhanden.");
   if(draft.attrs.some(a=>!a.name))return editorError("Alle Attribute benötigen einen Namen.");
   if(new Set(draft.attrs.map(a=>a.name.toLowerCase())).size!==draft.attrs.length)return editorError("Attributnamen müssen innerhalb der Relation eindeutig sein.");
+  for(const a of draft.attrs){if(a.dataType&&!validDataType(a.dataType))return editorError("Ungültiger Datentyp bei „"+a.name+"“. Prüfe Länge bzw. Stellenzahl und Nachkommastellen.");}
   const old=rel(editingId);
   if(old){
     const ids=new Set(draft.attrs.map(a=>a.id)),pks=new Set(draft.attrs.filter(a=>a.pk).map(a=>a.id));
     if(model.links.some(l=>l.from===old.id&&(l.pairs.length!==pks.size||l.pairs.some(p=>!pks.has(p.from)))))return editorError("Der Primärschlüssel wird von einer anderen Relation referenziert. Entferne zuerst die zugehörige Verbindung.");
     if(model.links.some(l=>l.to===old.id&&l.pairs.some(p=>!ids.has(p.to))))return editorError("Ein zu löschendes Attribut ist ein Fremdschlüssel. Entferne zuerst seine Verbindung auf der Modellierungsfläche.");
   }
-  checkpoint();
-  if(old)model.relations[model.relations.indexOf(old)]=draft;
-  else{[draft.x,draft.y]=suggestSpot();model.relations.push(draft);}
+  const next=clone(model);
+  if(old)next.relations[model.relations.indexOf(old)]=draft;
+  else{[draft.x,draft.y]=suggestSpot();next.relations.push(draft);}
+  try{syncDataTypes(next);}catch(err){return editorError(err.message);}
+  checkpoint();model=next;
   selection=new Set([draft.id]);mode=null;first=null;$("editor").close();commitRender();document.getElementById("node-"+selection.values().next().value)?.scrollIntoView({block:"nearest",inline:"nearest"});toast(old?"Relation gespeichert.":"Relation angelegt.");
 };
 $("deleteRelation").onclick=()=>{
@@ -538,11 +779,18 @@ $("deleteRelation").onclick=()=>{
     checkpoint();executeDeletion(plan);model.relations=model.relations.filter(t=>t.id!==r.id);$("editor").close();selection.clear();mode=null;first=null;commitRender();toast("Relation gelöscht.");
   });
 };
-$("closeEditor").onclick=$("cancelEditor").onclick=()=>$("editor").close();
+$("closeEditor").onclick=$("cancelEditor").onclick=()=>{closeTypeMenu();$("editor").close();};
+$("editor").addEventListener("close",()=>closeTypeMenu());
+$("editor").addEventListener("cancel",e=>{if(activeTypeMenu){e.preventDefault();closeTypeMenu(true);}});
+document.addEventListener("pointerdown",e=>{if(activeTypeMenu&&!typePopup.contains(e.target)&&!activeTypeMenu.trigger.contains(e.target))closeTypeMenu();},true);
+document.addEventListener("focusin",e=>{if(activeTypeMenu&&!typePopup.contains(e.target)&&!activeTypeMenu.trigger.contains(e.target))closeTypeMenu();});
+document.addEventListener("scroll",e=>{if(activeTypeMenu&&!typePopup.contains(e.target))closeTypeMenu();},true);
+window.addEventListener("resize",()=>{if(activeTypeMenu)positionTypeMenu();});
 for(const id of ["addBtn","sideAdd","emptyAdd"])$(id).onclick=()=>openEditor();
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(mode===b.dataset.mode?null:b.dataset.mode));
 $("cancelMode").onclick=()=>setMode(null);
 $("undoBtn").onclick=undo;
+$("typeBtn").onclick=()=>{if(view!=="modell")return;datatypeMode=!datatypeMode;render();};
 function replaceModel(newModel, newSnap=snapGrid, fileName="Relationenschema",asSaved=false){
   checkpoint();model=newModel;snapGrid=newSnap;currentFileName=fileName;view="modell";mode=null;first=null;selection.clear();zoom=1;showSamples=false;sampleData=null;sampleHighlight=null;
   if(asSaved)markSaved();else save();render();$("canvasScroll").scrollTo(0,0);
@@ -550,7 +798,7 @@ function replaceModel(newModel, newSnap=snapGrid, fileName="Relationenschema",as
 function confirmReplace(title,message,callback){if(model.relations.length)confirm(title,message,callback);else callback();}
 $("clearBtn").onclick=()=>confirmReplace("Neues Schema beginnen?","Die aktuelle Modellierungsfläche wird geleert. Speichere dein Schema vorher, wenn du es behalten möchtest.",()=>replaceModel(blank(),snapGrid));
 $("exampleBtn").onclick=()=>confirmReplace("Beispiel laden?","Das aktuelle Schema wird durch das Beispiel mit kunde und rechnung ersetzt.",()=>replaceModel(example(),snapGrid));
-$("helpBtn").onclick=()=>notice("So funktioniert die Werkstatt","Lege Relationen an und markiere ihre Constraints. Ziehe die Kopfzeilen, um die Relationen zu verschieben. Mit Rasterfang richten sich die Kästen am Punktraster aus. Wähle 1:n, n:m oder 1:1 und klicke nacheinander auf die beteiligten Relationen. Für eine rekursive Beziehung klicke zweimal auf dieselbe Relation. Ziehe einen Rahmen über mehrere Relationen, um sie gemeinsam zu verschieben. Ein Doppelklick öffnet die Bearbeitung. Mit ↑ und ↓ kannst du Attribute umsortieren. Eine Verbindungslinie lässt sich zusammen mit dem zugehörigen Fremdschlüssel entfernen. Wechsle zwischen Modell, Tabellen, Mengen und SQL. Speichere das Schema vor dem Schließen als .relschema-Datei. Der PNG-Export enthält die aktuelle Darstellung, der TeX-Export das Schema in LaTeX-Syntax.");
+$("helpBtn").onclick=()=>notice("So funktioniert die Werkstatt","Lege Relationen an und markiere ihre Constraints. Mit dem Datenbank-Symbol kannst du bei Bedarf Datentypen ein- oder ausblenden. Festgelegte Typen bleiben dabei erhalten; Fremdschlüssel übernehmen den Typ ihres Primärschlüssels. Ziehe die Kopfzeilen, um die Relationen zu verschieben. Mit Rasterfang richten sich die Kästen am Punktraster aus. Wähle 1:n, n:m oder 1:1 und klicke nacheinander auf die beteiligten Relationen. Für eine rekursive Beziehung klicke zweimal auf dieselbe Relation. Ziehe einen Rahmen über mehrere Relationen, um sie gemeinsam zu verschieben. Ein Doppelklick öffnet die Bearbeitung. Mit ↑ und ↓ kannst du Attribute umsortieren. Beim Überfahren eines verknüpften Schlüsselattributs mit der Maus werden die direkt zusammengehörigen Schlüsselattribute und Verbindungslinien hervorgehoben. Eine Verbindungslinie lässt sich zusammen mit dem zugehörigen Fremdschlüssel entfernen. Wechsle zwischen Modell, Tabellen, Mengen und SQL. Über Öffnen kannst du auch .erm-Dateien des ERM-Tools laden; dabei werden nur Entitätstypen, Attribute und Primärschlüssel übernommen. Speichere das Schema vor dem Schließen als .relschema-Datei. Der PNG-Export enthält die aktuelle Darstellung, der TeX-Export das Schema in LaTeX-Syntax.");
 $("arrangeBtn").onclick=()=>{
   if(!model.relations.length||view!=="modell")return;
   checkpoint();const available=Math.max(320,$("canvasScroll").clientWidth/zoom-40);let x=40,y=60,maxH=0;
@@ -566,6 +814,7 @@ function setZoom(v){zoom=Math.min(1.6,Math.max(.5,Math.round(v*10)/10));resizeCa
 $("zoomOut").onclick=()=>setZoom(zoom-.1);$("zoomIn").onclick=()=>setZoom(zoom+.1);$("zoomReset").onclick=()=>setZoom(1);
 $("canvas").onpointerdown=beginMarquee;
 window.addEventListener("resize",()=>{resizeCanvas();drawEdges();});
+window.addEventListener("blur",clearKeyHover);
 document.addEventListener("keydown",e=>{
   if(document.querySelector("dialog[open]"))return;
   if(e.key==="Escape")setMode(null);
@@ -599,7 +848,9 @@ function parseSchema(raw){
       if(!a)throw new Error("Ein Attribut ist ungültig.");
       const aid=identifier(a.id),aname=name(a.name);if(attrNames.has(aname.toLowerCase()))throw new Error("Doppelte Attributnamen in einer Relation.");attrNames.add(aname.toLowerCase());
       if(["pk","nn","uq","ai"].some(k=>typeof a[k]!=="boolean"))throw new Error("Ein Constraint ist ungültig.");
-      return {id:aid,name:aname,pk:a.pk,nn:a.nn,uq:a.uq,ai:a.ai};
+      const field={id:aid,name:aname,pk:a.pk,nn:a.nn,uq:a.uq,ai:a.ai};
+      if(a.dataType!==undefined){if(!validDataType(a.dataType))throw new Error("Ungültiger Datentyp bei „"+aname+"“.");field.dataType=a.dataType;}
+      return field;
     });
     const rr={id,name:rname,attrs,x:r.x,y:r.y};relationMap.set(id,rr);return rr;
   });
@@ -615,8 +866,73 @@ function parseSchema(raw){
     });
     return {id,from:source.id,to:target.id,kind:l.kind,pairs};
   });
+  syncDataTypes({relations,links});
   return {model:{relations,links},snapGrid:typeof payload.settings?.snapGrid==="boolean"?payload.settings.snapGrid:true};
 }
+// ERM-Tool (Chen-Notation, Version 2): nur Entitätstypen mit direkt verbundenen Attributen.
+function parseERM(raw,useSnap=snapGrid){
+  const payload=JSON.parse(raw);
+  if(!payload||payload.format!=="ERM-Tool"||payload.version!==2)throw new Error("Die Datei hat kein unterstütztes .erm-Format (ERM-Tool, Version 2).");
+  if(!Array.isArray(payload.nodes)||!Array.isArray(payload.edges)||payload.nodes.length>65000||payload.edges.length>100000)throw new Error("Das ER-Modell ist unvollständig oder zu umfangreich.");
+  const nodes=new Map(),entities=[];
+  for(const node of payload.nodes){
+    if(!node||typeof node.id!=="string"||!node.id||node.id.length>150||nodes.has(node.id)||typeof node.type!=="string")throw new Error("Ein Knoten im ER-Modell hat eine ungültige oder doppelte ID.");
+    nodes.set(node.id,node);
+    if(node.type==="entity")entities.push(node);
+  }
+  if(!entities.length)throw new Error("Das ER-Modell enthält keine Entitätstypen.");
+  if(entities.length>200)throw new Error("Das ER-Modell enthält zu viele Entitätstypen (maximal 200).");
+  const attached=new Map(entities.map(e=>[e.id,new Set()]));
+  for(const edge of payload.edges){
+    if(!edge||!nodes.has(edge.a)||!nodes.has(edge.b))throw new Error("Eine Verbindung im ER-Modell verweist auf einen fehlenden Knoten.");
+    const a=nodes.get(edge.a),b=nodes.get(edge.b);
+    if(a.type==="entity"&&b.type==="attribute")attached.get(a.id).add(b.id);
+    if(b.type==="entity"&&a.type==="attribute")attached.get(b.id).add(a.id);
+    // Beziehungen, Kardinalitäten, Beziehungsattribute und unverbundene Attribute bleiben unberücksichtigt.
+  }
+  const order=new Map(payload.nodes.map((n,i)=>[n.id,i])),entityNames=new Set();
+  const readName=(n,kind)=>{
+    if(typeof n.label!=="string"||!n.label.trim()||n.label.length>1000)throw new Error(kind+" im ER-Modell benötigt einen gültigen Namen.");
+    return n.label.trim();
+  };
+  const relations=entities.map(e=>{
+    const name=readName(e,"Ein Entitätstyp");
+    if(entityNames.has(name.toLowerCase()))throw new Error("Der Entitätstypname „"+name+"“ ist mehrfach vorhanden. Relationsnamen müssen eindeutig sein.");
+    entityNames.add(name.toLowerCase());
+    if(!Number.isFinite(e.x)||!Number.isFinite(e.y)||Math.abs(e.x)>1000000||Math.abs(e.y)>1000000)throw new Error("Der Entitätstyp „"+name+"“ hat ungültige Positionskoordinaten.");
+    const ids=[...attached.get(e.id)];if(ids.length>300)throw new Error("Der Entitätstyp „"+name+"“ enthält zu viele Attribute (maximal 300).");
+    // Schlüssel zuerst; ansonsten bleibt die Reihenfolge der Attributknoten erhalten.
+    ids.sort((a,b)=>Number(nodes.get(b).key===true)-Number(nodes.get(a).key===true)||order.get(a)-order.get(b));
+    const names=new Set(),attrs=ids.map(id=>{
+      const n=nodes.get(id),aname=readName(n,"Ein Attribut");
+      if(names.has(aname.toLowerCase()))throw new Error("Der Entitätstyp „"+name+"“ enthält das Attribut „"+aname+"“ mehrfach. Attributnamen müssen innerhalb der Relation eindeutig sein.");
+      names.add(aname.toLowerCase());return attr(aname,{pk:n.key===true});
+    });
+    return relation(name,attrs,e.x,e.y);
+  });
+  layoutERMRelations(relations,useSnap);
+  return {model:{relations,links:[]},snapGrid:useSnap};
+}
+function layoutERMRelations(relations,useSnap){
+  const minX=Math.min(...relations.map(r=>r.x)),minY=Math.min(...relations.map(r=>r.y));
+  const span=Math.max(1,...relations.map(r=>Math.max(r.x-minX,r.y-minY))),scale=Math.min(1,20000/span);
+  const round=v=>useSnap?Math.round(v/20)*20:Math.round(v),up=v=>useSnap?Math.ceil(v/20)*20:Math.ceil(v);
+  const candidates=relations.map(r=>({r,x:round(60+(r.x-minX)*scale),y:round(60+(r.y-minY)*scale),w:nodeWidth(r),h:nodeHeight(r)}));
+  const placed=[],gap=32;
+  for(const c of [...candidates].sort((a,b)=>a.y-b.y||a.x-b.x)){
+    let x=c.x,y=c.y;
+    for(;;){
+      const collisions=placed.filter(p=>x<p.x+p.w+gap&&x+c.w+gap>p.x&&y<p.y+p.h+gap&&y+c.h+gap>p.y);
+      if(!collisions.length)break;
+      const rx=up(Math.max(...collisions.map(p=>p.x+p.w+gap))),by=up(Math.max(...collisions.map(p=>p.y+p.h+gap)));
+      // Nur so weit verschieben wie nötig, um Überlappungen der größeren Relationskästen zu vermeiden.
+      if(rx-x<=by-y)x=rx;else y=by;
+    }
+    if(x>100000||y>100000)throw new Error("Die räumliche Anordnung des ER-Modells ist zu groß. Ordne die Entitätstypen näher aneinander an.");
+    c.r.x=x;c.r.y=y;placed.push({x,y,w:c.w,h:c.h});
+  }
+}
+
 function downloadBlob(blob,filename){
   const url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
@@ -633,8 +949,12 @@ $("loadInput").onchange=async e=>{
   const file=e.target.files?.[0];if(!file)return;
   try{
     if(file.size>10*1024*1024)throw new Error("Die Datei ist größer als 10 MB.");
-    const loaded=parseSchema(await file.text());
-    confirmReplace("Schema laden?","Das geöffnete Modell ersetzt das aktuelle Schema.",()=>{replaceModel(loaded.model,loaded.snapGrid,safeFileName(file.name),true);toast("Schema geladen.");});
+    const raw=await file.text(),fromERM=/\.erm$/i.test(file.name),loaded=fromERM?parseERM(raw):parseSchema(raw);
+    const name=safeFileName(fromERM?file.name.replace(/\.erm$/i,""):file.name);
+    confirmReplace(fromERM?"ER-Modell öffnen?":"Schema laden?",fromERM?"Das aktuelle Schema wird ersetzt. Nur Entitätstypen, ihre Attribute und Primärschlüssel werden übernommen.":"Das geöffnete Modell ersetzt das aktuelle Schema.",()=>{
+      replaceModel(loaded.model,loaded.snapGrid,name,!fromERM);
+      toast(fromERM?loaded.model.relations.length+(loaded.model.relations.length===1?" Relation":" Relationen")+" aus dem ER-Modell übernommen – ohne Beziehungen.":"Schema geladen.");
+    });
   }catch(err){notice("Datei konnte nicht geladen werden",err instanceof SyntaxError?"Die Datei enthält keine gültigen Schemadaten.":err.message);}
 };
 window.addEventListener("beforeunload",e=>{if(dirty&&model.relations.length){e.preventDefault();e.returnValue="";}});
@@ -691,6 +1011,7 @@ function exportModel(){
       if(i<r.attrs.length-1)line(c,x+1,q.y+q.h,x+w-1,q.y+q.h,"#eef2f5");
       if(a.pk)drawKey(c,x+10,cy);else if(fk.has(a.id)){c.beginPath();c.arc(x+18,cy,3.5,0,Math.PI*2);c.strokeStyle="#288a91";c.lineWidth=2;c.stroke();}
       write(c,a.name,x+34,cy,14,a.pk?680:400);
+      const type=row.querySelector(".field-type");if(type){const tb=loc(type);write(c,type.textContent,tb.x,cy,12,400,"#687b89");}
       for(const flag of row.querySelectorAll(".flag")){
         const fb=loc(flag),pk=flag.classList.contains("pk");
         rr(c,fb.x,fb.y,fb.w,fb.h,3,pk?"#fff1cd":"#eef2f5");write(c,flag.textContent,fb.x+fb.w/2,fb.y+fb.h/2,10,740,pk?"#8a671b":"#586b7c","center");
@@ -789,7 +1110,7 @@ function relationsInSQLOrder(){
 }
 function sqlForRelation(r){
   const definitions=r.attrs.map(a=>{
-    let s=sqlIdentifier(a.name)+" /*datentyp*/";
+    let s=sqlIdentifier(a.name)+" "+(a.dataType||"/*datentyp*/");
     if(a.nn)s+=" NOT NULL";
     if(a.ai)s+=" AUTO_INCREMENT";
     if(a.uq)s+=" UNIQUE";
@@ -817,7 +1138,7 @@ function sqlTokens(text){
   }));
 }
 function renderSQL(el){
-  const note=make("p","sql-note","Datentyp-Platzhalter ergänzen, bevor die Anweisungen ausgeführt werden. AUTO_INCREMENT verwendet MySQL-Syntax.");
+  const note=make("p","sql-note",(model.relations.some(r=>r.attrs.some(a=>!a.dataType))?"Datentyp-Platzhalter ergänzen, bevor die Anweisungen ausgeführt werden. ":"")+"AUTO_INCREMENT und INT UNSIGNED verwenden MySQL-Syntax.");
   el.append(note);
   for(const r of relationsInSQLOrder()){
     const block=make("section","sql-block");block.id="alt-"+r.id;
@@ -843,22 +1164,28 @@ $("copySQL").onclick=async()=>{
   }
 };
 
-// Export in die benutzerdefinierte LaTeX-Umgebung, ohne zusätzliche Constraints.
+// Export in die benutzerdefinierte LaTeX-Umgebung, mit Datentypen nur im aktiven Modus.
 function texEscape(value){
   const chars={"\\":"\\textbackslash{}","{":"\\{","}":"\\}","%":"\\%","&":"\\&","#":"\\#","_":"\\_","$":"\\$","~":"\\textasciitilde{}","^":"\\textasciicircum{}"};
   return value.replace(/[\\{}%&#_$~^]/g,c=>chars[c]);
 }
 function texText(){
-  const fk=allFK(),chunks=[];
-  for(let i=0;i<model.relations.length;i+=4){
-    const relations=model.relations.slice(i,i+4),lines=["\\begin{relationschemata}["+relations.length+"]"];
+  const fk=allFK(),chunks=[],size=datatypeMode?3:4,env=datatypeMode?"relationschema":"relationschema*";
+  for(let i=0;i<model.relations.length;i+=size){
+    const relations=model.relations.slice(i,i+size),lines=["\\begin{relationschemata}["+relations.length+"]"];
     for(const r of relations){
-      lines.push("    \\begin{relationschema*}{"+texEscape(r.name)+"}");
+      lines.push("    \\begin{"+env+"}{"+texEscape(r.name)+"}");
       for(const a of r.attrs){
         const command=a.pk?(fk.has(a.id)?"relpfk":"relpk"):(fk.has(a.id)?"relfk":"relattr");
-        lines.push("        \\"+command+"{"+texEscape(a.name)+"}");
+        let line="        \\"+command+"{"+texEscape(a.name)+"}";
+        if(datatypeMode){
+          line+="{"+texEscape(a.dataType||"???")+"}";
+          const constraints=["nn","uq","ai"].filter(k=>a[k]).map(k=>k.toUpperCase());
+          if(constraints.length)line+="["+constraints.join(",")+"]";
+        }
+        lines.push(line);
       }
-      lines.push("    \\end{relationschema*}");
+      lines.push("    \\end{"+env+"}");
     }
     lines.push("\\end{relationschemata}");chunks.push(lines.join("\n"));
   }
@@ -1086,21 +1413,99 @@ function makeSampleJunctions(schema,count,rng){
   }
   return {attrs,byId,constraints,roots:solved.roots,fixed:solved.fixed,mappings:solved.mappings};
 }
+// Explizite Typen haben Vorrang vor den Namensheuristiken. Werte bleiben reine Anzeige-Daten.
+function typedSampleValue(type,kind,rng,row,serial,fallback=false){
+  const {base,args}=typeParts(type),num=(a,b)=>sampleInt(rng,a,b);
+  switch(base){
+    case "INT":case "INT UNSIGNED":{
+      if(fallback)return String(10000+serial);
+      if(["id","quantity","age","year","postal"].includes(kind))return sampleValue(kind,rng,row,serial);
+      return String(num(1,999));
+    }
+    case "DOUBLE":return fallback?String(serial)+",5":sampleValue(kind==="price"?"price":"decimal",rng,row,serial);
+    case "DECIMAL":{
+      const p=+args[0],s=+args[1],whole=p-s;
+      const integer=whole?String(num(0,10**Math.min(whole,3)-1)):"0";
+      const fraction=Array.from({length:s},()=>String(num(0,9))).join("");
+      return integer+(s?","+fraction:"");
+    }
+    case "CHAR":case "VARCHAR":{
+      const n=+args[0];
+      if(fallback){const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";return Array.from({length:Math.min(n,8)},()=>alphabet[num(0,alphabet.length-1)]).join("");}
+      return [...sampleValue(kind,rng,row,serial)].slice(0,n).join("");
+    }
+    case "BOOLEAN":return rng()<.5?"true":"false";
+    case "DATE":return fallback?sampleDate(rng,kind==="birthday"?"birthday":"date",serial):sampleDate(rng,kind==="birthday"?"birthday":"date");
+    case "TIME":return fallback?sampleFallback("time",rng,serial):sampleValue("time",rng,row,serial);
+    case "DATETIME":return fallback?sampleDate(rng,"datetime",serial):sampleDate(rng,"datetime");
+    default:return sampleValue(kind,rng,row,serial);
+  }
+}
+function validTypedSample(type,value){
+  const {base,args}=typeParts(type);
+  switch(base){
+    case "INT":case "INT UNSIGNED":return /^-?\d+$/.test(value)&&Number(value)>=(base==="INT UNSIGNED"?0:-2147483648)&&Number(value)<=(base==="INT UNSIGNED"?4294967295:2147483647);
+    case "DOUBLE":return /^-?\d+(?:,\d+)?$/.test(value)&&Number.isFinite(Number(value.replace(",",".")));
+    case "DECIMAL":{
+      if(!/^-?\d+(?:,\d+)?$/.test(value))return false;
+      const [whole,fraction=""]=value.replace(/^-/,"").split(",");return whole.replace(/^0+/,"").length<=+args[0]-+args[1]&&fraction.length<=+args[1];
+    }
+    case "CHAR":case "VARCHAR":return [...value].length<=+args[0];
+    case "BOOLEAN":return value==="true"||value==="false";
+    case "DATE":return /^\d{2}\.\d{2}\.\d{4}$/.test(value);
+    case "TIME":return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+    case "DATETIME":return /^\d{2}\.\d{2}\.\d{4} (?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+    default:return true;
+  }
+}
 function generateSampleData(schema,rng=Math.random,count=SAMPLE_COUNT){
+  const typed=schema.relations.some(r=>r.attrs.some(a=>a.dataType));
+  if(!typed)return generateSampleAttempt(schema,rng,count);
+  for(const r of schema.relations)for(const a of r.attrs){
+    if(a.ai&&a.dataType&&!['INT','INT UNSIGNED'].includes(a.dataType))throw new Error("Auto Increment benötigt bei „"+r.name+"."+a.name+"“ einen ganzzahligen Datentyp.");
+  }
+  if(schema.relations.reduce((n,r)=>n+r.attrs.length,0)*count>SAMPLE_CELL_LIMIT)throw new Error("Das Schema ist zu umfangreich für die Beispieldaten-Ansicht (maximal "+SAMPLE_CELL_LIMIT+" Zellen).");
+  // Eine einzelne boolesche Schlüsselspalte kann höchstens zwei verschiedene Werte enthalten.
+  for(const r of schema.relations){const pk=r.attrs.filter(a=>a.pk);for(const a of r.attrs)if(a.dataType==="BOOLEAN"&&(a.uq||pk.length===1&&a.pk))count=Math.min(count,2);}
+  // Kleine Wertebereiche (z. B. BOOLEAN + UQ) erlauben unter Umständen weniger als fünf Zeilen.
+  for(let n=count;n>=1;n--)for(let attempt=0;attempt<12;attempt++){
+    const result=generateSampleAttempt(schema,rng,n,true);if(result)return result;
+  }
+  throw new Error("Für diese Datentypen und Schlüsselbedingungen konnten keine passenden Beispieldaten erzeugt werden.");
+}
+
+function generateSampleAttempt(schema,rng,count,typed=false){
   const plan=makeSampleJunctions(schema,count,rng),{attrs,roots,fixed}=plan;
-  const info=new Map();
+  const info=new Map(),singleton=new Set(plan.constraints.filter(g=>g.length===1).map(g=>g[0]));
   for(const meta of attrs)for(let i=0;i<count;i++){
     const root=roots[meta.base+i];
     let entry=info.get(root);
     const relevant=meta.a.pk||meta.a.uq||meta.a.ai||meta.fk||meta.source;
     const priority=(meta.a.ai?100:0)+(meta.a.pk&&!meta.fk?20:meta.a.pk?10:0)+(!meta.fk?5:0)+(meta.kind!=="generic"?2:0);
-    if(!entry){entry={meta,row:i,relevant,priority};info.set(root,entry);}
+    if(!entry){entry={meta,row:i,relevant,priority,uniqueIds:new Set()};info.set(root,entry);}
     else{entry.relevant ||= relevant;if(priority>entry.priority){entry.meta=meta;entry.row=i;entry.priority=priority;}}
+    if(singleton.has(meta.a.id))entry.uniqueIds.add(meta.a.id);
   }
   const values=new Map(fixed),usedKeys=new Set(fixed.values());let serial=1000;
+  const usedByField=new Map();
+  const localOK=(entry,value)=>[...entry.uniqueIds].every(id=>!usedByField.get(id)?.has(value));
+  const remember=(entry,value)=>{for(const id of entry.uniqueIds){if(!usedByField.has(id))usedByField.set(id,new Set());usedByField.get(id).add(value);}};
+  for(const [root,value] of fixed)remember(info.get(root),value);
   // Schlüsselbezogene Werte reservieren; alle Verweise auf dieselbe Wurzel erhalten exakt diesen Wert.
   for(const [root,entry] of info){
     if(values.has(root)||!entry.relevant)continue;
+    const type=entry.meta.a.dataType;
+    if(type){
+      let value,localCandidate;
+      for(let i=0;i<100;i++){
+        const candidate=typedSampleValue(type,entry.meta.kind,rng,entry.row,++serial,i>=35);
+        if(!localOK(entry,candidate))continue;
+        localCandidate=candidate;if(!usedKeys.has(candidate)){value=candidate;break;}
+        if(type==="BOOLEAN"&&i>8)break;
+      }
+      value??=localCandidate;if(value===undefined)return null;
+      remember(entry,value);usedKeys.add(value);values.set(root,value);continue;
+    }
     let kind=entry.meta.kind;
     if(kind==="boolean")kind="generic"; // Namenstyp ist nur ein Hinweis, Constraints haben Vorrang.
     let value;
@@ -1112,13 +1517,13 @@ function generateSampleData(schema,rng=Math.random,count=SAMPLE_COUNT){
       const c=sampleFallback(kind,rng,++serial);if(!usedKeys.has(c))value=c;
     }
     while(value===undefined){const c="Wert "+(++serial);if(!usedKeys.has(c))value=c;}
-    usedKeys.add(value);values.set(root,value);
+    remember(entry,value);usedKeys.add(value);values.set(root,value);
   }
-  for(const [root,entry] of info)if(!values.has(root))values.set(root,sampleValue(entry.meta.kind,rng,entry.row,++serial));
+  for(const [root,entry] of info)if(!values.has(root))values.set(root,entry.meta.a.dataType?typedSampleValue(entry.meta.a.dataType,entry.meta.kind,rng,entry.row,++serial):sampleValue(entry.meta.kind,rng,entry.row,++serial));
   const rows=new Map(schema.relations.map(r=>[r.id,Array.from({length:count},()=>new Map())]));
   for(const meta of attrs)for(let i=0;i<count;i++)rows.get(meta.r.id)[i].set(meta.a.id,values.get(roots[meta.base+i]));
   const result={rows,mappings:plan.mappings,count,signature:sampleSignature(schema)};
-  if(!validateSampleData(schema,result))throw new Error("Die erzeugten Beispieldaten erfüllen nicht alle Bedingungen. Bitte erneut generieren.");
+  if(!validateSampleData(schema,result)){if(typed)return null;throw new Error("Die erzeugten Beispieldaten erfüllen nicht alle Bedingungen. Bitte erneut generieren.");}
   return result;
 }
 function validateSampleData(schema,data){
@@ -1130,6 +1535,7 @@ function validateSampleData(schema,data){
     for(const a of r.attrs){
       const values=list.map(row=>row.get(a.id));
       if(values.some(v=>v===undefined||v===null||v===""))return false;
+      if(a.dataType&&values.some(v=>!validTypedSample(a.dataType,v)))return false;
       if(a.uq&&new Set(values).size!==list.length)return false;
       if(a.ai&&values.some((v,i)=>v!==String(i+1)))return false;
     }
