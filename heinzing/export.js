@@ -80,25 +80,59 @@
     const D=window.CPSComponents,scale=.025,localScale=.02;
     const types=new Set(["esp32-dev-38","breadboard-30","resistor-220","resistor-4k7","led","push-button","dht11-3pin","ds18b20-to92","ds18b20-probe","lcd1602-i2c","oled128x32-i2c","neopixel"]);
     const selected=parts.filter(p=>types.has(p.type));
-    const prefixes=new Map(selected.map((p,i)=>[p.id,"p"+(i+1)]));
-    const origin=selected[0]||{x:0,y:0};
-    const out=["\\begin{schaltung}"],coords=[],draw=[],special=[],jumpers=[];
+    const byId=new Map(selected.map(p=>[p.id,p]));
+    // Eindeutige, TikZ-taugliche Präfixe aus den tatsächlichen Instanznamen.
+    const prefixes=new Map(),usedPrefixes=new Set();
+    function safePrefix(value,fallback){
+      return String(value??"").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
+        .replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss")
+        .normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+        .replace(/[^A-Za-z0-9-]+/g,"-").replace(/^-+|-+$/g,"")||fallback;
+    }
+    selected.forEach((p,i)=>{
+      const base=safePrefix(p.name,"p"+(i+1));let name=base,n=2;
+      while(usedPrefixes.has(name))name=base+"-"+n++;
+      usedPrefixes.add(name);prefixes.set(p.id,name);
+    });
+    const firstESP=selected.find(p=>p.type==="esp32-dev-38");
+    const origin=firstESP||selected[0]||{x:0,y:0};
+    const controllers=[],out=[],coords=new Map(),usedCoords=new Set(),draw=[],special=[],jumpers=[];
     const key=(partId,pinId)=>partId+":"+pinId;
     const refs=new Map();
     const fmt=n=>String(Number(n.toFixed(4)));
     const xy=pt=>"("+fmt(pt.x)+","+fmt(pt.y)+")";
-    const world=pt=>({x:(pt.x-origin.x)*scale,y:-(pt.y-origin.y)*scale});
     const angle=p=>(360-p.rotation)%360;
     const rot=(a,pt)=>{const r=a*Math.PI/180;return {x:Math.cos(r)*pt.x-Math.sin(r)*pt.y,y:Math.sin(r)*pt.x+Math.cos(r)*pt.y};};
+    // Der Makro-Ursprung (untere linke Ecke) des ersten ESP liegt bei (0,0),
+    // unabhängig von seiner Position oder Drehung im Editor.
+    const originOffset=firstESP?rot(angle(firstESP),{x:-1.6,y:-2.95}):{x:0,y:0};
+    const world=pt=>({x:(pt.x-origin.x)*scale-originOffset.x,y:-(pt.y-origin.y)*scale-originOffset.y});
     const local=(p,dx,dy)=>{const c=world(p),v=rot(angle(p),{x:dx,y:dy});return {x:c.x+v.x,y:c.y+v.y};};
     const free=(p,pin)=>local(p,pin.x*localScale,-pin.y*localScale);
     const line=(list,command,args,optional="")=>list.push("    \\"+command+args.map(a=>"{"+a+"}").join("")+optional);
     const scope=(list,options,fn)=>{list.push("    \\begin{scope}["+options+"]");fn();list.push("    \\end{scope}");};
+    // Position direkt an das Makro geben, falls keine Transformation nötig ist.
+    function placed(list,at,a,sy,fn){
+      const theta=(Number(fmt(a))+360)%360,stretch=Number(fmt(sy)),position=xy(at);
+      if(theta===0&&stretch===1){fn(position);return;}
+      const options=[];
+      if(position!=="(0,0)")options.push("shift={"+position+"}");
+      if(theta!==0)options.push("rotate="+theta);
+      if(stretch!==1)options.push("yscale="+stretch);
+      scope(list,options.join(","),()=>fn("(0,0)"));
+    }
+    function comment(list,p,named=false){
+      // Originalname nur innerhalb einer einzeiligen TeX-Kommentarzeile.
+      // Steuerzeichen und ^^-Sequenzen dürfen keine neue Eingabezeile erzeugen.
+      const name=String(p.name??prefixes.get(p.id)).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g," ").replace(/\^/g,"~");
+      if(!named||name!==prefixes.get(p.id))list.push("    % "+name);
+    }
+    const useName=name=>{usedCoords.add(name);return name;};
     const set=(p,id,name,pt,direct=false,isSpecial=false)=>refs.set(key(p.id,id),{name,pt,direct,isSpecial});
     const get=(p,id)=>refs.get(key(p.id,id));
     const declare=(p,pin,pt,isSpecial=false)=>{
       const name=prefixes.get(p.id)+"-"+pin.id;
-      coords.push("    \\coordinate ("+name+") at "+xy(pt)+";");
+      coords.set(name,"    \\coordinate ("+name+") at "+xy(pt)+";");
       set(p,pin.id,name,pt,false,isSpecial);
     };
     const contact=(p,pin,anchor,isSpecial=false)=>{
@@ -106,26 +140,26 @@
       if(r)set(p,pin.id,r.name,r.pt,true,isSpecial);
       return !!r;
     };
-    // Ausgangspunkt ist die logische Kontaktidentität. Das TeX-Breadboard
-    // ist horizontal und seine Buchstaben-/Zählrichtung ist gespiegelt.
-    // Äußere Spiegelung + Makro-Drehwinkel erhält alle Kontaktidentitäten;
-    // TikZ-Schrift bleibt durch das standardmäßige transform shape=false lesbar.
+    // Heinzing 90° entspricht 0° im horizontalen LaTeX-Makro.
+    // Keine Spiegelung: die Kontaktidentität, nicht die Zählrichtung, bleibt erhalten.
     for(const p of selected.filter(p=>p.type==="breadboard-30")){
       const name=prefixes.get(p.id),rails={LP:"TP",LM:"TM",RP:"BP",RM:"BM"};
       const ys={a:5.55,b:5.2,c:4.85,d:4.5,e:4.15,f:3.45,g:3.1,h:2.75,i:2.4,j:2.05,LP:6.8,LM:6.3,RP:1.15,RM:.65};
-      scope(out,"shift={"+xy(world(p))+"},rotate="+angle(p)+",xscale=-1",()=>{
-        line(out,"Breadboard",[name,"(-3.8,7.95)",D[p.type].rows],"[-90]");
-      });
+      const a=(90+angle(p))%360,c=world(p),off=rot(a,{x:7.95,y:3.8});
+      const at={x:c.x-off.x,y:c.y-off.y};
+      comment(out,p,true);
+      line(out,"Breadboard",[name,xy(at),D[p.type].rows],a?"["+a+"]":"");
       for(const pin of D[p.type].pins){
         const id=pin.kind==="rail"?rails[pin.rail]+pin.row:pin.row+pin.column;
-        const x=.45+.5*(pin.row-1),y=ys[pin.rail||pin.column];
-        set(p,pin.id,name+"-"+id,local(p,3.8-y,7.95-x),true);
+        const x=.45+.5*(pin.row-1),y=ys[pin.rail||pin.column],v=rot(a,{x,y});
+        set(p,pin.id,name+"-"+id,{x:at.x+v.x,y:at.y+v.y},true);
       }
     }
     const espAliases={SP:"SP",SN:"SN","3V3":"V3V3",V5:"V5",EN:"EN",GND:"GND",TXD:"TXD",RXD:"RXD",SD0:"SD0",SD1:"SD1",SD2:"SD2",SD3:"SD3",CLK:"CLK",CMD:"CMD"};
     for(const p of selected.filter(p=>p.type==="esp32-dev-38")){
       const name=prefixes.get(p.id);
-      scope(out,"shift={"+xy(world(p))+"},rotate="+angle(p),()=>line(out,"ESPBoard",[name,"(-1.6,-2.95)"]));
+      comment(controllers,p,true);
+      placed(controllers,local(p,-1.6,-2.95),angle(p),1,at=>line(controllers,"ESPBoard",[name,at]));
       for(const pin of D[p.type].pins){
         const suffix=pin.label==="GND"?(pin.side==="left"?"GNDL":pin.id==="R01"?"GNDRone":"GNDRtwo"):
           /^G\d+$/.test(pin.label)?"GPIO"+pin.label.slice(1):espAliases[pin.label];
@@ -147,7 +181,9 @@
           c={x:first.pt.x-offset.x,y:first.pt.y-offset.y};
         }
       }
-      scope(out,"shift={"+xy(c)+"},rotate="+fmt(a)+",yscale="+fmt(sy),()=>line(out,"BBLCD",[name,"(-3.6,-1.55)","",""],"[off]"));
+      const delta=rot(a,{x:-3.6,y:-1.55*sy});
+      comment(out,p,true);
+      placed(out,{x:c.x+delta.x,y:c.y+delta.y},a,sy,at=>line(out,"BBLCD",[name,at,"",""],"[off]"));
       pins.forEach((pin,i)=>{
         if(start&&contact(p,pin,{boardId:m.boardId,contactId:m.contacts[i].contactId}))return;
         const v=rot(a,{x:-4.02,y:(.81-.4*i)*sy});
@@ -176,7 +212,7 @@
       }
     }
     const resolved=e=>{
-      const p=selected.find(p=>p.id===e.partId);if(!p)return;
+      const p=byId.get(e.partId);if(!p)return;
       // Ring kann in älteren Dateien die Aliasnamen der Versorgungsanschlüsse besitzen.
       const id=D[p.type].canonicalPinId?D[p.type].canonicalPinId(p.properties,e.pinId):e.pinId;
       return get(p,id);
@@ -184,7 +220,7 @@
     const valid=wires.filter(w=>resolved(w.from)&&resolved(w.to));
     const consumed=new Set(),effective=new Map();
     const target=(p,id)=>{
-      const k=key(p.id,id),base=get(p,id);
+      const base=get(p,id);
       if(!base)return;
       if(!base.direct){
         const wire=valid.find(w=>!consumed.has(w.id)&&[w.from,w.to].some(e=>{
@@ -193,13 +229,14 @@
         }));
         if(wire){
           const other=resolved(resolved(wire.from)===base?wire.to:wire.from);
-          consumed.add(wire.id);effective.set(base,other);return other.name;
+          consumed.add(wire.id);effective.set(base,other);return useName(other.name);
         }
       }
-      return base.name;
+      return useName(base.name);
     };
     for(const p of selected){
-      const names=(...ids)=>ids.map(id=>get(p,id).name);
+      const names=(...ids)=>ids.map(id=>useName(get(p,id).name));
+      if(!["esp32-dev-38","breadboard-30","lcd1602-i2c"].includes(p.type))comment(isSpecial(p)?special:draw,p);
       switch(p.type){
         case "resistor-220":case "resistor-4k7":line(draw,"BBResistor",[...names("1","2"),D[p.type].resistanceOhms]);break;
         case "led":draw.push("    \\BBLED["+D.led.readProperties(p.properties).color+"]"+names("A","K").map(x=>"{"+x+"}").join(""));break;
@@ -209,12 +246,14 @@
         case "oled128x32-i2c":line(draw,"BBOLED",[...names("SDA","SCK","VCC","GND"),"",""],"[off]");break;
         case "ds18b20-probe":{
           const start=free(p,{x:0,y:-45}),split=free(p,{x:0,y:42});
-          special.push("    \\BBDSensor["+((270+angle(p))%360)+"]"+[xy(start),xy(split),target(p,"VCC"),target(p,"DQ"),target(p,"GND")].map(x=>"{"+x+"}").join(""));
+          const a=(270+angle(p))%360;
+          special.push("    \\BBDSensor"+(a?"["+a+"]":"")+[xy(start),xy(split),target(p,"VCC"),target(p,"DQ"),target(p,"GND")].map(x=>"{"+x+"}").join(""));
           break;
         }
         case "neopixel":{
           const ring=D.neopixel.readProperties(p.properties).variant==="ring";
-          scope(special,"shift={"+xy(world(p))+"},rotate="+angle(p),()=>line(special,ring?"BBNeoPixelRing":"BBNeoPixelStrip",[ring?"(0,0)":"(-3.325,-.67)",target(p,"VCC"),target(p,"DI"),target(p,"GND")]));
+          const at=ring?world(p):local(p,-3.325,-.67);
+          placed(special,at,angle(p),1,pos=>line(special,ring?"BBNeoPixelRing":"BBNeoPixelStrip",[pos,target(p,"VCC"),target(p,"DI"),target(p,"GND")]));
           break;
         }
       }
@@ -223,10 +262,13 @@
       if(consumed.has(w.id))continue;
       const a=resolved(w.from),b=resolved(w.to),from=(effective.get(a)||a).name,to=(effective.get(b)||b).name;
       if(from===to)continue;
+      useName(from);useName(to);
       // Das Arbeitsblatt-Layout wird nachbearbeitet: keine Editor-Knickpunkte exportieren.
       jumpers.push("    \\Jumper["+w.color+"]{"+from+"}{"+to+"}");
     }
-    return [...out,...coords,...draw,...special,...jumpers,"\\end{schaltung}",""].join("\n");
+    const declared=[...coords].filter(([name])=>usedCoords.has(name)).map(([,value])=>value);
+    const groups=[[...controllers,...out],declared,[...draw,...special],jumpers].filter(group=>group.length);
+    return ["\\begin{schaltung}",...groups.flatMap((group,i)=>i?["",...group]:group),"\\end{schaltung}",""].join("\n");
   }
   window.CPSExport=Object.freeze({contentBounds,buildSvg,toPNG,toTEX,nameLabel});
 })();
