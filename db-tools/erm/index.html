@@ -13,10 +13,27 @@ header{height:auto;min-height:64px;display:flex;align-items:center;gap:10px;padd
 .canvas-wrap{min-width:0;flex:1;position:relative;overflow:hidden;background:#fafbfc}#stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;outline:none}.empty{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted)}.empty h2{font-size:20px;font-weight:650;color:var(--ink);margin:12px 0 4px}.empty p{margin:0;max-width:330px}.empty svg{margin:auto;color:#8296ab;fill:none;stroke:currentColor;stroke-width:1.3}.empty[hidden]{display:none}
 .inspector{width:246px;flex-shrink:0;border-left:1px solid var(--line);background:var(--surface);padding:18px 16px;overflow:auto}.inspector h2{margin:0 0 18px;font-size:15px;font-weight:700}.inspector .muted{color:var(--muted);margin:0 0 14px;font-size:13px}.inspector label{display:block;font-weight:650;margin:15px 0 6px;font-size:12px}.inspector input[type=text],.inspector select{width:100%;border:1px solid #c9d2dd;padding:8px 10px;border-radius:6px;background:#fff;color:var(--ink)}.inspector .check-label{display:flex;align-items:center;gap:8px;font-size:13px;margin:16px 0}.inspector input[type=checkbox]{accent-color:var(--blue);height:17px;width:17px}.inspector .block{display:flex;width:100%;margin-top:19px}.type-tag{font-size:12px;color:var(--blue);font-weight:650;margin:0 0 10px}.field-hint{font-size:12px;color:var(--muted);margin:7px 0}
 footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;border-top:1px solid var(--line);padding:5px 14px;font-size:12px;color:var(--muted)}footer button{padding:3px 8px;min-height:28px}#zoom-value{min-width:44px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}#status{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.snap-toggle{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink);cursor:pointer;padding:3px 8px;border-right:1px solid var(--line);margin-right:2px}.snap-toggle input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
-.node{cursor:grab}.node:active{cursor:grabbing}.edge{cursor:pointer}.node text,.edge text{pointer-events:none}.node .shape{stroke:#243b53;stroke-width:1.7;fill:#fff}.node.selected .shape,.node.connecting .shape{stroke:#286fbd;stroke-width:2.5;fill:#edf5ff}.edge .visible{stroke:#364454;stroke-width:1.65;fill:none}.edge.selected .visible{stroke:#286fbd;stroke-width:2.65}.edge .hit{stroke:transparent;stroke-width:18;fill:none}.edge text{fill:#263448;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fafbfc;stroke-width:4px;stroke-linejoin:round}
+.node{cursor:grab}.node:active{cursor:grabbing}.edge{cursor:pointer}.node text,.edge text{pointer-events:none}.node .shape{stroke-width:1.7}.node.selected .shape,.node.connecting .shape{stroke:#286fbd;stroke-width:2.5;fill:var(--selected-fill,#edf5ff)}.edge .visible{stroke:#364454;stroke-width:1.65;fill:none}.edge.selected .visible{stroke:#286fbd;stroke-width:2.65}.edge .hit{stroke:transparent;stroke-width:18;fill:none}.edge text{fill:#263448;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fafbfc;stroke-width:4px;stroke-linejoin:round}
 #file-input{display:none}.dialog{width:min(440px,calc(100% - 35px));border:1px solid var(--line);border-radius:12px;padding:24px;color:var(--ink);box-shadow:0 12px 50px #192c4230}.dialog::backdrop{background:#15253855}.dialog h2{font-size:18px;margin:0 0 12px}.dialog p{margin:0 0 18px}.dialog menu{display:flex;justify-content:flex-end;gap:8px;margin:18px 0 0;padding:0}
 @media(max-width:850px){.inspector{width:202px;padding:14px 12px}.tools{width:125px;padding:12px 7px}.tools button{padding:8px 5px;font-size:12px}header{padding:8px 10px;gap:7px}header h1{font-size:18px}.sep{display:none}.top-actions button{font-size:12px}}
 @media(max-width:600px){.workspace{flex-direction:column}.tools{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:5px 7px;flex-direction:row;gap:3px;overflow:auto}.tools button{width:auto;min-height:38px;flex-shrink:0;padding:6px 7px}.tools .group-label,.tools hr{display:none}.tools button .icon{width:16px}.inspector{width:auto;max-height:160px;padding:10px 12px;border-left:0;border-top:1px solid var(--line)}.inspector h2{display:none}.inspector .type-tag{display:none}.inspector label{margin:4px 0 4px}.inspector .check-label{margin:7px 0}.inspector .block{margin-top:7px;width:auto}.inspector .muted{margin:0}.inspector .field-hint{display:none}header .brand{width:100%}.top-actions{gap:4px}.top-actions button{padding:5px 6px;min-height:32px}.top-actions .icon{width:14px}.top-actions button[aria-label="Rückgängig"],.top-actions button[aria-label="Wiederholen"]{padding:6px 8px}.grow{display:none}footer{padding:4px 8px;gap:5px}#fit{display:none}}
+
+.check-model{position:absolute;right:16px;bottom:16px;z-index:1;box-shadow:0 2px 9px #17283a17}
+.validation-panel{position:absolute;right:16px;bottom:62px;z-index:2;width:310px;max-width:calc(100% - 32px);max-height:min(65%,430px);display:flex;flex-direction:column;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px;box-shadow:0 6px 24px #17283a25}.validation-panel .muted{color:var(--muted);font-size:13px;margin:0}
+.validation-panel[hidden]{display:none}
+.validation-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-shrink:0}
+.validation-header h2{margin:0;font-size:15px;display:block}
+.validation-close{width:26px;min-height:26px;padding:2px;font-size:18px;line-height:1;color:var(--muted);border-color:transparent}
+.validation-summary{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:13px;font-weight:700;flex-shrink:0}
+.validation-summary.error{color:#a12727}.validation-summary.success{color:#197344}.validation-summary.neutral{color:var(--muted)}
+.validation-list{display:flex;flex-direction:column;gap:7px;min-height:0;flex:1 1 auto;overflow:auto;padding:2px 3px 3px 2px;margin:0 -3px 0 -2px;scrollbar-width:thin}
+.validation-issue{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;gap:4px;padding:10px 9px;width:100%;border:1px solid #e8d2d2;border-left:3px solid #b43e3e;border-radius:6px;overflow-wrap:anywhere;line-height:1.35;flex-shrink:0}
+.validation-issue .issue-title{font-size:12px;color:#992b2b;font-weight:700}.validation-issue .issue-detail{font-size:12px;font-weight:400;color:var(--ink)}.validation-issue.active{background:#fff1f0;border-color:#c95353;border-left-color:#b43e3e}.validation-issue:hover:not(:disabled){background:#fff5f5}
+.node.validation-error .shape{stroke:#b43e3e;stroke-width:3;fill:#fff0ee}.edge.validation-error .visible{stroke:#b43e3e;stroke-width:3.2}.edge.validation-error text{fill:#a12727}
+@media(max-width:600px){.check-model{right:10px;bottom:10px;min-height:34px;padding:6px 9px;font-size:12px}.validation-panel{right:10px;bottom:52px;max-width:calc(100% - 20px);max-height:65%;padding:11px}.validation-header{margin-bottom:8px}}
+.color-mode .tools button[data-tool="entity"] .icon rect{fill:#EBD8DD;stroke:#853C50}
+.color-mode .tools button[data-tool="relation"] .icon path{fill:#DDECE1;stroke:#527D60}
+@media(max-width:600px){footer .snap-toggle{padding:3px 4px;gap:4px;margin-right:0}footer .snap-toggle input{width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -43,9 +60,9 @@ footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;b
   <span class="group-label">Werkzeuge</span>
   <button data-tool="select" class="active" aria-pressed="true" title="Auswählen oder Auswahlrahmen ziehen (V)"><svg class="icon" viewBox="0 0 24 24"><path d="m5 3 15 11-7 1-3 6Z"/></svg>Auswählen</button>
   <button data-tool="entity" aria-pressed="false" title="Entitätstyp (E)"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/></svg>Entitätstyp</button>
-  <button data-tool="relation" aria-pressed="false" title="Beziehung (B)"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 22 12 12 21 2 12Z"/></svg>Beziehung</button>
-  <button data-tool="attribute" aria-pressed="false" title="Attribut (A)"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>Attribut</button>
-  <button data-tool="key" aria-pressed="false" title="Schlüsselattribut (S)"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="M7 14h10"/></svg>Schlüssel</button>
+  <button data-tool="relation" aria-pressed="false" title="Beziehung frei platzieren oder zwei Entitätstypen anklicken (B)"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 22 12 12 21 2 12Z"/></svg>Beziehung</button>
+  <button data-tool="attribute" aria-pressed="false" title="Attribut frei platzieren oder Entitätstyp/Beziehung anklicken (A)"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>Attribut</button>
+  <button data-tool="key" aria-pressed="false" title="Schlüsselattribut frei platzieren oder Entitätstyp/Beziehung anklicken (S)"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="M7 14h10"/></svg>Schlüssel</button>
   <button data-tool="connect" aria-pressed="false" title="Verbinden (L)"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>Verbinden</button>
   <hr>
   <button data-tool="pan" aria-pressed="false" title="Zeichenfläche verschieben (H)"><svg class="icon" viewBox="0 0 24 24"><path d="M8 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-4a2 2 0 0 1 4 0v9a6 6 0 0 1-6 6h-1c-2 0-4-1-5-3l-5-6a2 2 0 0 1 3-3Z"/></svg>Verschieben</button>
@@ -60,20 +77,26 @@ footer{display:flex;align-items:center;gap:9px;min-height:42px;background:#fff;b
    <svg width="98" height="61" viewBox="0 0 98 61"><rect x="2" y="34" width="32" height="22"/><path d="M34 45h11m20 0h12M55 32l14 13-14 13-14-13Z"/><ellipse cx="18" cy="13" rx="17" ry="10"/><path d="M18 23v11"/><rect x="77" y="34" width="19" height="22"/></svg>
    <h2>Dein ER-Modell</h2><p>Wähle ein Zeichenelement links und klicke auf die Zeichenfläche.</p>
   </div>
+  <button id="check-model" class="primary check-model" type="button" title="Notationsprüfung starten" aria-controls="validation-panel" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Modell prüfen</button>
+  <section id="validation-panel" class="validation-panel" hidden aria-label="Modellprüfung"></section>
  </main>
- <aside class="inspector" aria-label="Eigenschaften"><h2>Eigenschaften</h2><div id="properties"></div></aside>
+ <aside class="inspector" id="inspector" aria-label="Eigenschaften"><h2 id="properties-heading">Eigenschaften</h2><div id="properties"></div></aside>
 </div>
-<footer><span id="status" role="status">Bereit</span><label class="snap-toggle" title="Elemente am Punktraster ausrichten"><input id="snap-grid" type="checkbox" checked>Rasterfang</label><button id="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zoom-value">100 %</span><button id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button><button id="fit" title="Gesamtes Modell anzeigen">Einpassen</button></footer>
+<footer><span id="status" role="status">Bereit</span><label class="snap-toggle" title="Elemente am Punktraster ausrichten"><input id="snap-grid" type="checkbox" checked>Rasterfang</label><label class="snap-toggle" title="Entitätstypen und Beziehungen farbig darstellen"><input id="color-mode" type="checkbox">Farbmodus</label><button id="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zoom-value">100 %</span><button id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button><button id="fit" title="Gesamtes Modell anzeigen">Einpassen</button></footer>
 <dialog id="confirm-dialog" class="dialog"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><menu><button value="cancel">Abbrechen</button><button class="primary" value="ok" id="confirm-ok">OK</button></menu></form></dialog>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), NS="http://www.w3.org/2000/svg";
-const stage=$("#stage"), world=$("#world"), nodesLayer=$("#nodes"), edgesLayer=$("#edges"), props=$("#properties"), marquee=$("#marquee");
+const stage=$("#stage"), world=$("#world"), nodesLayer=$("#nodes"), edgesLayer=$("#edges"), props=$("#properties"), marquee=$("#marquee"), validationPanel=$("#validation-panel");
 const types={entity:"Entitätstyp",relation:"Beziehung",attribute:"Attribut"};
 const GRID=20, TEX_UNIT=80;
-let snapEnabled=true;
+let snapEnabled=true,colorMode=false;
+const palette={entity:{fill:"#EBD8DD",stroke:"#853C50"},relation:{fill:"#DDECE1",stroke:"#527D60"}};
+const plainPaint={fill:"#fff",stroke:"#243b53"};
+function nodePaint(n){return colorMode&&palette[n.type]?palette[n.type]:plainPaint}
 const snapCoordinate=v=>Math.round(v/GRID)*GRID||0;
 const defaults={entity:"Entitätstyp",relation:"Beziehung",attribute:"Attribut"};
+let validation=null, validationButtons=[],recentRecursiveOwner=null;
 let model={nodes:[],edges:[]}, selection=null, tool="select", connectFrom=null, undoStack=[],redoStack=[], drag=null, camera={x:0,y:0,k:1}, savedState="", pendingName=false;
 const snapshot=()=>JSON.stringify(model);
 const id=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -86,6 +109,136 @@ function getNode(i){return model.nodes.find(n=>n.id===i)}
 function getEdge(i){return model.edges.find(e=>e.id===i)}
 function allowsCardinality(a,b){return (a?.type==="entity"&&b?.type==="relation")||(a?.type==="relation"&&b?.type==="entity")}
 function supportsCardinality(e){return allowsCardinality(getNode(e.a),getNode(e.b))}
+function attributeOwner(a,b){return a?.type==="attribute"&&(b?.type==="entity"||b?.type==="relation")}
+function allowsConnection(a,b){return allowsCardinality(a,b)||attributeOwner(a,b)||attributeOwner(b,a)}
+const normalizeName=label=>String(label??"").trim().normalize("NFC").toLocaleLowerCase("de-DE");
+const displayName=n=>n?.label?.trim()? "„"+n.label.trim()+"“" : "(ohne Beschriftung)";
+function validateNotation(data){
+ const issues=[],nodesById=new Map(data.nodes.map(n=>[n.id,n])),adj=new Map(data.nodes.map(n=>[n.id,[]]));
+ const unique=ids=>[...new Set(ids)];
+ const report=(code,title,detail,nodeIds=[],edgeIds=[],focus=null)=>issues.push({code,title,detail,nodeIds:unique(nodeIds),edgeIds:unique(edgeIds),focus:focus||(edgeIds.length?{kind:"edge",id:edgeIds[0]}:nodeIds.length?{kind:"node",id:nodeIds[0]}:null)});
+ for(const e of data.edges){
+  const a=nodesById.get(e.a),b=nodesById.get(e.b);
+  if(a&&b){adj.get(a.id).push({edge:e,node:b});if(a.id!==b.id)adj.get(b.id).push({edge:e,node:a})}
+  if(!allowsConnection(a,b)){
+   const describe=n=>n?(n.key&&n.type==="attribute"?"Schlüsselattribut":types[n.type])+" "+displayName(n):"fehlendes Element";
+   report("invalid-connection","Verbindung nicht erlaubt",describe(a)+" und "+describe(b)+" dürfen nicht direkt miteinander verbunden werden.",[],[e.id]);
+  }
+ }
+ for(const n of data.nodes)if(!normalizeName(n.label))report("empty-label","Beschriftung fehlt","Dieses Element hat noch keine Beschriftung.",[n.id]);
+ const entityNames=new Map();
+ for(const n of data.nodes.filter(n=>n.type==="entity")){
+  const name=normalizeName(n.label);if(!name)continue;
+  if(!entityNames.has(name))entityNames.set(name,[]);entityNames.get(name).push(n);
+ }
+ for(const list of entityNames.values())if(list.length>1)report("duplicate-entity","Entitätstypname mehrfach vergeben","Der Name "+displayName(list[0])+" wurde für "+list.length+" Entitätstypen verwendet. Jeder Entitätstyp benötigt einen eindeutigen Namen.",[...list.map(n=>n.id)]);
+ const attrsByOwner=new Map();
+ for(const n of data.nodes.filter(n=>n.type==="attribute")){
+  const links=(adj.get(n.id)||[]).filter(v=>attributeOwner(n,v.node));
+  if(!links.length)report("missing-owner","Attribut nicht verbunden","Das Attribut "+displayName(n)+" muss mit einem Entitätstyp oder einer Beziehung verbunden sein.",[n.id]);
+  else if(links.length>1)report("multiple-owners","Attribut mehrfach verbunden","Das Attribut "+displayName(n)+" besitzt "+links.length+" Verbindungen. Ein Attribut darf nur einem Entitätstyp oder einer Beziehung zugeordnet sein.",[n.id],links.map(v=>v.edge.id),{kind:"node",id:n.id});
+  const relLinks=links.filter(v=>v.node.type==="relation");
+  if(n.key&&relLinks.length)report("relationship-key","Schlüsselattribut falsch zugeordnet","Das Schlüsselattribut "+displayName(n)+" ist mit einer Beziehung verbunden. Schlüsselattribute gehören zu Entitätstypen.",[n.id,...relLinks.map(v=>v.node.id)],relLinks.map(v=>v.edge.id),{kind:"node",id:n.id});
+  const name=normalizeName(n.label);if(!name)continue;
+  for(const owner of unique(links.map(v=>v.node.id))){
+   if(!attrsByOwner.has(owner))attrsByOwner.set(owner,new Map());
+   const names=attrsByOwner.get(owner);if(!names.has(name))names.set(name,[]);names.get(name).push(n);
+  }
+ }
+ for(const [ownerId,names] of attrsByOwner)for(const list of names.values())if(list.length>1){
+  const owner=nodesById.get(ownerId);
+  report("duplicate-attribute","Attributname mehrfach vergeben","Der Attributname "+displayName(list[0])+" kommt bei "+types[owner.type]+" "+displayName(owner)+" mehrfach vor.",list.map(n=>n.id));
+ }
+ const cardinalityPairs=new Set(["1:1","1:n","n:1","m:n","n:m"]);
+ for(const n of data.nodes.filter(n=>n.type==="relation")){
+  // Count participating roles (edges), not distinct entity types: recursive relations are binary too.
+  const ends=(adj.get(n.id)||[]).filter(v=>v.node.type==="entity");
+  if(ends.length!==2)report("relationship-degree","Beziehung falsch verbunden","Die Beziehung "+displayName(n)+" besitzt "+(ends.length===0?"keine Verbindung zu einem Entitätstyp":ends.length===1?"eine Verbindung zu einem Entitätstyp":ends.length+" Verbindungen zu Entitätstypen")+". Es müssen genau zwei sein.",[n.id],ends.map(v=>v.edge.id),{kind:"node",id:n.id});
+  for(const {edge,node} of ends)if(!["1","n","m"].includes(edge.cardinality))report("missing-cardinality","Kardinalität fehlt","An der Verbindung zwischen "+displayName(node)+" und "+displayName(n)+" fehlt die Kardinalität.",[],[edge.id]);
+  if(ends.length===2&&ends.every(v=>["1","n","m"].includes(v.edge.cardinality))){
+   const pair=ends.map(v=>v.edge.cardinality).join(":");
+   if(!cardinalityPairs.has(pair))report("invalid-cardinality-pair","Kardinalitäten passen nicht zur Notation","Die Beziehung "+displayName(n)+" verwendet die Kombination "+pair+". Erlaubt sind 1:1, 1:n und m:n sowie deren umgekehrte Anordnung.",[n.id],ends.map(v=>v.edge.id),{kind:"edge",id:ends[0].edge.id});
+   // The classroom notation permits attributes on a relationship diamond only for m:n / n:m.
+   // Defer this check if the relationship degree or cardinalities are not valid yet.
+   if(["1:1","1:n","n:1"].includes(pair)){
+    const relAttrs=(adj.get(n.id)||[]).filter(v=>v.node.type==="attribute");
+    const attrIds=unique(relAttrs.map(v=>v.node.id));
+    if(attrIds.length)report("relationship-attribute","Beziehungsattribut falsch zugeordnet","Die Beziehung "+displayName(n)+" besitzt "+(attrIds.length===1?"ein Attribut":attrIds.length+" Attribute")+". Beziehungsattribute sind nur bei m:n-Beziehungen erlaubt.",[n.id,...attrIds],relAttrs.map(v=>v.edge.id),{kind:"edge",id:relAttrs[0].edge.id});
+   }
+  }
+ }
+ return issues;
+}
+// Checking is explicit. Moving shapes does not invalidate a prior check; structural and label edits do.
+function notationSignature(){return JSON.stringify([model.nodes.map(n=>[n.id,n.type,n.label,!!n.key]),model.edges.map(e=>[e.id,e.a,e.b,e.cardinality])])}
+function activeValidationIssue(){return validation&&!validation.stale&&validation.active>=0?validation.issues[validation.active]:null}
+function updateValidationActive(){for(let i=0;i<validationButtons.length;i++){const active=validation?.active===i;validationButtons[i].classList.toggle("active",active);validationButtons[i].setAttribute("aria-pressed",String(active))}}
+function renderValidation(){
+ validationPanel.replaceChildren();validationButtons=[];validationPanel.hidden=!validation;
+ $("#check-model").setAttribute("aria-expanded",String(!!validation));
+ if(!validation)return;
+ const header=plain("div",{class:"validation-header"},validationPanel);
+ plain("h2",{text:"Modellprüfung"},header);
+ const close=plain("button",{class:"validation-close",type:"button","aria-label":"Modellprüfung schließen",title:"Modellprüfung schließen",text:"×"},header);
+ close.onclick=closeValidation;
+ if(validation.stale){
+  plain("p",{class:"validation-summary neutral",text:"Modell geändert"},validationPanel);
+  plain("p",{class:"muted",text:"Bitte erneut auf „Modell prüfen“ klicken."},validationPanel);
+  return;
+ }
+ if(!model.nodes.length){plain("p",{class:"muted",text:"Es ist noch kein ER-Modell vorhanden."},validationPanel);return}
+ if(!validation.issues.length){
+  plain("p",{class:"validation-summary success",text:"✓ Keine Notationsfehler erkannt."},validationPanel);
+  plain("p",{class:"muted",text:"Die fachliche Richtigkeit wurde nicht überprüft."},validationPanel);return;
+ }
+ const count=validation.issues.length;
+ plain("p",{class:"validation-summary error",text:count+" Notationsfehler"},validationPanel);
+ const list=plain("div",{class:"validation-list",role:"group","aria-label":"Gefundene Notationsfehler"},validationPanel);
+ validation.issues.forEach((issue,i)=>{
+  const button=plain("button",{class:"validation-issue",type:"button","aria-pressed":"false",title:"Fehler auf der Zeichenfläche markieren"},list);
+  plain("span",{class:"issue-title",text:issue.title},button);plain("span",{class:"issue-detail",text:issue.detail},button);
+  button.onclick=()=>focusValidationIssue(i);validationButtons.push(button);
+ });
+ updateValidationActive();
+}
+function syncValidation(){if(validation&&!validation.stale&&notationSignature()!==validation.signature){validation.stale=true;validation.active=-1;renderValidation()}}
+function runValidation(){
+ if(/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||""))document.activeElement.blur();
+ validation={signature:notationSignature(),issues:validateNotation(model),active:-1,stale:false};
+ renderValidation();setTool("select");
+ status(!model.nodes.length?"Noch kein ER-Modell vorhanden.":validation.issues.length?validation.issues.length+" Notationsfehler gefunden.":"Keine Notationsfehler erkannt.");
+}
+function closeValidation(){validation=null;renderValidation();render();$("#check-model").focus();status("Modellprüfung geschlossen.")}
+function showValidationIssue(issue){
+ const ids=new Set(issue.nodeIds),points=[];
+ for(const id of issue.edgeIds){const e=getEdge(id);if(!e)continue;ids.add(e.a);ids.add(e.b);const g=edgeGeometry(e);if(g)points.push(g.p1,g.p2,g.pa,g.pb,...g.extra)}
+ for(const id of ids){const n=getNode(id);if(n){const {w,h}=size(n);points.push({x:n.x-w/2,y:n.y-h/2},{x:n.x+w/2,y:n.y+h/2})}}
+ if(!points.length)return;
+ const x=Math.min(...points.map(p=>p.x)),y=Math.min(...points.map(p=>p.y)),w=Math.max(1,Math.max(...points.map(p=>p.x))-x),h=Math.max(1,Math.max(...points.map(p=>p.y))-y);
+ const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+ const pad=Math.min(26,r.width*.07,r.height*.07),screen={x:x*camera.k+camera.x,y:y*camera.k+camera.y,w:w*camera.k,h:h*camera.k};
+ const overlays=[validationPanel,$("#check-model")].map(el=>el.getBoundingClientRect()).filter(q=>q.width>0&&q.height>0).map(q=>({x:q.left-r.left,y:q.top-r.top,w:q.width,h:q.height}));
+ const intersects=(a,b)=>a.x+a.w>b.x-pad&&a.x<b.x+b.w+pad&&a.y+a.h>b.y-pad&&a.y<b.y+b.h+pad;
+ const inView=screen.x>=pad&&screen.y>=pad&&screen.x+screen.w<=r.width-pad&&screen.y+screen.h<=r.height-pad;
+ if(inView&&!overlays.some(o=>intersects(screen,o)))return;
+ // Prefer the visible space left of or above the panel, so the selected error stays readable.
+ const left=overlays.length?Math.max(0,Math.min(...overlays.map(o=>o.x))):r.width,top=overlays.length?Math.max(0,Math.min(...overlays.map(o=>o.y))):r.height;
+ const zones=[{x:pad,y:pad,w:left-2*pad,h:r.height-2*pad},{x:pad,y:pad,w:r.width-2*pad,h:top-2*pad}].filter(z=>z.w>20&&z.h>20);
+ if(!zones.length)zones.push({x:pad,y:pad,w:Math.max(1,r.width-2*pad),h:Math.max(1,r.height-2*pad)});
+ for(const z of zones)z.scale=Math.min(camera.k,z.w/w,z.h/h);
+ zones.sort((a,b)=>b.scale-a.scale||b.w*b.h-a.w*a.h);
+ const z=zones[0];camera.k=Math.max(.1,z.scale);
+ camera.x=z.x+(z.w-w*camera.k)/2-x*camera.k;camera.y=z.y+(z.h-h*camera.k)/2-y*camera.k;setCamera();
+}
+function focusValidationIssue(index){
+ if(!validation||validation.stale||!validation.issues[index])return;
+ if(/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||""))document.activeElement.blur();
+ if(tool!=="select")setTool("select");
+ const issue=validation.issues[index];validation.active=index;
+ selection=issue.focus?{...issue.focus}:null;
+ updateValidationActive();render();showValidationIssue(issue);
+ status("Markiert: "+issue.title);
+}
 function finishName(){if(pendingName)pendingName=false}
 function record(before){if(before===snapshot())return;undoStack.push(before);if(undoStack.length>100)undoStack.shift();redoStack=[];updateButtons()}
 function change(fn){finishName();const before=snapshot();fn();record(before);render()}
@@ -93,7 +246,7 @@ function restore(s){model=JSON.parse(s);selection=null;connectFrom=null;render()
 function undo(){finishName();if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());status("Rückgängig gemacht")}
 function redo(){finishName();if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());status("Wiederhergestellt")}
 function updateButtons(){$("#undo").disabled=!undoStack.length;$("#redo").disabled=!redoStack.length;$("#export-svg").disabled=!model.nodes.length;$("#export-tex").disabled=!model.nodes.length;$("#export-png").disabled=!model.nodes.length;$("#empty").hidden=!!model.nodes.length||!["select","pan"].includes(tool)}
-function setTool(t){finishName();tool=t;connectFrom=null;for(const b of $$("[data-tool]")){let a=b.dataset.tool===t;b.classList.toggle("active",a);b.setAttribute("aria-pressed",String(a))}stage.style.cursor=t==="pan"?"grab":t==="select"?"default":"crosshair";status(t==="connect"?"Erstes Element anklicken, danach das zweite.":t==="select"?"Element anklicken oder Auswahlrahmen auf einer freien Fläche ziehen.":t==="pan"?"Zeichenfläche ziehen.":"Auf die Zeichenfläche klicken, um das Element anzulegen.");render()}
+function setTool(t){finishName();tool=t;connectFrom=null;for(const b of $$("[data-tool]")){let a=b.dataset.tool===t;b.classList.toggle("active",a);b.setAttribute("aria-pressed",String(a))}stage.style.cursor=t==="pan"?"grab":t==="select"?"default":"crosshair";status(t==="connect"?"Erstes Element anklicken, danach das zweite.":t==="select"?"Element anklicken oder Auswahlrahmen auf einer freien Fläche ziehen.":t==="pan"?"Zeichenfläche ziehen.":t==="relation"?"Entitätstyp anklicken oder Beziehung frei platzieren.":t==="attribute"||t==="key"?"Entitätstyp oder Beziehung anklicken, oder Attribut frei platzieren.":"Auf die Zeichenfläche klicken, um das Element anzulegen.");render()}
 function select(kind,i){finishName();selection=kind?{kind,id:i}:null;render()}
 function selectedNodeIds(){return selection?.kind==="node"?[selection.id]:selection?.kind==="group"?selection.ids:[]}
 function setNodeSelection(ids){selection=ids.length>1?{kind:"group",ids}:ids.length===1?{kind:"node",id:ids[0]}:null}
@@ -135,18 +288,18 @@ const mid={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
 const outer=offset<0?-1:1;
 function label(p,toward){const x=toward.x-p.x,y=toward.y-p.y,l=Math.hypot(x,y)||1,along=Math.min(18,l);return{x:p.x+x/l*along+normal.x*12*outer,y:p.y+y/l*along+normal.y*12*outer}}
 return{d:`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,p1,p2,pa:label(p1,mid),pb:label(p2,mid),extra:[mid]}}
-function drawNode(parent,n,interactive){let g=svg("g",{transform:`translate(${n.x} ${n.y})`},parent);if(interactive){g.dataset.node=n.id;g.setAttribute("class","node"+(selectedNodeIds().includes(n.id)?" selected":"")+(connectFrom===n.id?" connecting":""))}
-let {w,h}=size(n),style={fill:"#fff",stroke:"#243b53","stroke-width":1.7,class:"shape"};
+function drawNode(parent,n,interactive){const paint=nodePaint(n);let g=svg("g",{transform:`translate(${n.x} ${n.y})`},parent);if(interactive){g.dataset.node=n.id;if(colorMode&&palette[n.type])g.setAttribute("style","--selected-fill:"+paint.fill);g.setAttribute("class","node"+(selectedNodeIds().includes(n.id)?" selected":"")+(connectFrom===n.id?" connecting":"")+(activeValidationIssue()?.nodeIds.includes(n.id)?" validation-error":""))}
+let {w,h}=size(n),style={...paint,"stroke-width":1.7,class:"shape"};
 if(n.type==="entity")svg("rect",{x:-w/2,y:-h/2,width:w,height:h,...style},g);
 else if(n.type==="relation")svg("path",{d:`M 0 ${-h/2} L ${w/2} 0 L 0 ${h/2} L ${-w/2} 0 Z`,...style},g);
 else svg("ellipse",{cx:0,cy:0,rx:w/2,ry:h/2,...style},g);
 let text=svg("text",{x:0,y:0,"text-anchor":"middle","dominant-baseline":"central",fill:"#17283a","font-size":15,"font-family":"system-ui, sans-serif",...(n.type==="attribute"&&n.key?{"text-decoration":"underline"}:{})},g);text.textContent=n.label||" ";
 }
-function drawEdge(parent,e,interactive){let geo=edgeGeometry(e);if(!geo)return;let g=svg("g",{},parent);if(interactive){g.dataset.edge=e.id;g.setAttribute("class","edge"+(selection?.kind==="edge"&&selection.id===e.id?" selected":""));svg("path",{d:geo.d,class:"hit"},g)}
+function drawEdge(parent,e,interactive){let geo=edgeGeometry(e);if(!geo)return;let g=svg("g",{},parent);if(interactive){g.dataset.edge=e.id;g.setAttribute("class","edge"+(selection?.kind==="edge"&&selection.id===e.id?" selected":"")+(activeValidationIssue()?.edgeIds.includes(e.id)?" validation-error":""));svg("path",{d:geo.d,class:"hit"},g)}
 svg("path",{d:geo.d,class:"visible",stroke:"#364454","stroke-width":1.65,fill:"none"},g);
 if(e.cardinality&&supportsCardinality(e)){const p=cardinalityPoint(e,geo);let t=svg("text",{x:p.x,y:p.y,"dominant-baseline":"central","text-anchor":"middle",fill:"#263448","font-size":15,"font-weight":600,"font-family":"system-ui, sans-serif","paint-order":"stroke",stroke:"#fff","stroke-width":4,"stroke-linejoin":"round"},g);t.textContent=e.cardinality}}
-function draw(){edgesLayer.replaceChildren();nodesLayer.replaceChildren();model.edges.forEach(e=>drawEdge(edgesLayer,e,true));model.nodes.forEach(n=>drawNode(nodesLayer,n,true));updateButtons()}
-function propsRender(){props.replaceChildren();const n=selection?.kind==="node"?getNode(selection.id):null,e=selection?.kind==="edge"?getEdge(selection.id):null;
+function draw(){syncValidation();edgesLayer.replaceChildren();nodesLayer.replaceChildren();model.edges.forEach(e=>drawEdge(edgesLayer,e,true));model.nodes.forEach(n=>drawNode(nodesLayer,n,true));updateButtons()}
+function propsRender(){$("#properties-heading").hidden=false;props.hidden=false;props.replaceChildren();const n=selection?.kind==="node"?getNode(selection.id):null,e=selection?.kind==="edge"?getEdge(selection.id):null;
 if(n){plain("p",{class:"type-tag",text:n.key&&n.type==="attribute"?"Schlüsselattribut":types[n.type]},props);plain("label",{for:"label-input",text:"Beschriftung"},props);let input=plain("input",{id:"label-input",type:"text",maxlength:80,autocomplete:"off",spellcheck:"false"},props);input.value=n.label;let before=null;
 input.addEventListener("focus",()=>{before=snapshot();pendingName=true});input.addEventListener("input",()=>{n.label=input.value;draw();});input.addEventListener("blur",()=>{if(before){record(before);before=null}pendingName=false});input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){input.blur();stage.focus()}});
 if(n.type==="attribute"){let l=plain("label",{class:"check-label"},props),check=plain("input",{type:"checkbox"},l);check.checked=!!n.key;l.append("Schlüsselattribut");check.addEventListener("change",()=>change(()=>{n.key=check.checked}))}
@@ -156,7 +309,69 @@ let del=plain("button",{class:"block danger",text:"Element löschen"},props);del
 }else{plain("p",{class:"muted",text:"Wähle ein Element oder eine Verbindung aus. Für mehrere Elemente ziehe einen Rahmen auf der Zeichenfläche."},props)}}
 function render(){draw();propsRender()}
 function removeSelection(){if(!selection)return;change(()=>{if(selection.kind==="edge")model.edges=model.edges.filter(e=>e.id!==selection.id);else{const ids=new Set(selectedNodeIds());model.nodes=model.nodes.filter(n=>!ids.has(n.id));model.edges=model.edges.filter(e=>!ids.has(e.a)&&!ids.has(e.b))}selection=null});status("Gelöscht")}
-function add(type,x,y){if(snapEnabled){x=snapCoordinate(x);y=snapCoordinate(y)}const n={id:id(),type:type==="key"?"attribute":type,label:type==="key"?"Schlüssel":defaults[type],key:type==="key",x,y};change(()=>{model.nodes.push(n);selection={kind:"node",id:n.id}});setTool("select");let el=$("#label-input");if(el){el.focus();el.select()}status("Beschriftung eingeben oder Element verschieben.")}
+function nodeTemplate(type){return{type:type==="key"?"attribute":type,label:type==="key"?"Schlüssel":defaults[type],key:type==="key"}}
+function snappedPosition(p){return snapEnabled?{x:snapCoordinate(p.x),y:snapCoordinate(p.y)}:{x:p.x,y:p.y}}
+function nodeVisible(n,dims=size(n)){
+ const r=stage.getBoundingClientRect(),pad=Math.min(12,r.width*.04,r.height*.04);
+ return (n.x-dims.w/2)*camera.k+camera.x>=pad&&(n.x+dims.w/2)*camera.k+camera.x<=r.width-pad&&(n.y-dims.h/2)*camera.k+camera.y>=pad&&(n.y+dims.h/2)*camera.k+camera.y<=r.height-pad;
+}
+// Test the direct connector against other elements' bounding boxes.
+function segmentHitsBox(a,b,n,dims){
+ let lo=0,hi=1;
+ for(const [axis,extent] of [["x",dims.w/2+5],["y",dims.h/2+5]]){
+  const v=b[axis]-a[axis],min=n[axis]-extent,max=n[axis]+extent;
+  if(Math.abs(v)<1e-9){if(a[axis]<min||a[axis]>max)return false;continue}
+  let t1=(min-a[axis])/v,t2=(max-a[axis])/v;if(t1>t2)[t1,t2]=[t2,t1];
+  lo=Math.max(lo,t1);hi=Math.min(hi,t2);if(lo>hi)return false;
+ }
+ return true;
+}
+function chooseAutoPosition(type,candidates,owners){
+ const dims=size(nodeTemplate(type)),items=model.nodes.map(n=>({n,dims:size(n)})),seen=new Set(),margin=16;
+ let firstFree=null,firstVisible=null,firstClear=null;
+ for(const point of candidates){
+  const p=snappedPosition(point),key=p.x+":"+p.y;if(seen.has(key))continue;seen.add(key);
+  if(items.some(({n,dims:d})=>Math.abs(p.x-n.x)<(dims.w+d.w)/2+margin&&Math.abs(p.y-n.y)<(dims.h+d.h)/2+margin))continue;
+  const visible=nodeVisible(p,dims);
+  const clear=owners.every(owner=>!items.some(({n,dims:d})=>n.id!==owner.id&&segmentHitsBox(owner,p,n,d)));
+  if(visible&&clear)return p;
+  if(!firstFree)firstFree=p;if(visible&&!firstVisible)firstVisible=p;if(clear&&!firstClear)firstClear=p;
+ }
+ if(firstVisible||firstClear||firstFree)return firstVisible||firstClear||firstFree;
+ // Even an unusually dense diagram always has an available position beyond its right edge.
+ const right=Math.max(...items.map(({n,dims:d})=>n.x+d.w/2),...owners.map(n=>n.x));
+ return snappedPosition({x:right+dims.w/2+40,y:owners[0].y});
+}
+function autoNear(type,owner,preferRight=false){
+ const o=size(owner),d=size(nodeTemplate(type)),baseX=(o.w+d.w)/2+36,baseY=(o.h+d.h)/2+36,candidates=[];
+ for(let ring=0;ring<14;ring++){
+  const x=baseX+ring*(d.w+24),y=baseY+ring*(d.h+24);
+  const slots=preferRight?[[x,0],[-x,0],[0,-y],[0,y],[x,-y],[-x,-y],[x,y],[-x,y]]:[[0,-y],[-x,-y],[x,-y],[0,y],[-x,0],[x,0],[-x,y],[x,y]];
+  for(const [dx,dy] of slots)candidates.push({x:owner.x+dx,y:owner.y+dy});
+ }
+ return chooseAutoPosition(type,candidates,[owner]);
+}
+function autoBetween(a,b){
+ if(a.id===b.id||Math.hypot(a.x-b.x,a.y-b.y)<.1)return autoNear("relation",a,true);
+ const x=(a.x+b.x)/2,y=(a.y+b.y)/2,len=Math.hypot(b.x-a.x,b.y-a.y);
+ const u={x:(b.x-a.x)/len,y:(b.y-a.y)/len},v={x:-u.y,y:u.x},d=size(nodeTemplate("relation"));
+ const stepV=Math.abs(v.x)*d.w+Math.abs(v.y)*d.h+32,stepU=Math.abs(u.x)*d.w+Math.abs(u.y)*d.h+32,candidates=[{x,y}];
+ for(let ring=1;ring<=14;ring++){
+  for(const [du,dv] of [[0,ring], [0,-ring], [ring,0], [-ring,0],[ring/2,ring],[-ring/2,ring],[ring/2,-ring],[-ring/2,-ring]])
+   candidates.push({x:x+du*stepU*u.x+dv*stepV*v.x,y:y+du*stepU*u.y+dv*stepV*v.y});
+ }
+ return chooseAutoPosition("relation",candidates,[a,b]);
+}
+function add(type,x,y,linked=[],reveal=false){
+ const n={id:id(),...nodeTemplate(type),...snappedPosition({x,y})};
+ const edges=linked.map(target=>({id:id(),a:target,b:n.id,cardinality:""}));
+ recentRecursiveOwner=type==="relation"&&linked.length===2&&linked[0]===linked[1]?{id:linked[0],until:Date.now()+650}:null;
+ change(()=>{model.nodes.push(n);model.edges.push(...edges);selection={kind:"node",id:n.id}});
+ setTool("select");
+ if(reveal&&!nodeVisible(n))showValidationIssue({nodeIds:[n.id,...linked],edgeIds:edges.map(e=>e.id)});
+ const el=$("#label-input");if(el){el.focus();el.select()}
+ status(linked.length?(type==="relation"?"Beziehung":"Attribut")+" erstellt und verbunden. Beschriftung eingeben.":"Beschriftung eingeben oder Element verschieben.");
+}
 function position(ev){const r=stage.getBoundingClientRect();return{x:(ev.clientX-r.left-camera.x)/camera.k,y:(ev.clientY-r.top-camera.y)/camera.k}}
 function setCamera(){world.setAttribute("transform",`translate(${camera.x} ${camera.y}) scale(${camera.k})`);$("#grid").setAttribute("patternTransform",`translate(${camera.x} ${camera.y}) scale(${camera.k})`);$("#zoom-value").textContent=Math.round(camera.k*100)+" %"}
 function zoomAt(f,x,y){const k=Math.max(.25,Math.min(3,camera.k*f));camera.x=x-(x-camera.x)*k/camera.k;camera.y=y-(y-camera.y)*k/camera.k;camera.k=k;setCamera()}
@@ -167,7 +382,23 @@ function startDrag(ev,data){drag={...data,pointerId:ev.pointerId};stage.setPoint
 stage.addEventListener("pointerdown",ev=>{if(drag||ev.button!==0&&ev.button!==1)return;ev.preventDefault();document.activeElement?.blur();stage.focus();const p=position(ev),ne=ev.target.closest("[data-node]"),ee=ev.target.closest("[data-edge]");
 if(tool==="pan"||ev.button===1){startDrag(ev,{kind:"pan",sx:ev.clientX,sy:ev.clientY,x:camera.x,y:camera.y});stage.style.cursor="grabbing";return}
 if(tool==="connect"){if(!ne){connectFrom=null;render();return}let target=ne.dataset.node;if(!connectFrom){connectFrom=target;selection=null;render();status("Zweites Element anklicken.")}else{let e={id:id(),a:connectFrom,b:target,cardinality:""};change(()=>{model.edges.push(e);selection={kind:"edge",id:e.id};connectFrom=null});setTool("select");status(supportsCardinality(e)?"Verbindung erstellt. Kardinalität rechts einstellen.":"Verbindung erstellt.")}return}
-if(["entity","relation","attribute","key"].includes(tool)){add(tool,p.x,p.y);return}
+if(tool==="attribute"||tool==="key"){
+ const owner=ne?getNode(ne.dataset.node):null;
+ if(owner&&(owner.type==="entity"||owner.type==="relation")){const at=autoNear(tool,owner);add(tool,at.x,at.y,[owner.id],true)}
+ else add(tool,p.x,p.y);
+ return;
+}
+if(tool==="relation"){
+ const clicked=ne?getNode(ne.dataset.node):null;
+ if(clicked?.type==="entity"){
+  const first=connectFrom?getNode(connectFrom):null;
+  if(!first){connectFrom=clicked.id;selection=null;render();status("Zweiten Entitätstyp oder eine freie Position anklicken.");return}
+  const at=autoBetween(first,clicked);add("relation",at.x,at.y,[first.id,clicked.id],true);return;
+ }
+ if(!ne&&!ee){const first=connectFrom?getNode(connectFrom):null;add("relation",p.x,p.y,first?[first.id]:[]);return}
+ status(connectFrom?"Zweiten Entitätstyp oder eine freie Position anklicken.":"Entitätstyp anklicken oder Beziehung frei platzieren.");return;
+}
+if(tool==="entity"){add(tool,p.x,p.y);return}
 if(ne){const target=ne.dataset.node;if(!selectedNodeIds().includes(target))select("node",target);const items=selectedNodeIds().map(getNode).filter(Boolean).map(n=>({id:n.id,x:n.x,y:n.y}));startDrag(ev,{kind:"nodes",items,anchorId:target,start:p,before:snapshot()});stage.style.cursor="grabbing"}
 else if(ee)select("edge",ee.dataset.edge);
 else{select(null,null);startDrag(ev,{kind:"marquee",start:p});showMarquee(selectionRect(p,p));stage.style.cursor="crosshair"}
@@ -176,16 +407,18 @@ function updateDrag(ev){if(!drag||drag.pointerId!==ev.pointerId)return;if(drag.k
 stage.addEventListener("pointermove",updateDrag);
 function stopDrag(ev){if(!drag||drag.pointerId!==ev.pointerId)return;const kind=drag.kind;if(ev.type==="pointerup")updateDrag(ev);if(kind==="nodes")record(drag.before);else if(kind==="marquee"){hideMarquee();propsRender();const count=selectedNodeIds().length;status(count>1?count+" Elemente ausgewählt. Ziehe eines der markierten Elemente.":count===1?"Element ausgewählt.":"Element anklicken oder Auswahlrahmen ziehen.")}drag=null;if(stage.hasPointerCapture(ev.pointerId))stage.releasePointerCapture(ev.pointerId);stage.style.cursor=tool==="pan"?"grab":tool==="select"?"default":"crosshair"}
 stage.addEventListener("pointerup",stopDrag);stage.addEventListener("pointercancel",stopDrag);
-stage.addEventListener("dblclick",ev=>{let ne=ev.target.closest("[data-node]");let n=ne?getNode(ne.dataset.node):selection?.kind==="node"?getNode(selection.id):null;if(tool==="select"&&n){select("node",n.id);$("#label-input")?.focus();$("#label-input")?.select()}});
+stage.addEventListener("dblclick",ev=>{let ne=ev.target.closest("[data-node]");if(recentRecursiveOwner&&Date.now()<recentRecursiveOwner.until&&(!ne||ne.dataset.node===recentRecursiveOwner.id)){recentRecursiveOwner=null;ev.preventDefault();return}recentRecursiveOwner=null;let n=ne?getNode(ne.dataset.node):selection?.kind==="node"?getNode(selection.id):null;if(tool==="select"&&n){select("node",n.id);$("#label-input")?.focus();$("#label-input")?.select()}});
 stage.addEventListener("wheel",ev=>{ev.preventDefault();if(drag)return;let r=stage.getBoundingClientRect();zoomAt(Math.exp(-ev.deltaY*.0015),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
 for(const b of $$("[data-tool]"))b.onclick=()=>setTool(b.dataset.tool);
 $("#snap-grid").addEventListener("change",ev=>{snapEnabled=ev.target.checked;status(snapEnabled?"Rasterfang aktiviert.":"Rasterfang deaktiviert.")});
+$("#color-mode").addEventListener("change",ev=>{colorMode=ev.target.checked;document.body.classList.toggle("color-mode",colorMode);draw();status(colorMode?"Farbmodus aktiviert.":"Farbmodus deaktiviert.")});
+$("#check-model").onclick=runValidation;
 $("#undo").onclick=undo;$("#redo").onclick=redo;$("#zoom-in").onclick=()=>zoom(1.2);$("#zoom-out").onclick=()=>zoom(1/1.2);$("#fit").onclick=fit;
 function download(blob,name){const url=URL.createObjectURL(blob),a=plain("a",{href:url,download:name},document.body);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function save(){document.activeElement?.blur();let data={format:"ERM-Tool",version:2,nodes:model.nodes,edges:model.edges};download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"Modell.erm");savedState=snapshot();status("Projektdatei gespeichert.")}
 async function confirmAction(title,text,label){const d=$("#confirm-dialog");$("#confirm-title").textContent=title;$("#confirm-text").textContent=text;$("#confirm-ok").textContent=label;d.returnValue="cancel";d.showModal();return new Promise(resolve=>d.addEventListener("close",()=>resolve(d.returnValue==="ok"),{once:true}))}
 async function canReplace(){document.activeElement?.blur();return snapshot()===savedState||await confirmAction("Ungespeicherte Änderungen","Das aktuelle Modell wurde noch nicht gespeichert. Möchtest du es wirklich verwerfen?","Verwerfen")}
-function reset(next){model=next;selection=null;connectFrom=null;undoStack=[];redoStack=[];savedState=snapshot();setTool("select");fit()}
+function reset(next){recentRecursiveOwner=null;validation=null;renderValidation();model=next;selection=null;connectFrom=null;undoStack=[];redoStack=[];savedState=snapshot();setTool("select");fit()}
 $("#new").onclick=async()=>{if(await canReplace()){reset({nodes:[],edges:[]});status("Neues Modell erstellt.")}};
 $("#open").onclick=async()=>{if(await canReplace())$("#file-input").click()};
 $("#save").onclick=save;
@@ -225,7 +458,7 @@ $("#export-svg").onclick=()=>{const {xml}=exportSvg();download(new Blob([xml],{t
 $("#export-png").onclick=async()=>{try{const {xml,b}=exportSvg(),url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));const img=new Image();try{img.src=url;await img.decode();let factor=Math.min(2,4096/Math.max(b.w,b.h));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.ceil(b.w*factor));cv.height=Math.max(1,Math.ceil(b.h*factor));cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)throw Error("PNG konnte nicht erstellt werden.");download(blob,"Modell.png");status("PNG exportiert.")}finally{URL.revokeObjectURL(url)}}catch(e){status("Export fehlgeschlagen: "+e.message)}};
 document.addEventListener("keydown",ev=>{if($("#confirm-dialog").open)return;let input=/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName);if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="s"){ev.preventDefault();save();return}if(input)return;if((ev.ctrlKey||ev.metaKey)&&["z","y"].includes(ev.key.toLowerCase())){ev.preventDefault();if(ev.key.toLowerCase()==="y"||ev.shiftKey)redo();else undo();return}if(ev.ctrlKey||ev.metaKey||ev.altKey)return;if(ev.key==="Delete"||ev.key==="Backspace"){ev.preventDefault();removeSelection()}else if(ev.key==="Escape"){selection=null;setTool("select")}else{const t={v:"select",e:"entity",b:"relation",a:"attribute",s:"key",l:"connect",h:"pan"}[ev.key.toLowerCase()];if(t)setTool(t)}});
 window.addEventListener("beforeunload",ev=>{if(snapshot()!==savedState){ev.preventDefault();ev.returnValue=""}});
-savedState=snapshot();setCamera();render();
+savedState=snapshot();renderValidation();setCamera();render();
 </script>
 </body>
 </html>
