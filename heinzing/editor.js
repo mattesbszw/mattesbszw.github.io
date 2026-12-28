@@ -8,6 +8,7 @@
   const state={parts:[],wires:[],selectedIds:new Set(),selectedWire:null,nextId:1,nextWireId:1,zoom:1,mode:"edit",color:"black",showLabels:true};
   let viewport={width:1050,height:720},camera={x:0,y:0};
   let drag=null, draft=null, activeContact=null, espHover=null, initialResize=true;
+  let checkSnapshot=null, checkResults=null, checkStale=false, highlightedIssue=null;
   let savedSnapshot="", hasFile=false, messageTimer=null, pinAdviceTimer=null;
   const snap=(n,step=GRID)=>Math.round(n/step)*step;
   const chosen=()=>state.selectedIds.size===1?state.parts.find(p=>state.selectedIds.has(p.id)):undefined;
@@ -694,10 +695,102 @@
   function snapshot(){return P.stringify(projectName(),state.parts,state.wires);}
   function isDirty(){return savedSnapshot!==""&&snapshot()!==savedSnapshot;}
   function renderProjectStatus(){
+    invalidateCheck();
     const dirty=isDirty(),el=$("project-status");
     el.textContent=dirty?"Ungespeichert":hasFile?"Gespeichert":"Neue Datei";
     if(dirty)el.classList.add("dirty");else el.classList.remove("dirty");
   }
+  // Prüfergebnisse sind temporärer Editor-Zustand, nicht Teil der .heinz-Datei.
+  const checkColors={error:"#ad3035",warning:"#a56a11",info:"#1769ba"};
+  function checkIcon(kind){
+    const paths={error:"M12 8v5m0 3h.01",warning:"M12 9v4m0 3h.01",info:"M12 11v5m0-8h.01",success:"m8 12 3 3 5-6",arrow:"m9 6 6 6-6 6"};
+    const icon=s("svg",{viewBox:"0 0 24 24","aria-hidden":"true"});
+    if(kind==="warning")icon.append(s("path",{d:"M10.3 4.5a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3z"}));
+    else if(kind!=="arrow")icon.append(s("circle",{cx:12,cy:12,r:9}));
+    icon.append(s("path",{d:paths[kind]}));return icon;
+  }
+  function clearCheckHighlight(){highlightedIssue=null;$("check-layer").replaceChildren();}
+  function highlightCheckIssue(issue){
+    if(highlightedIssue===issue.id){clearCheckHighlight();updateCheckSelection();return;}
+    clearCheckHighlight();highlightedIssue=issue.id;
+    const layer=$("check-layer"),color=checkColors[issue.level],pts=[];
+    const outline={"stroke":color,"stroke-width":2,"stroke-dasharray":"6 4",fill:"none","vector-effect":"non-scaling-stroke"};
+    for(const id of issue.partIds){
+      const p=state.parts.find(x=>x.id===id);if(!p)continue;
+      const b=M.bodyBounds(p);layer.append(s("rect",{x:b.left-9,y:b.top-9,width:b.right-b.left+18,height:b.bottom-b.top+18,rx:9,...outline}));
+      pts.push({x:(b.left+b.right)/2,y:(b.top+b.bottom)/2});
+    }
+    for(const id of issue.wireIds){
+      const w=state.wires.find(x=>x.id===id),points=w&&W.points(state.parts,w);if(!points)continue;
+      layer.append(s("path",{d:W.path(points),fill:"none",stroke:color,"stroke-opacity":.28,"stroke-width":11,"stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));
+      layer.append(s("path",{d:W.path(points),...outline}));pts.push(...points);
+    }
+    for(const endpoint of issue.endpoints){
+      const p=W.resolve(state.parts,endpoint);if(!p)continue;
+      layer.append(s("circle",{cx:p.x,cy:p.y,r:9,fill:"none",stroke:color,"stroke-width":2.5,"vector-effect":"non-scaling-stroke"}));pts.push(p);
+    }
+    // Nur bei verdeckter oder außerhalb liegender Fundstelle die Ansicht verschieben.
+    if(pts.length){
+      const panel=$("check-panel").getBoundingClientRect(),dock=$("check-run").getBoundingClientRect();
+      const stageBox=stage.getBoundingClientRect(),x=(Math.min(...pts.map(p=>p.x))+Math.max(...pts.map(p=>p.x)))/2,y=(Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2;
+      const sx=(x-camera.x)*state.zoom+viewport.width/2,sy=(y-camera.y)*state.zoom+viewport.height/2;
+      const blocked=sx>=panel.left-stageBox.left&&sy>=panel.top-stageBox.top&&sy<=dock.bottom-stageBox.top;
+      if(sx<20||sx>viewport.width-20||sy<20||sy>viewport.height-20||blocked){
+        camera.x=x+(blocked?Math.min(viewport.width*.2,160)/state.zoom:0);camera.y=y;setView();
+      }
+    }
+    updateCheckSelection();
+  }
+  function updateCheckSelection(){
+    for(const row of $("check-results").children)row.setAttribute("aria-pressed",String(row.dataset.issueId===highlightedIssue));
+  }
+  function renderCheckPanel(){
+    const summary=$("check-summary"),results=$("check-results"),note=$("check-note");
+    summary.replaceChildren();results.replaceChildren();note.hidden=false;
+    if(checkStale){
+      const msg=document.createElement("span");msg.setAttribute("class","check-stale");msg.textContent="Schaltung geändert – bitte erneut prüfen.";summary.append(msg);note.hidden=true;return;
+    }
+    if(!checkResults){note.hidden=true;return;}
+    if(!checkResults.length){
+      const ok=document.createElement("span");ok.setAttribute("class","check-success");ok.append(checkIcon("success"));
+      const t=document.createElement("span");t.textContent="Keine Auffälligkeiten gefunden";ok.append(t);summary.append(ok);
+      note.textContent="Plausibilitätsprüfung, keine Simulation.";return;
+    }
+    for(const [level,singular,plural] of [["error","Fehler","Fehler"],["warning","Warnung","Warnungen"],["info","Hinweis","Hinweise"]]){
+      const n=checkResults.filter(i=>i.level===level).length,badge=document.createElement("span");
+      badge.setAttribute("class","check-count check-"+level);badge.append(checkIcon(level));
+      const t=document.createElement("span");t.textContent=n+" "+(n===1?singular:plural);badge.append(t);summary.append(badge);
+    }
+    for(const issue of checkResults){
+      const button=document.createElement("button");button.type="button";button.setAttribute("class","check-item check-"+issue.level);
+      button.setAttribute("data-check-code",issue.code);button.setAttribute("data-issue-id",issue.id);button.setAttribute("aria-pressed",String(highlightedIssue===issue.id));
+      button.setAttribute("aria-label",({error:"Fehler",warning:"Warnung",info:"Hinweis"})[issue.level]+": "+issue.title);
+      const content=document.createElement("span");content.setAttribute("class","check-item-text");
+      const title=document.createElement("strong"),detail=document.createElement("small");title.textContent=issue.title;detail.textContent=issue.detail;content.append(title,detail);
+      button.append(checkIcon(issue.level),content);
+      if(issue.partIds.length||issue.endpoints.length||issue.wireIds.length){
+        const arrow=checkIcon("arrow");arrow.setAttribute("class","check-arrow");button.append(arrow);
+        button.addEventListener("click",()=>highlightCheckIssue(issue));
+      }else button.disabled=true;
+      results.append(button);
+    }
+    note.textContent="Meldung anklicken, um die Fundstelle zu markieren. Keine Simulation.";
+  }
+  function invalidateCheck(){
+    if(checkSnapshot===null||checkSnapshot===snapshot())return;
+    checkSnapshot=null;checkResults=null;checkStale=true;clearCheckHighlight();renderCheckPanel();
+  }
+  $("check-run").addEventListener("click",()=>{
+    if(!ensureNoDraft())return;
+    if(!window.CPSCircuitCheck){showMessage("Prüfmodul nicht geladen. Bitte lade die Seite neu.",true);return;}
+    try{
+      clearCheckHighlight();checkResults=window.CPSCircuitCheck.check(state.parts,state.wires);checkSnapshot=snapshot();checkStale=false;
+      $("check-panel").hidden=false;$("check-run").setAttribute("aria-expanded","true");renderCheckPanel();
+    }catch(error){showMessage("Schaltungsprüfung fehlgeschlagen: "+error.message,true);}
+  });
+  $("check-collapse").addEventListener("click",()=>{
+    $("check-panel").hidden=true;$("check-run").setAttribute("aria-expanded","false");clearCheckHighlight();renderCheckPanel();
+  });
   function showMessage(text,error=false){
     const el=$("file-message");el.textContent=text;el.hidden=false;
     if(error)el.classList.add("error");else el.classList.remove("error");

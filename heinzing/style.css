@@ -198,3 +198,37 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .wire-end-handle{cursor:grab;pointer-events:all}
 .wire-end-handle:active{cursor:grabbing}
 #stage.wiring .wire-end-handle{pointer-events:none}
+
+
+/* Schaltungsprüfung – nur in der Editor-Ansicht. */
+.check-dock{position:absolute;right:15px;bottom:15px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:min(380px,calc(100% - 30px));max-height:calc(100% - 30px);pointer-events:none}
+.check-dock>*{pointer-events:auto}
+.check-panel{width:100%;min-height:0;display:flex;flex-direction:column;max-height:min(65vh,calc(100dvh - 200px));overflow:hidden;background:#fff;border:1px solid #d5dfe8;border-radius:10px;box-shadow:0 6px 24px #17253a22;color:#14263a}
+.check-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;flex:none}
+.check-heading h3{margin:0;font-size:14px;font-weight:650}
+.check-heading button{display:grid;place-items:center;width:26px;height:26px;padding:4px;border:0;border-radius:5px;background:white;color:#61758a}
+.check-heading button:hover{background:#edf3f7}
+.check-heading svg,.check-run svg,.check-item svg,.check-summary svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.check-summary{display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px 12px;flex:none;font-size:12px}
+.check-count{display:inline-flex;flex:1;justify-content:center;align-items:center;gap:5px;font-weight:650;border-radius:5px;padding:5px 7px;background:var(--check-bg);color:var(--check-ink);white-space:nowrap;font-size:11px}
+.check-count svg{width:15px;height:15px}
+.check-error{--check-ink:#ad3035;--check-bg:#fceced}
+.check-warning{--check-ink:#986008;--check-bg:#fff3dc}
+.check-info{--check-ink:#1b65ac;--check-bg:#e9f3fe}
+.check-success{display:flex;align-items:center;gap:6px;color:#28784b;font-weight:650}
+.check-stale{color:#607387;line-height:1.4}
+.check-results{min-height:0;overflow:auto;overscroll-behavior:contain}
+.check-results:not(:empty){border-top:1px solid #e6ebf0}
+.check-item{display:flex;text-align:left;width:100%;gap:10px;align-items:flex-start;padding:11px 14px;border:0;border-bottom:1px solid #e6ebf0;background:#fff;color:#23394d}
+.check-item:hover:not(:disabled),.check-item[aria-pressed="true"]{background:var(--check-bg)}
+.check-item[aria-pressed="true"]{box-shadow:inset 3px 0 var(--check-ink)}
+.check-item:disabled{opacity:1;cursor:default}
+.check-item>svg{color:var(--check-ink);margin-top:1px}
+.check-item-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.check-item-text strong{display:block;font-size:12px;line-height:1.35;font-weight:650;margin-bottom:3px}
+.check-item-text small{display:block;font-size:11px;line-height:1.45;color:#607387}
+.check-item .check-arrow{width:15px;height:15px;align-self:center;color:#71869b}
+.check-note{font-size:11px;line-height:1.4;color:#607387;margin:0;padding:10px 14px;flex:none}
+.check-run{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 15px;border:1px solid #145999;border-radius:7px;background:#1769ba;color:white;font-size:12px;font-weight:650;box-shadow:0 3px 12px #17253a26;flex:none}
+.check-run:hover{background:#125b9f}
+@media(max-width:700px){.check-dock{right:10px;bottom:10px;width:min(380px,calc(100% - 20px));max-height:calc(100% - 20px)}.check-panel{max-height:min(58vh,340px)}}
